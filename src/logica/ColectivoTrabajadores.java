@@ -28,7 +28,7 @@ public class ColectivoTrabajadores {
 		return total;
 	}
 	
-	public double getTotalPagoNoDocentews(){
+	public double getTotalPagoNoDocentes(){
 		double total = 0;
 		
 		for(Trabajador trabajador : trabajadores)
@@ -114,5 +114,16 @@ public class ColectivoTrabajadores {
 				profes.add((Profesor) profe);
 		
 		return profes;
+	}
+	
+	
+	public ArrayList<NoDocente> getNoDocentes(){
+		ArrayList<NoDocente> noDocentes = new ArrayList<>();
+		
+		for(Trabajador n : trabajadores)
+			if(n instanceof NoDocente)
+				noDocentes.add((NoDocente) n);
+		
+		return noDocentes;
 	}
 }

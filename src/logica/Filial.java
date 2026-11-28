@@ -94,4 +94,12 @@ public final class Filial {
 	public ArrayList<Asignatura> getAsignaturas(){
 		return planEstudio.getAsignatura();
 	}
+	
+	public ArrayList<PlanificacionDocente> getPlanificaciones(int anio){
+		return anios.get(anio-1).gerPlanificaciones();
+	}
+	
+	public ArrayList<NoDocente>getNoDocentes(){
+		return colectivoTrabajadores.getNoDocentes();
+	}
 }

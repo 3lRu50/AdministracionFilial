@@ -143,6 +143,10 @@ public class Anio {
 				throw new IllegalArgumentException("Error. Esta planificación ya existe"); 
 		}
 	}
+
+	public ArrayList<PlanificacionDocente> gerPlanificaciones(){
+		return planificaciones;
+	}
 }
 
 
