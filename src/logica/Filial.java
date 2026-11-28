@@ -90,4 +90,8 @@ public final class Filial {
 	public ArrayList<Profesor> getProfesores(){
 		return colectivoTrabajadores.getProfesores();
 	}
+	
+	public ArrayList<Asignatura> getAsignaturas(){
+		return planEstudio.getAsignatura();
+	}
 }
