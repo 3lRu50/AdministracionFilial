@@ -8,20 +8,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.ListSelectionModel;
-import javax.swing.SwingConstants;
-
-import util.AsignaturaTableModel;
-
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
-import java.util.ArrayList;
-
-import logica.Asignatura;
-import logica.Filial;
-
 import java.awt.BorderLayout;
 
 
@@ -76,6 +64,9 @@ public class Principal extends JFrame {
 		JMenuItem mntmPlanificacinDocente = new JMenuItem("Planificaci\u00F3n docente");
 		mnPrimerAo.add(mntmPlanificacinDocente);
 		
+		JMenuItem mntmAgregarPlanificacin = new JMenuItem("Agregar planificaci\u00F3n");
+		mnPrimerAo.add(mntmAgregarPlanificacin);
+		
 		JMenuItem mntmVerGrupos_1 = new JMenuItem("Ver grupos");
 		mnPrimerAo.add(mntmVerGrupos_1);
 		
@@ -84,6 +75,9 @@ public class Principal extends JFrame {
 		
 		JMenuItem mntmPlanificacinDocente_1 = new JMenuItem("Planificaci\u00F3n docente");
 		mnSegundoAo.add(mntmPlanificacinDocente_1);
+		
+		JMenuItem mntmAgregarPlanificacin_1 = new JMenuItem("Agregar planificaci\u00F3n");
+		mnSegundoAo.add(mntmAgregarPlanificacin_1);
 		
 		JMenuItem mntmVerGrupos = new JMenuItem("Ver grupos");
 		mnSegundoAo.add(mntmVerGrupos);
@@ -94,6 +88,9 @@ public class Principal extends JFrame {
 		JMenuItem mntmPlanificacinDocente_2 = new JMenuItem("Planificaci\u00F3n docente");
 		mnTercerAo.add(mntmPlanificacinDocente_2);
 		
+		JMenuItem mntmAgregarPlanificacin_2 = new JMenuItem("Agregar planificaci\u00F3n");
+		mnTercerAo.add(mntmAgregarPlanificacin_2);
+		
 		JMenuItem mntmVerGrupos_2 = new JMenuItem("Ver grupos");
 		mnTercerAo.add(mntmVerGrupos_2);
 		
@@ -102,6 +99,9 @@ public class Principal extends JFrame {
 		
 		JMenuItem mntmPlanificacinDocente_3 = new JMenuItem("Planificaci\u00F3n docente");
 		mnCuartoAo.add(mntmPlanificacinDocente_3);
+		
+		JMenuItem mntmAgregarPlanificacin_3 = new JMenuItem("Agregar planificaci\u00F3n");
+		mnCuartoAo.add(mntmAgregarPlanificacin_3);
 		
 		JMenuItem mntmVerGrupos_3 = new JMenuItem("Ver grupos");
 		mnCuartoAo.add(mntmVerGrupos_3);
@@ -112,6 +112,9 @@ public class Principal extends JFrame {
 		JMenuItem mntmPlanificacinDocente_4 = new JMenuItem("Planificaci\u00F3n docente");
 		mnQuintoAo.add(mntmPlanificacinDocente_4);
 		
+		JMenuItem mntmAgregarPlanificacin_4 = new JMenuItem("Agregar planificaci\u00F3n");
+		mnQuintoAo.add(mntmAgregarPlanificacin_4);
+		
 		JMenuItem mntmVerGrupos_5 = new JMenuItem("Ver grupos");
 		mnQuintoAo.add(mntmVerGrupos_5);
 		
@@ -120,6 +123,9 @@ public class Principal extends JFrame {
 		
 		JMenuItem mntmPlanificacinDocente_5 = new JMenuItem("Planificaci\u00F3n docente");
 		mnSextoAo.add(mntmPlanificacinDocente_5);
+		
+		JMenuItem mntmAgregarPlanificacin_5 = new JMenuItem("Agregar planificaci\u00F3n");
+		mnSextoAo.add(mntmAgregarPlanificacin_5);
 		
 		JMenuItem mntmVerGrupos_4 = new JMenuItem("Ver grupos");
 		mnSextoAo.add(mntmVerGrupos_4);
