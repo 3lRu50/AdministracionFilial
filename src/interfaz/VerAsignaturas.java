@@ -4,8 +4,6 @@ import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
-import java.awt.Color;
-
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 
@@ -15,6 +13,10 @@ import javax.swing.JButton;
 
 import logica.Asignatura;
 import logica.Filial;
+import java.awt.Font;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import java.awt.SystemColor;
 
 public class VerAsignaturas extends JPanel {
 	/**
@@ -32,10 +34,11 @@ public class VerAsignaturas extends JPanel {
 		setLayout(null);
 		
 		JLabel lblVerAsignaturas = new JLabel("Ver asignaturas");
+		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 20));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
-		lblVerAsignaturas.setBackground(Color.BLUE);
+		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
 		lblVerAsignaturas.setOpaque(true);
-		lblVerAsignaturas.setBounds(0, 0, 700, 30);
+		lblVerAsignaturas.setBounds(0, 0, 700, 47);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
 		add(lblVerAsignaturas);
 		
@@ -49,10 +52,19 @@ public class VerAsignaturas extends JPanel {
 		scrollPane.setViewportView(table);
 		
 		JButton btnAgregar = new JButton("Agregar");
+		btnAgregar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
 		btnAgregar.setBounds(50, 90, 100, 25);
 		add(btnAgregar);
 		
 		JButton btnEliminar = new JButton("Eliminar");
+		btnEliminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
 		btnEliminar.setBounds(550, 90, 100, 25);
 		add(btnEliminar);
 		
