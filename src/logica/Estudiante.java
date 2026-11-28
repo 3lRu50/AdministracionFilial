@@ -5,8 +5,11 @@ import java.util.ArrayList;
 public class Estudiante extends Persona {
 	private ArrayList<Evaluacion> notas = new ArrayList<>();
 	private CentroLaboral centro;
+	
+	private String arrastre1;
+	private String arrastre2;
 
-	public Estudiante(String carnetId, String nombre, String direccion, String centroLaboral, String organismo) {
+	public Estudiante(String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2) {
 		super(carnetId, nombre, direccion);
 
 		centro = new CentroLaboral(centroLaboral, organismo);
@@ -131,6 +134,29 @@ public class Estudiante extends Persona {
 		return mundiales;
 	}
 
+	public final String getArrastre1() {
+		return arrastre1;
+	}
+
+	public final void setArrastre1(String arrastre1) {
+		stringValido("arrastre 1", arrastre1);
+		
+		this.arrastre1 = arrastre1;
+	}
+
+	public final String getArrastre2() {
+		return arrastre2;
+	}
+
+	public final void setArrastre2(String arrastre2) {
+		stringValido("arrstre 2", arrastre2);
+		
+		
+		this.arrastre2 = arrastre2;
+	}
+
+	
+	
 
 }
 

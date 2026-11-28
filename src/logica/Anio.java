@@ -53,7 +53,7 @@ public class Anio {
 
 	public void agregarEstudiante(String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2){
 
-		Estudiante e = new Estudiante(carnetId,nombre,direccion,centroLaboral,organismo);
+		Estudiante e = new Estudiante(carnetId,nombre,direccion,centroLaboral,organismo, arrastre1, arrastre2);
 		agregarEnArrastre(e,arrastre1,arrastre2);
 		agregarGrupo(e);
 		estudiantes.add(e);	
