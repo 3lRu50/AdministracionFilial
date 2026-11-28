@@ -1,6 +1,5 @@
 package interfaz;
 
-import java.awt.BorderLayout;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
@@ -9,8 +8,28 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+
+import util.AsignaturaTableModel;
+
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import java.util.ArrayList;
+
+import logica.Asignatura;
+import logica.Filial;
+
+import java.awt.BorderLayout;
+
 
 public class Principal extends JFrame {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
 	private JPanel contentPane;
 
@@ -36,7 +55,11 @@ public class Principal extends JFrame {
 	public Principal() {
 		setAlwaysOnTop(true);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 700, 500);
+		setResizable(true);
+		setBounds(100, 100, 730, 600);
+		setTitle("Filia Ciencias T\u00E9cnicas");
+		getContentPane().setLayout(new BorderLayout());
+		
 		
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
@@ -129,6 +152,12 @@ public class Principal extends JFrame {
 		mnPlanDeEstudio.add(mntmAgregarAsignatura);
 		
 		JMenuItem mntmVerAsignaturas = new JMenuItem("Ver asignaturas");
+		mntmVerAsignaturas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerAsignaturas pantalla = new VerAsignaturas();
+				cambiarPantalla(pantalla);
+			}
+		});
 		mnPlanDeEstudio.add(mntmVerAsignaturas);
 		
 		JMenu mnEstadsticas = new JMenu("Estad\u00EDsticas");
@@ -136,6 +165,17 @@ public class Principal extends JFrame {
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
-		contentPane.setLayout(null);
+		contentPane.setLayout(new BorderLayout());
 	}
+	
+	public void cambiarPantalla(JPanel pantalla){
+		contentPane.removeAll();
+		contentPane.add(pantalla, BorderLayout.CENTER);
+		contentPane.revalidate();
+		contentPane.repaint();
+		pantalla.setVisible(true);
+	}
+	
+	
 }
+	
