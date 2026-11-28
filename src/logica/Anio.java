@@ -143,6 +143,17 @@ public class Anio {
 				throw new IllegalArgumentException("Error. Esta planificación ya existe"); 
 		}
 	}
+	
+	public ArrayList<Grupo> getGrupos(){
+		
+		ArrayList<Grupo> nuevo = new ArrayList<Grupo>();
+		
+		nuevo.addAll(grupos);
+		for(Semestre s : semestres){
+			nuevo.addAll(s.getGruposArrastre());
+		}
+		return nuevo;
+	}
 }
 
 
