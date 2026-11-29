@@ -158,6 +158,15 @@ public class Anio {
 		}
 		return nuevo;
 	}
+	
+	public ArrayList<Arrastre> getArrastres(){
+		ArrayList<Arrastre> arrs = new ArrayList<>();
+		
+		for(Semestre s : semestres)
+			arrs.addAll(s.getGruposArrastre());
+			
+		return arrs;
+	}
 }
 
 

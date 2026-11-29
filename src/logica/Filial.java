@@ -87,6 +87,10 @@ public final class Filial {
 	}
 
 
+	
+	
+	
+	///metodos para listas
 	public ArrayList<Profesor> getProfesores(){
 		return colectivoTrabajadores.getProfesores();
 	}
@@ -98,6 +102,17 @@ public final class Filial {
 	public ArrayList<PlanificacionDocente> getPlanificaciones(int anio){
 		return anios.get(anio-1).gerPlanificaciones();
 	}
+	
+	public ArrayList<Arrastre> getGruposArrastre(int anio){
+		return anios.get(anio-1).getArrastres();
+	}
+	
+	
+	public ArrayList<Estudiante> getEstudiantesGrupo(int anio, int grupo){
+		return null;
+		//return anios.get(anio).getGrupo(grupo);
+	}
+	
 	
 	public ArrayList<NoDocente>getNoDocentes(){
 		return colectivoTrabajadores.getNoDocentes();
