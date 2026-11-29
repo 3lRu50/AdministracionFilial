@@ -42,4 +42,12 @@ public class Grupo {
 	public int getCantEstudiantes(){
 		return estudiantes.size();
 	}
+
+	public ArrayList<Evaluacion> getEvaluacionesEstudiante(int estudiante) {
+		return estudiantes.get(estudiante).getEvaluaciones();
+	}
+
+	public String getNombreEstudiante(int estudiante) {
+		return estudiantes.get(estudiante).getNombre();
+	}
 }

@@ -109,12 +109,20 @@ public final class Filial {
 	
 	
 	public ArrayList<Estudiante> getEstudiantesGrupo(int anio, int grupo){
-		return null;
-		//return anios.get(anio).getGrupo(grupo);
+		return anios.get(anio-1).getEstudianesGrupo(grupo-1);
 	}
 	
 	
-	public ArrayList<NoDocente>getNoDocentes(){
+	public ArrayList<NoDocente> getNoDocentes(){
 		return colectivoTrabajadores.getNoDocentes();
+	}
+	
+	public ArrayList<Evaluacion> getEvaluaciones(int anio, int grupo, int estudiante){
+		return anios.get(anio-1).getEvaluacionesEstudiante(grupo-1, estudiante);
+	}
+
+	
+	public String getNombreEstudiante(int anio, int grupo, int estudiante) {
+		return anios.get(anio-1).getNombreEstudiante(grupo-1, estudiante);
 	}
 }

@@ -155,6 +155,15 @@ public class Estudiante extends Persona {
 		this.arrastre2 = arrastre2;
 	}
 
+	public ArrayList<Evaluacion> getEvaluaciones() {
+		ArrayList<Evaluacion> n = new ArrayList<>();
+		
+		for(Evaluacion e : notas)
+			n.add(e);
+			
+		return n;
+	}
+
 	
 	
 
