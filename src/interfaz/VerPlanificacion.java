@@ -34,6 +34,7 @@ public class VerPlanificacion extends JPanel {
 	public VerPlanificacion(final int anio) {
 		if(anio > 6 || anio < 1)
 			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
+		this.anio = anio;
 		
 		setBounds(100,100, 700, 500);
 		setLayout(null);
