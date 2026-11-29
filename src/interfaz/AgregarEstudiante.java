@@ -214,7 +214,7 @@ public class AgregarEstudiante extends JDialog {
             JOptionPane.showMessageDialog(this,
                 "El campo 'Dirección' no puede estar vacío",
                 "Error", JOptionPane.ERROR_MESSAGE);
-            textNombre.requestFocusInWindow();
+            textDireccion.requestFocusInWindow();
             validacionExitosa = false;
         }
         
@@ -222,7 +222,7 @@ public class AgregarEstudiante extends JDialog {
             JOptionPane.showMessageDialog(this,
                 "El campo 'Centro' no puede estar vacío",
                 "Error", JOptionPane.ERROR_MESSAGE);
-            textNombre.requestFocusInWindow();
+            textCentro.requestFocusInWindow();
             validacionExitosa = false;
         }
         
@@ -230,7 +230,7 @@ public class AgregarEstudiante extends JDialog {
             JOptionPane.showMessageDialog(this,
                 "El campo 'Organismo' no puede estar vacío",
                 "Error", JOptionPane.ERROR_MESSAGE);
-            textNombre.requestFocusInWindow();
+            textOrganismo.requestFocusInWindow();
             validacionExitosa = false;
         }
 

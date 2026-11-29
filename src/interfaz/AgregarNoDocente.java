@@ -22,10 +22,12 @@ import javax.swing.border.TitledBorder;
 import javax.swing.JComboBox;
 
 import enums.AreaLaboral;
+import logica.Filial;
 
 public class AgregarNoDocente extends JDialog {
 
 	private final JPanel contentPanel = new JPanel();
+	private Filial filial = Filial.getInstancia();
 	private JTextField textNombre;
 	private JTextField textDireccion;
 	private JTextField textId;
@@ -50,7 +52,7 @@ public class AgregarNoDocente extends JDialog {
 	 */
 	public AgregarNoDocente() {
 
-		setTitle("Agregar Estudiante");
+		setTitle("Agregar No Docente");
 		setBounds(100, 100, 500, 500);
 		setLocationRelativeTo(null);
 		setResizable(false);
@@ -138,7 +140,7 @@ public class AgregarNoDocente extends JDialog {
 		panelDatos.add(eAreaLaboral);
 
 		comboBoxArea = new JComboBox<AreaLaboral>();
-		comboBoxArea.setBounds(173, 207, 111, 20);
+		comboBoxArea.setBounds(173, 207, 140, 20);
 		comboBoxArea.setModel(
 				new DefaultComboBoxModel<AreaLaboral>(AreaLaboral.values())
 				);
@@ -207,7 +209,7 @@ public class AgregarNoDocente extends JDialog {
 			JOptionPane.showMessageDialog(this,
 					"El campo 'Dirección' no puede estar vacío",
 					"Error", JOptionPane.ERROR_MESSAGE);
-			textNombre.requestFocusInWindow();
+			textDireccion.requestFocusInWindow();
 			validacionExitosa = false;
 		}
 
@@ -226,7 +228,7 @@ public class AgregarNoDocente extends JDialog {
 				validacionExitosa = false;
 			}
 		}
-		
+
 		if(validacionExitosa && areaLaboral == null){
 			JOptionPane.showMessageDialog(this,
 					"El campo 'Área Laboral' no puede estar vacío",
@@ -237,11 +239,11 @@ public class AgregarNoDocente extends JDialog {
 		if (validacionExitosa) {
 
 			try {
-				
+				filial.addNoDocente(idTexto, nombreTexto, direccion, salario, areaLaboral);
 				limpiarCampos();
 
 			} catch (IllegalArgumentException ex) {
-				JOptionPane.showMessageDialog(this, "Error al crear el estudiante: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(this, "Error al crear el trabajador: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 			}
 		}
 	}
@@ -251,9 +253,10 @@ public class AgregarNoDocente extends JDialog {
 		textId.setText("");
 		textNombre.setText("");
 		textDireccion.setText("");
-		
+		textSalario.setText("");
+		comboBoxArea.setSelectedIndex(-1);
+
 	}
 }
 
 
-}
