@@ -62,22 +62,6 @@ public class Principal extends JFrame {
 		JMenu mnPrimerAo = new JMenu("Primer a\u00F1o");
 		mnAos.add(mnPrimerAo);
 
-		JMenu mnPlanificacinDocente = new JMenu("Planificaci\u00F3n docente");
-		mnPrimerAo.add(mnPlanificacinDocente);
-
-		JMenuItem mntmVerPlanificacinDocente = new JMenuItem("Ver planificaci\u00F3n docente");
-		mntmVerPlanificacinDocente.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(1);
-
-				cambiarPantalla(pantalla);
-			}
-		});
-		mnPlanificacinDocente.add(mntmVerPlanificacinDocente);
-
-		JMenuItem mntmAgregarPlanificacin = new JMenuItem("Agregar planificaci\u00F3n");
-		mnPlanificacinDocente.add(mntmAgregarPlanificacin);
-
 		JMenu mnGrupos = new JMenu("Grupos");
 		mnPrimerAo.add(mnGrupos);
 
@@ -121,24 +105,27 @@ public class Principal extends JFrame {
 		});
 		mnGrupos.add(mntmIf_3);
 
-		JMenu mnSegundoAo = new JMenu("Segundo a\u00F1o");
-		mnAos.add(mnSegundoAo);
-
-		JMenu mnPlanificacinDocente_3 = new JMenu("Planificaci\u00F3n docente");
-		mnSegundoAo.add(mnPlanificacinDocente_3);
-
-		JMenuItem mntmVerPlanificacinDocente_1 = new JMenuItem("Ver planificaci\u00F3n docente");
-		mntmVerPlanificacinDocente_1.addActionListener(new ActionListener() {
+		JMenuItem mntmCrearEstudiante = new JMenuItem("Crear estudiante");
+		mntmCrearEstudiante.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(2);
+				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 0);
+				dialogo.setVisible(true);
+			}
+		});
+		mnPrimerAo.add(mntmCrearEstudiante);
+
+		JMenuItem mntmPlanificacinDocente = new JMenuItem("Planificaci\u00F3n docente");
+		mntmPlanificacinDocente.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerPlanificacion pantalla = new VerPlanificacion(1);
 
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnPlanificacinDocente_3.add(mntmVerPlanificacinDocente_1);
+		mnPrimerAo.add(mntmPlanificacinDocente);
 
-		JMenuItem mntmAgregarPlanificacin_1 = new JMenuItem("Agregar planificaci\u00F3n");
-		mnPlanificacinDocente_3.add(mntmAgregarPlanificacin_1);
+		JMenu mnSegundoAo = new JMenu("Segundo a\u00F1o");
+		mnAos.add(mnSegundoAo);
 
 		JMenu mnGrupo = new JMenu("Grupos");
 		mnSegundoAo.add(mnGrupo);
@@ -193,24 +180,27 @@ public class Principal extends JFrame {
 		});
 		mnGrupo.add(mntmArrastre);
 
-		JMenu mnTercerAo = new JMenu("Tercer a\u00F1o");
-		mnAos.add(mnTercerAo);
-
-		JMenu mnPlanificacinDocente_1 = new JMenu("Planificaci\u00F3n docente");
-		mnTercerAo.add(mnPlanificacinDocente_1);
-
-		JMenuItem mntmVerPlanificacinDocente_2 = new JMenuItem("Ver planificaci\u00F3n docente");
-		mntmVerPlanificacinDocente_2.addActionListener(new ActionListener() {
+		JMenuItem mntmCrearEstudiante_1 = new JMenuItem("Crear estudiante");
+		mntmCrearEstudiante_1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(3);
+				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 1);
+				dialogo.setVisible(true);
+			}
+		});
+		mnSegundoAo.add(mntmCrearEstudiante_1);
+
+		JMenuItem mntmPlanificacinDocente_1 = new JMenuItem("Planificaci\u00F3n docente");
+		mntmPlanificacinDocente_1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerPlanificacion pantalla = new VerPlanificacion(2);
 
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnPlanificacinDocente_1.add(mntmVerPlanificacinDocente_2);
+		mnSegundoAo.add(mntmPlanificacinDocente_1);
 
-		JMenuItem mntmAgregarPlanificacin_2 = new JMenuItem("Agregar planificaci\u00F3n");
-		mnPlanificacinDocente_1.add(mntmAgregarPlanificacin_2);
+		JMenu mnTercerAo = new JMenu("Tercer a\u00F1o");
+		mnAos.add(mnTercerAo);
 
 		JMenu mnGrupos_1 = new JMenu("Grupos");
 		mnTercerAo.add(mnGrupos_1);
@@ -265,24 +255,27 @@ public class Principal extends JFrame {
 		});
 		mnGrupos_1.add(mntmArrastres);
 
-		JMenu mnCuartoAo = new JMenu("Cuarto a\u00F1o");
-		mnAos.add(mnCuartoAo);
-
-		JMenu mnPlanificacinDocente_2 = new JMenu("Planificaci\u00F3n docente");
-		mnCuartoAo.add(mnPlanificacinDocente_2);
-
-		JMenuItem mntmVerPlanificacinDocente_3 = new JMenuItem("Ver planificaci\u00F3n docente");
-		mntmVerPlanificacinDocente_3.addActionListener(new ActionListener() {
+		JMenuItem mntmCrearEstudiante_2 = new JMenuItem("Crear Estudiante");
+		mntmCrearEstudiante_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(4);
+				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 2);
+				dialogo.setVisible(true);
+			}
+		});
+		mnTercerAo.add(mntmCrearEstudiante_2);
+
+		JMenuItem mntmPlanificacinDocente_2 = new JMenuItem("Planificaci\u00F3n docente");
+		mntmPlanificacinDocente_2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerPlanificacion pantalla = new VerPlanificacion(3);
 
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnPlanificacinDocente_2.add(mntmVerPlanificacinDocente_3);
+		mnTercerAo.add(mntmPlanificacinDocente_2);
 
-		JMenuItem mntmAgregarPlanificacin_3 = new JMenuItem("Agregar planificaci\u00F3n");
-		mnPlanificacinDocente_2.add(mntmAgregarPlanificacin_3);
+		JMenu mnCuartoAo = new JMenu("Cuarto a\u00F1o");
+		mnAos.add(mnCuartoAo);
 
 		JMenu mnGrupos_2 = new JMenu("Grupos");
 		mnCuartoAo.add(mnGrupos_2);
@@ -337,24 +330,27 @@ public class Principal extends JFrame {
 		});
 		mnGrupos_2.add(mntmArrastres_1);
 
-		JMenu mnQuintoAo = new JMenu("Quinto a\u00F1o");
-		mnAos.add(mnQuintoAo);
-
-		JMenu mnPlanificacinDocente_4 = new JMenu("Planificaci\u00F3n docente");
-		mnQuintoAo.add(mnPlanificacinDocente_4);
-
-		JMenuItem mntmAgregarPlanificacin_4 = new JMenuItem("Agregar planificaci\u00F3n");
-		mnPlanificacinDocente_4.add(mntmAgregarPlanificacin_4);
-
-		JMenuItem mntmVerPlanificacinDocente_4 = new JMenuItem("Ver planificaci\u00F3n docente");
-		mntmVerPlanificacinDocente_4.addActionListener(new ActionListener() {
+		JMenuItem mntmCrearEstudiante_3 = new JMenuItem("Crear estudiante");
+		mntmCrearEstudiante_3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(5);
+				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 3);
+				dialogo.setVisible(true);
+			}
+		});
+		mnCuartoAo.add(mntmCrearEstudiante_3);
+
+		JMenuItem mntmPlanificacinDocente_3 = new JMenuItem("Planificaci\u00F3n docente");
+		mntmPlanificacinDocente_3.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerPlanificacion pantalla = new VerPlanificacion(4);
 
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnPlanificacinDocente_4.add(mntmVerPlanificacinDocente_4);
+		mnCuartoAo.add(mntmPlanificacinDocente_3);
+
+		JMenu mnQuintoAo = new JMenu("Quinto a\u00F1o");
+		mnAos.add(mnQuintoAo);
 
 		JMenu mnGrupos_3 = new JMenu("Grupos");
 		mnQuintoAo.add(mnGrupos_3);
@@ -409,24 +405,27 @@ public class Principal extends JFrame {
 		});
 		mnGrupos_3.add(mntmArrastres_2);
 
-		JMenu mnSextoAo = new JMenu("Sexto a\u00F1o");
-		mnAos.add(mnSextoAo);
-
-		JMenu mnPlanificacinDocente_5 = new JMenu("Planificaci\u00F3n docente");
-		mnSextoAo.add(mnPlanificacinDocente_5);
-
-		JMenuItem mntmVerPlanificacinDocente_5 = new JMenuItem("Ver planificaci\u00F3n docente");
-		mntmVerPlanificacinDocente_5.addActionListener(new ActionListener() {
+		JMenuItem mntmCrearEstudiante5 = new JMenuItem("Crear estudiante");
+		mntmCrearEstudiante5.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(6);
+				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 4);
+				dialogo.setVisible(true);
+			}
+		});
+		mnQuintoAo.add(mntmCrearEstudiante5);
+
+		JMenuItem mntmPlanificacinDocente_4 = new JMenuItem("Planificaci\u00F3n docente");
+		mntmPlanificacinDocente_4.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerPlanificacion pantalla = new VerPlanificacion(5);
 
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnPlanificacinDocente_5.add(mntmVerPlanificacinDocente_5);
+		mnQuintoAo.add(mntmPlanificacinDocente_4);
 
-		JMenuItem mntmAgregarPlanificacin_5 = new JMenuItem("Agregar planificaci\u00F3n");
-		mnPlanificacinDocente_5.add(mntmAgregarPlanificacin_5);
+		JMenu mnSextoAo = new JMenu("Sexto a\u00F1o");
+		mnAos.add(mnSextoAo);
 
 		JMenu mnGrupos_4 = new JMenu("Grupos");
 		mnSextoAo.add(mnGrupos_4);
@@ -481,41 +480,66 @@ public class Principal extends JFrame {
 		});
 		mnGrupos_4.add(mntmArrastres_3);
 
+		JMenuItem mntmCrearEstudiante_4 = new JMenuItem("Crear estudiante");
+		mntmCrearEstudiante_4.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 5);
+				dialogo.setVisible(true);
+			}
+		});
+		mnSextoAo.add(mntmCrearEstudiante_4);
+
+		JMenuItem mntmPlanificacinDocente_5 = new JMenuItem("Planificaci\u00F3n docente");
+		mntmPlanificacinDocente_5.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerPlanificacion pantalla = new VerPlanificacion(6);
+
+				cambiarPantalla(pantalla);
+			}
+		});
+		mnSextoAo.add(mntmPlanificacinDocente_5);
+
 		JMenu mnColectivoDeTrabajadores = new JMenu("Colectivo de trabajadores");
 		menuBar.add(mnColectivoDeTrabajadores);
+
+		JMenuItem mntmNoDocentes = new JMenuItem("No Docentes");
+		mntmNoDocentes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerNoDocentes pantalla = new VerNoDocentes();
+
+				cambiarPantalla(pantalla);
+			}
+		});
+		mnColectivoDeTrabajadores.add(mntmNoDocentes);
 
 		JMenu mnProfesores = new JMenu("Profesores");
 		mnColectivoDeTrabajadores.add(mnProfesores);
 
-		JMenuItem mntmAgregarProfesor = new JMenuItem("Agregar profesor");
-		mnProfesores.add(mntmAgregarProfesor);
+		JMenuItem mntmConsejoDeDirecin = new JMenuItem("Consejo de direci\u00F3n");
+		mnProfesores.add(mntmConsejoDeDirecin);
 
-		JMenuItem mntmVerProfesores = new JMenuItem("Ver profesores");
-		mnProfesores.add(mntmVerProfesores);
-
-		JMenu mnNoDocentes = new JMenu("No docentes");
-		mnColectivoDeTrabajadores.add(mnNoDocentes);
-
-		JMenuItem mntmVerNoDocentes = new JMenuItem("Ver no docentes");
-		mnNoDocentes.add(mntmVerNoDocentes);
-
-		JMenuItem mntmAgregarNoDocente = new JMenuItem("Agregar no docente");
-		mnNoDocentes.add(mntmAgregarNoDocente);
-
-		JMenu mnPlanDeEstudio = new JMenu("Plan de Estudio");
-		menuBar.add(mnPlanDeEstudio);
-
-		JMenuItem mntmAgregarAsignatura = new JMenuItem("Agregar asignatura");
-		mnPlanDeEstudio.add(mntmAgregarAsignatura);
-
-		JMenuItem mntmVerAsignaturas = new JMenuItem("Ver asignaturas");
-		mntmVerAsignaturas.addActionListener(new ActionListener() {
+		JMenuItem mntmListaProfesores = new JMenuItem("Lista profesores");
+		mntmListaProfesores.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerAsignaturas pantalla = new VerAsignaturas();
+				VerProfesores pantalla = new VerProfesores();
+
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnPlanDeEstudio.add(mntmVerAsignaturas);
+		mnProfesores.add(mntmListaProfesores);
+
+		JMenu mnPlanDeEstudios = new JMenu("Plan de estudios");
+		menuBar.add(mnPlanDeEstudios);
+
+		JMenuItem mntmAsignaturas = new JMenuItem("Asignaturas");
+		mntmAsignaturas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerAsignaturas pantalla = new VerAsignaturas();
+
+				cambiarPantalla(pantalla);
+			}
+		});
+		mnPlanDeEstudios.add(mntmAsignaturas);
 
 		JMenu mnEstadsticas = new JMenu("Estad\u00EDsticas");
 		menuBar.add(mnEstadsticas);
