@@ -31,7 +31,7 @@ public class VerPlanificacion extends JPanel {
 	/**
 	 * Create the panel.
 	 */
-	public VerPlanificacion(int anio) {
+	public VerPlanificacion(final int anio) {
 		if(anio > 6 || anio < 1)
 			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
 		
@@ -59,6 +59,8 @@ public class VerPlanificacion extends JPanel {
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				//CrearPlanificacionDocente dialogo = new CrearPlanificacionDocente();
+				
 			}
 		});
 		btnAgregar.setBounds(50, 90, 100, 25);
@@ -77,7 +79,7 @@ public class VerPlanificacion extends JPanel {
 		btnModificar.setBounds(300, 90, 100, 25);
 		add(btnModificar);
 		
-		
+		cargarTabla();
 	}
 	
 	public void cargarTabla(){

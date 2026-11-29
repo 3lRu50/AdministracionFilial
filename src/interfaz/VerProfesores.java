@@ -52,6 +52,8 @@ public class VerProfesores extends JPanel{
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				AgregarProfesor dialogo = new AgregarProfesor();
+				dialogo.setVisible(true);
 			}
 		});
 		btnAgregar.setBounds(50, 90, 100, 25);
@@ -69,6 +71,8 @@ public class VerProfesores extends JPanel{
 		JButton btnModificar = new JButton("Modificar");
 		btnModificar.setBounds(300, 90, 100, 25);
 		add(btnModificar);
+		
+		cargarTabla();
 	}
 	
 	public void cargarTabla(){

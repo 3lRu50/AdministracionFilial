@@ -30,8 +30,8 @@ public class VerEstudiantes extends JPanel {
 	/**
 	 * Create the panel.
 	 */
-	public VerEstudiantes(int anio, int grupo){
-		if(anio > 6 || anio < 2)
+	public VerEstudiantes(final int anio, int grupo){
+		if(anio > 6 || anio < 1)
 			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
 		
 		if(grupo > 4 || grupo < 1)
@@ -61,14 +61,6 @@ public class VerEstudiantes extends JPanel {
 		table.setModel(modelo);
 		scrollPane.setViewportView(table);
 		
-		JButton btnAgregar = new JButton("Agregar");
-		btnAgregar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
-		btnAgregar.setBounds(50, 90, 100, 25);
-		add(btnAgregar);
-		
 		JButton btnEliminar = new JButton("Eliminar");
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -79,14 +71,22 @@ public class VerEstudiantes extends JPanel {
 		add(btnEliminar);
 		
 		JButton btnModificar = new JButton("Modificar");
-		btnModificar.setBounds(300, 90, 100, 25);
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
+		btnModificar.setBounds(50, 90, 100, 25);
 		add(btnModificar);
+		
+		JButton btnNotas = new JButton("Notas");
+		btnNotas.setBounds(300, 90, 100, 25);
+		add(btnNotas);
+		
+		cargarTabla();
 	}
 	
 	public void cargarTabla(){
 		for(Estudiante n : Filial.getInstancia().getEstudiantesGrupo(anio, grupo))
 			modelo.addEstudiante(n.getCarnetId(), n.getNombre(), n.getDireccion(), n.getCentroLaboral(), n.getCentroLaboral(), n.getArrastre1(), n.getArrastre2());
 	}
-
-
 }
