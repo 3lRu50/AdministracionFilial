@@ -62,4 +62,16 @@ public class PlanEstudio {
 		}
 		return a;
 	}
+	
+	public ArrayList<String> getAsignaturasAnio(int anio){
+		
+		 ArrayList<String> nombres = new  ArrayList<String> ();
+		 
+		 for(Asignatura a : asignaturas){
+			 if(a.getAnio() == anio)
+				 nombres.add(a.getNombre());
+		 }
+		 
+		 return nombres;
+	}
 }

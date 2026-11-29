@@ -67,7 +67,7 @@ public class Asignatura {
 	public void setHorasLect(int horas){
 		
 		if(!validarRango(horas,1,200)){
-			throw new IllegalArgumentException("Escribe un número entre 1 y 200");
+			throw new IllegalArgumentException("Las horas deben ser un número entre 1 y 200");
 		}
 		this.horasLectivas = horas;
 	}

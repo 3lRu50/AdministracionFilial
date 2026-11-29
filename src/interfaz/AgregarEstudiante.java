@@ -27,6 +27,7 @@ public class AgregarEstudiante extends JDialog {
 	private final JPanel contentPanel = new JPanel();
 	private Filial filial = Filial.getInstancia();
 	private int anio;
+	private Principal padre;
 	private JTextField textId;
 	private JTextField textNombre;
 	private JTextField textDireccion;
@@ -34,9 +35,16 @@ public class AgregarEstudiante extends JDialog {
 	private JTextField textCentro;
 	private JTextField textSemestre1;
 	private JTextField textSemestre2;
+	private JLabel lblNumeroDeCi;
+	private JLabel eNombre;
+	private JLabel eDireccion;
+	private JLabel eCentro;
+	private JLabel eOrganismo;
+	private JLabel eArrastres;
 	
-	public AgregarEstudiante(Principal padre, int a) {
-		super(padre, true);
+	public AgregarEstudiante(Principal principal, int a) {
+		super(principal, true);
+		padre = principal;
 		anio = a;
 		setTitle("Agregar Estudiante");
         setBounds(100, 100, 500, 500);
@@ -76,7 +84,7 @@ public class AgregarEstudiante extends JDialog {
         contentPanel.add(panelDatos);
         
         // Campo CI
-        JLabel lblNumeroDeCi = new JLabel("Carnet de identidad:");
+        lblNumeroDeCi = new JLabel("Carnet de identidad:");
         lblNumeroDeCi.setFont(new Font("Arial", Font.PLAIN, 18));
         lblNumeroDeCi.setBounds(20, 30, 167, 20);
         panelDatos.add(lblNumeroDeCi);
@@ -87,7 +95,7 @@ public class AgregarEstudiante extends JDialog {
         panelDatos.add(textId);
         
         //nombre
-        JLabel eNombre = new JLabel("Nombre:");
+        eNombre = new JLabel("Nombre:");
         eNombre.setFont(new Font("Arial", Font.PLAIN, 18));
         eNombre.setBounds(20, 82, 73, 20);
         panelDatos.add(eNombre);
@@ -98,7 +106,7 @@ public class AgregarEstudiante extends JDialog {
         panelDatos.add(textNombre);
         
         //direccion
-        JLabel eDireccion = new JLabel("Dirección:");
+        eDireccion = new JLabel("Dirección:");
         eDireccion.setFont(new Font("Arial", Font.PLAIN, 18));
         eDireccion.setBounds(20, 128, 102, 20);
         panelDatos.add(eDireccion);
@@ -109,7 +117,7 @@ public class AgregarEstudiante extends JDialog {
         panelDatos.add(textDireccion );
         
         //centro laboral
-        JLabel eCentro = new JLabel("Centro Laboral:");
+        eCentro = new JLabel("Centro Laboral:");
         eCentro.setFont(new Font("Arial", Font.PLAIN, 18));
         eCentro.setBounds(20, 173, 132, 20);
         panelDatos.add(eCentro);
@@ -120,7 +128,7 @@ public class AgregarEstudiante extends JDialog {
         panelDatos.add(textCentro);
         
         //organismo
-        JLabel eOrganismo = new JLabel("Organismo:");
+        eOrganismo = new JLabel("Organismo:");
         eOrganismo.setFont(new Font("Arial", Font.PLAIN, 18));
         eOrganismo.setBounds(213, 173, 132, 20);
         panelDatos.add(eOrganismo);
@@ -132,7 +140,7 @@ public class AgregarEstudiante extends JDialog {
         
        
         //Arrastres
-        JLabel eArrastres = new JLabel("Arrastres:");
+        eArrastres = new JLabel("Arrastres:");
         eArrastres.setFont(new Font("Arial", Font.PLAIN, 18));
         eArrastres.setBounds(20, 252, 132, 20);
         panelDatos.add(eArrastres);
@@ -179,7 +187,7 @@ public class AgregarEstudiante extends JDialog {
 	
 
     private void agregarEstudiante() {
-        boolean validacionExitosa = true;
+        boolean datoIncorrecto = false;
         String idTexto = textId.getText().trim();
         String nombreTexto = textNombre.getText().trim();
         String direccion = textDireccion.getText().trim();
@@ -187,57 +195,57 @@ public class AgregarEstudiante extends JDialog {
         String organismo = textOrganismo.getText().trim();
         String arrastre1 = textSemestre1.getText().trim();
         String arrastre2 = textSemestre2.getText().trim();
-
-        if (idTexto.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                "El campo 'Carnet de identidad' no puede estar vacío",
-                "Error", JOptionPane.ERROR_MESSAGE);
-            textId.requestFocusInWindow();
-            validacionExitosa = false;
-        }
-
-        if (validacionExitosa && !idTexto.matches("\\d{11}")) {
-            JOptionPane.showMessageDialog(this, "El ID debe contener exactamente 11 dígitos numéricos.", "Error", JOptionPane.ERROR_MESSAGE);
-            textId.requestFocusInWindow();
-            validacionExitosa = false;
-        }
-
-        if (validacionExitosa && nombreTexto.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                "El campo 'Nombre' no puede estar vacío",
-                "Error", JOptionPane.ERROR_MESSAGE);
-            textNombre.requestFocusInWindow();
-            validacionExitosa = false;
-        }
-
-        if (validacionExitosa && direccion.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                "El campo 'Dirección' no puede estar vacío",
-                "Error", JOptionPane.ERROR_MESSAGE);
-            textDireccion.requestFocusInWindow();
-            validacionExitosa = false;
-        }
         
-        if (validacionExitosa && centro.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                "El campo 'Centro' no puede estar vacío",
-                "Error", JOptionPane.ERROR_MESSAGE);
-            textCentro.requestFocusInWindow();
-            validacionExitosa = false;
-        }
+        if (idTexto == null || idTexto.isEmpty()){
+        	lblNumeroDeCi.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			lblNumeroDeCi.setForeground(Color.BLACK);
         
-        if (validacionExitosa && organismo.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                "El campo 'Organismo' no puede estar vacío",
-                "Error", JOptionPane.ERROR_MESSAGE);
-            textOrganismo.requestFocusInWindow();
-            validacionExitosa = false;
-        }
+        if (nombreTexto == null || nombreTexto.isEmpty()){
+			eNombre.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eNombre.setForeground(Color.BLACK);
 
-        if (validacionExitosa) {
+        
+        if (direccion == null || direccion.isEmpty()){
+			eDireccion.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eDireccion.setForeground(Color.BLACK);
+
+        
+        if (centro == null || centro.isEmpty()){
+			eCentro.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eCentro.setForeground(Color.BLACK);
+        
+        
+        if (organismo == null || organismo.isEmpty()){
+			eOrganismo.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eOrganismo.setForeground(Color.BLACK);
+        
+        
+		if (datoIncorrecto)
+			JOptionPane.showMessageDialog(AgregarEstudiante.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
+		
+		
+
+       
+        if (!datoIncorrecto) {
 
             try {
               filial.addEstudiante(anio, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
+              JOptionPane.showMessageDialog(this, "Estudiante agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
               limpiarCampos();
 
             } catch (IllegalArgumentException ex) {

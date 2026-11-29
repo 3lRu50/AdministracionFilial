@@ -155,6 +155,16 @@ public class Estudiante extends Persona {
 		this.arrastre2 = arrastre2;
 	}
 
+	public ArrayList<String> getArrastres(){
+		
+		ArrayList<String> arrastres = new ArrayList<String>();
+		if(arrastre1 != null)
+			arrastres.add(arrastre1);
+		if(arrastre2 != null)
+			arrastres.add(arrastre2);
+		
+		return arrastres;
+	}
 	
 	
 
