@@ -186,6 +186,27 @@ public class Anio {
 	public ArrayList<Estudiante> getEstudianesGrupo(int i) {
 		return estudiantes;
 	}
+
+	public void eliminarEstudiante(int grupo, int estudiante) {
+		grupos.remove(estudiante);
+	}
+
+	public void eliminarPlanificacion(int planificacion) {
+		planificaciones.remove(planificacion);
+	}
+
+	public void agregarEvaluacion1raConvo(int grupo, int estudiante, int nota, String asignatura) {
+		grupos.get(grupo).agregarEvaluacion1raConvo(estudiante, nota, asignatura);
+	}
+
+	public void agregarEvaluacion2daConvo(int grupo, int estudiante, int nota1,
+			int nota2, String asignatura) {
+		grupos.get(grupo).agregarEvaluacion2daConvo(estudiante, nota1, nota2, asignatura);
+	}
+
+	public void agregarEvaluacionAbonada(int grupo, int estudiante, int nota, String asignatura) {
+		grupos.get(grupo).agregarEvaluacionAbonada(estudiante, nota, asignatura);
+	}
 }
 
 

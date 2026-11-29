@@ -50,4 +50,16 @@ public class Grupo {
 	public String getNombreEstudiante(int estudiante) {
 		return estudiantes.get(estudiante).getNombre();
 	}
+
+	public void agregarEvaluacion1raConvo(int estudiante, int nota, String asignatura) {
+		estudiantes.get(estudiante).agregarEvaluacion1raConvo(asignatura, nota);
+	}
+
+	public void agregarEvaluacion2daConvo(int estudiante, int nota1, int nota2, String asignatura) {
+		estudiantes.get(estudiante).agregarEvaluacion2daConvo(asignatura, nota1, nota2);
+	}
+
+	public void agregarEvaluacionAbonada(int estudiante, int nota, String asignatura) {
+		estudiantes.get(estudiante).agregarEvaluacionAbonada(asignatura, nota);
+	}
 }

@@ -62,4 +62,8 @@ public class PlanEstudio {
 		}
 		return a;
 	}
+
+	public void eliminarAsignatura(int asignatura) {
+		asignaturas.remove(asignatura);
+	}
 }

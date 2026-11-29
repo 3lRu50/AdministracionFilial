@@ -126,4 +126,53 @@ public class ColectivoTrabajadores {
 		
 		return noDocentes;
 	}
+	
+	public int getPosNoDocente(int enLista){
+		int pos = -1;
+		int cantNoDocentes = 0;
+		
+		for(int i = 0; i < trabajadores.size() && pos == -1; i++)
+			if(trabajadores.get(i) instanceof NoDocente){
+				if(cantNoDocentes-1 == enLista)
+					pos = i;
+					
+				cantNoDocentes++;
+			}
+				
+		return pos;
+	}
+	
+	public int getPosProfesor(int enLista){
+		int pos = -1;
+		int cantNoDocentes = 0;
+		
+		for(int i = 0; i < trabajadores.size() && pos == -1; i++)
+			if(trabajadores.get(i) instanceof Profesor){
+				if(cantNoDocentes-1 == enLista)
+					pos = i;
+					
+				cantNoDocentes++;
+			}
+				
+		return pos;
+	}
+	
+
+	public void eliminarNoDocente(int noDocente) {
+		int pos = getPosNoDocente(noDocente);
+		
+		if(pos == -1)
+			throw new IllegalArgumentException("ERROR: el no docente no existe");
+	
+		trabajadores.remove(pos);
+	}
+
+	public void eliminarProfesor(int profe) {
+		int pos = getPosNoDocente(profe);
+		
+		if(pos == -1)
+			throw new IllegalArgumentException("ERROR: el profesor no existe");
+	
+		trabajadores.remove(pos);
+	}
 }

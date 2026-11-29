@@ -52,10 +52,39 @@ public final class Filial {
 	
 	
 	//Notas
-	public void agregarNota(String carnetIdEstudiante, int anio, String asignatura){
+	public void agregarEvaluacion1raConvo(int anio, int grupo, int estudiante, int nota, String asignatura){
 		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
+		
+		if(estudiante < 0)
+			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
 		
 		
+		anios.get(anio).agregarEvaluacion1raConvo(grupo, estudiante, nota, asignatura);
+	}
+	
+	
+	public void agregarEvaluacion2daConvo(int anio, int grupo, int estudiante, int nota1, int nota2, String asignatura){
+		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
+		
+		if(estudiante < 0)
+			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
+		
+		
+		anios.get(anio).agregarEvaluacion2daConvo(grupo, estudiante, nota1, nota2, asignatura);
+	}
+	
+	
+	public void agregarEvaluacionAbonada(int anio, int grupo, int estudiante, int nota, String asignatura){
+		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
+		
+		if(estudiante < 0)
+			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
+		
+		
+		anios.get(anio).agregarEvaluacion1raConvo(grupo, estudiante, nota, asignatura);
 	}
 	
 	
@@ -142,5 +171,26 @@ public final class Filial {
 	public String getNombreEstudiante(int anio, int grupo, int estudiante) {
 		validacionGrupoEnRango(grupo);
 		return anios.get(anio-1).getNombreEstudiante(grupo-1, estudiante);
+	}
+
+	public void eliminarEstudiante(int anio, int grupo, int estudiante) {
+		anios.get(anio).eliminarEstudiante(grupo, estudiante);
+	}
+
+	public void eliminarAsignatura(int asignatura) {
+		planEstudio.eliminarAsignatura(asignatura);
+	}
+
+	public void eliminarPlanificacion(int anio, int planificacion) {
+		validacionAnioEnRango(anio);
+		anios.get(anio).eliminarPlanificacion(planificacion);
+	}
+
+	public void eliminarNoDocente(int noDocente) {
+		colectivoTrabajadores.eliminarNoDocente(noDocente);
+	}
+
+	public void eliminarProfesor(int profe) {
+		colectivoTrabajadores.eliminarProfesor(profe);
 	}
 }

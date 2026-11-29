@@ -39,19 +39,19 @@ public class Estudiante extends Persona {
 
 	
 	//agregarEvaluaciones
-	public final void agregarNota(String asignatura, int pruebaFinal, int revalorizacion){
+	public final void agregarEvaluacion2daConvo(String asignatura, int pruebaFinal, int revalorizacion){
 		validacionExisteAsignatura(asignatura);
 
 		notas.add(new Evaluacion(asignatura, pruebaFinal, revalorizacion));
 	}
 
-	public final void agregarNota(String asignatura, int notaFinal){
+	public final void agregarEvaluacion1raConvo(String asignatura, int notaFinal){
 		validacionExisteAsignatura(asignatura);
 
 		notas.add(new Evaluacion(asignatura, notaFinal));
 	}
 
-	public final void agregarAbonada(String asignatura, int nota){
+	public final void agregarEvaluacionAbonada(String asignatura, int nota){
 		validacionExisteAsignatura(asignatura);
 
 		notas.add(new Evaluacion(asignatura, nota, true));
