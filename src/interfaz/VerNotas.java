@@ -1,0 +1,119 @@
+package interfaz;
+
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.JTable;
+import javax.swing.JScrollPane;
+import javax.swing.JLabel;
+
+import java.awt.Font;
+import java.awt.SystemColor;
+
+import javax.swing.SwingConstants;
+
+import util.VerNotasTableModel;
+
+import java.awt.Color;
+
+import logica.Evaluacion;
+import logica.Filial;
+
+public class VerNotas extends JDialog {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private final JPanel contentPanel = new JPanel();
+	private JTable table;
+	private int anio, grupo, estudiante;
+	private VerNotasTableModel modelo;
+
+
+	/**
+	 * Create the dialog.
+	 */
+	public VerNotas(int anio, int grupo, int estudiante) {
+		if(anio > 6 || anio < 1)
+			throw new IllegalArgumentException("ERROR: el a\u00F3o debes estar entre 1 y 6");
+		if(grupo > 4 || grupo < 1)
+			throw new IllegalArgumentException("ERROR: el grupo dege estar entre 1 y 4");
+		if(estudiante < 1)
+			throw new IllegalArgumentException("ERROR: se debe selecionar un estudiante");
+		
+		
+		setBounds(100, 100, 715, 500);
+		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
+		getContentPane().add(contentPanel, BorderLayout.CENTER);
+		contentPanel.setLayout(null);
+		
+		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBounds(50, 130, 600, 275);
+		contentPanel.add(scrollPane);
+		{
+			modelo = new VerNotasTableModel();
+			
+			table = new JTable();
+			table.setModel(modelo);
+			scrollPane.setViewportView(table);
+		}
+		
+		JLabel lblNotas = new JLabel("Notas | " + Filial.getInstancia().getNombreEstudiante(anio, grupo, estudiante));
+		lblNotas.setOpaque(true);
+		lblNotas.setBackground(SystemColor.textHighlight);
+		lblNotas.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNotas.setForeground(Color.BLACK);
+		lblNotas.setFont(new Font("Arial", Font.BOLD, 20));
+		lblNotas.setBounds(0, 0, 697, 50);
+		contentPanel.add(lblNotas);
+		
+		JButton btnAgregarNota = new JButton("Agregar nota");
+		btnAgregarNota.setBounds(50, 75, 110, 25);
+		contentPanel.add(btnAgregarNota);
+		
+		JButton btnEliminarNota = new JButton("Eliminar nota");
+		btnEliminarNota.setBounds(540, 75, 110, 25);
+		contentPanel.add(btnEliminarNota);
+		{
+			JPanel buttonPane = new JPanel();
+			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
+			getContentPane().add(buttonPane, BorderLayout.SOUTH);
+			{
+				JButton okButton = new JButton("OK");
+				okButton.setActionCommand("OK");
+				buttonPane.add(okButton);
+				getRootPane().setDefaultButton(okButton);
+			}
+			{
+				JButton cancelButton = new JButton("Cancel");
+				cancelButton.setActionCommand("Cancel");
+				buttonPane.add(cancelButton);
+			}
+		}
+		
+		cargarTabla();
+	}
+	
+	public void cargarTabla(){
+		for(Evaluacion e : Filial.getInstancia().getEvaluaciones(anio, grupo, estudiante)){
+			String nota1 = e.getNota1() +"", nota2 = e.getNota2() +"", abonado = "";
+			
+			if(e.isAbonado()){
+				abonado = nota1;
+				nota1 = "";
+			}
+			
+			if(nota2.equals("0"))
+				nota2 = "";
+					
+			
+			modelo.addEvaluacion(e.getAsignatura(), nota1, nota2, abonado, e.getNotaFinal() +"");
+		}
+	}
+}

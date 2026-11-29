@@ -55,6 +55,7 @@ public final class Filial {
 	public void agregarNota(String carnetIdEstudiante, int anio, String asignatura){
 		validacionAnioEnRango(anio);
 		
+		
 	}
 	
 	
@@ -78,15 +79,29 @@ public final class Filial {
 	}
 
 	public static boolean anioEnRango(int anio){
-		return anio >= 1 && anio <= 5;
+		return anio >= 1 && anio <= 6;
 	}
 
 	public void validacionAnioEnRango(int anio){
 		if(!anioEnRango(anio))
 			throw new IllegalArgumentException("ERROR: el año debe ser un entero entre 1 y 6");
 	}
+	
+	
+	public static boolean grupoEnRango(int anio){
+		return anio >= 1 && anio <= 4;
+	}
+
+	public void validacionGrupoEnRango(int grupo){
+		if(!anioEnRango(grupo))
+			throw new IllegalArgumentException("ERROR: el grupo debe ser un entero entre 1 y 4");
+	}
 
 
+	
+	
+	
+	///metodos para listas
 	public ArrayList<Profesor> getProfesores(){
 		return colectivoTrabajadores.getProfesores();
 	}
@@ -95,11 +110,37 @@ public final class Filial {
 		return planEstudio.getAsignatura();
 	}
 	
-	public ArrayList<PlanificacionDocente> getPlanificaciones(int anio){
+	public ArrayList<PlanificacionDocente> getPlanificaciones(int anio){	
+		validacionAnioEnRango(anio);
 		return anios.get(anio-1).gerPlanificaciones();
 	}
 	
-	public ArrayList<NoDocente>getNoDocentes(){
+	public ArrayList<Arrastre> getGruposArrastre(int anio){
+		validacionAnioEnRango(anio);
+		return anios.get(anio-1).getArrastres();
+	}
+	
+	
+	public ArrayList<Estudiante> getEstudiantesGrupo(int anio, int grupo){
+		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
+		return anios.get(anio-1).getEstudianesGrupo(grupo-1);
+	}
+	
+	
+	public ArrayList<NoDocente> getNoDocentes(){
 		return colectivoTrabajadores.getNoDocentes();
+	}
+	
+	public ArrayList<Evaluacion> getEvaluaciones(int anio, int grupo, int estudiante){
+		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
+		return anios.get(anio-1).getEvaluacionesEstudiante(grupo-1, estudiante);
+	}
+
+	
+	public String getNombreEstudiante(int anio, int grupo, int estudiante) {
+		validacionGrupoEnRango(grupo);
+		return anios.get(anio-1).getNombreEstudiante(grupo-1, estudiante);
 	}
 }

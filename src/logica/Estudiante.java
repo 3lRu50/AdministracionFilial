@@ -155,6 +155,7 @@ public class Estudiante extends Persona {
 		this.arrastre2 = arrastre2;
 	}
 
+<<<<<<< HEAD
 	public ArrayList<String> getArrastres(){
 		
 		ArrayList<String> arrastres = new ArrayList<String>();
@@ -165,6 +166,17 @@ public class Estudiante extends Persona {
 		
 		return arrastres;
 	}
+=======
+	public ArrayList<Evaluacion> getEvaluaciones() {
+		ArrayList<Evaluacion> n = new ArrayList<>();
+		
+		for(Evaluacion e : notas)
+			n.add(e);
+			
+		return n;
+	}
+
+>>>>>>> db060d903fd2f8ac0ebfa1f5a381ae57b9343087
 	
 	
 

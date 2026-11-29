@@ -9,6 +9,7 @@ public class Evaluacion {
 	private int nota2;
 	private boolean abonado;
 
+	//deberia haber una jerarquia de herencia con evaluacion?
 	public Evaluacion(String asignatura, int pruebaFinal, int revalorizacion) {
 		Persona.stringValido("asignatura", asignatura);
 		
@@ -116,6 +117,13 @@ public class Evaluacion {
 			nota = nota2;
 		
 		return nota;
+	}
+	
+	public int getNota1(){
+		return nota1;
+	}
+	public int getNota2(){
+		return nota2;
 	}
 
 }

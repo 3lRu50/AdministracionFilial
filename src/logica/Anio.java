@@ -41,11 +41,15 @@ public class Anio {
 			grupos.add(g);
 		}
 	}
+<<<<<<< HEAD
 	
 	public Grupo getGrupo(int i){
 		
 		return grupos.get(i-1);
 	}
+=======
+
+>>>>>>> db060d903fd2f8ac0ebfa1f5a381ae57b9343087
 
 
 	private void crearSemestres(){
@@ -61,60 +65,66 @@ public class Anio {
 		if(arrastre1 != null || arrastre2 != null){
 			validarArrastre(arrastre1,arrastre2);
 		}
-	Estudiante e = new Estudiante(carnetId,nombre,direccion,centroLaboral,organismo, arrastre1, arrastre2);
-	agregarEnArrastre(e,arrastre1,arrastre2);
-	agregarGrupo(e);
-	estudiantes.add(e);	
-
-
-}
-
-private void agregarGrupo(Estudiante e){
-
-	Grupo menor = grupos.get(0);
-
-	for(Grupo g : grupos){
-		if( g.getCantEstudiantes() < menor.getCantEstudiantes()){
-			menor = g;
-		}
+		Estudiante e = new Estudiante(carnetId,nombre,direccion,centroLaboral,organismo, arrastre1, arrastre2);
+		agregarEnArrastre(e,arrastre1,arrastre2);
+		agregarGrupo(e);
+		estudiantes.add(e);	
 	}
 
-	menor.agregarEstudiante(e);
-}
-private void validarArrastre(String arr1,String arr2){
+	private void agregarGrupo(Estudiante e){
 
-	PlanEstudio plan = PlanEstudio.getInstancia(); 
+		Grupo menor = grupos.get(0);
 
-	if(arr1 != null && arr2!= null){
-		if(plan.existeAsignatura(arr1) && plan.existeAsignatura(arr2)){
-			if(plan.getSemestre(arr1) == plan.getSemestre(arr2)){
-				throw new IllegalArgumentException("Error.Las asignaturas deben ser de distinto semestre");
+		for(Grupo g : grupos){
+			if( g.getCantEstudiantes() < menor.getCantEstudiantes()){
+				menor = g;
 			}
-		}else{
-			throw new IllegalArgumentException("Error.Las asignaturas deben existir en el plan de estudio");
 		}
 
-	}else if(arr1 != null){
-		if(!plan.existeAsignatura(arr1)){
-			throw new IllegalArgumentException("Error.La asignatura debe existir en el plan de estudio");
-		}
-	}else if(arr2 != null){
-		if(!plan.existeAsignatura(arr2)){
-			throw new IllegalArgumentException("Error.La asignatura debe existir en el plan de estudio");
+		menor.agregarEstudiante(e);
+	}
+	private void validarArrastre(String arr1,String arr2){
+
+		PlanEstudio plan = PlanEstudio.getInstancia(); 
+
+		if(arr1 != null && arr2!= null){
+			if(plan.existeAsignatura(arr1) && plan.existeAsignatura(arr2)){
+				if(plan.getSemestre(arr1) == plan.getSemestre(arr2)){
+					throw new IllegalArgumentException("Error.Las asignaturas deben ser de distinto semestre");
+				}
+			}else{
+				throw new IllegalArgumentException("Error.Las asignaturas deben existir en el plan de estudio");
+			}
+
+		}else if(arr1 != null){
+			if(!plan.existeAsignatura(arr1)){
+				throw new IllegalArgumentException("Error.La asignatura debe existir en el plan de estudio");
+			}
+		}else if(arr2 != null){
+			if(!plan.existeAsignatura(arr2)){
+				throw new IllegalArgumentException("Error.La asignatura debe existir en el plan de estudio");
+			}
 		}
 	}
-}
+
+	public ArrayList<Arrastre> getArrastres(){
+		ArrayList<Arrastre> arrs = new ArrayList<>();
+
+		for(Semestre s : semestres)
+			arrs.addAll(s.getGruposArrastre());
+
+		return arrs;
+	}
 
 
+	private void agregarEnArrastre(Estudiante e, String arr1, String arr2){
 
-private void agregarEnArrastre(Estudiante e, String arr1, String arr2){
+		PlanEstudio plan = PlanEstudio.getInstancia();
 
-	PlanEstudio plan = PlanEstudio.getInstancia();
-
-	 if(arr1 != null){
+		if(arr1 != null){
 			semestres.get(plan.getSemestre(arr1) - 1).agregarEstudianteArrastres(e, arr1);
-	 }
-	 if(arr2 != null){
+		}
+		if(arr2 != null){
 			semestres.get(plan.getSemestre(arr2) - 1).agregarEstudianteArrastres(e, arr2);
 		}
 	}		
@@ -122,56 +132,68 @@ private void agregarEnArrastre(Estudiante e, String arr1, String arr2){
 
 
 
-public boolean existeId(String id){
+	public boolean existeId(String id){
 
-	boolean encontrado = false;
-	int i;
-	for(i = 0; i < estudiantes.size() && !encontrado; i++){
-		if(estudiantes.get(i).carnetEs(id))
-			encontrado = true;
+		boolean encontrado = false;
+		int i;
+		for(i = 0; i < estudiantes.size() && !encontrado; i++){
+			if(estudiantes.get(i).carnetEs(id))
+				encontrado = true;
+		}
+		return encontrado;
 	}
-	return encontrado;
-}
 
-public void crearPlanificacion(Profesor profesor, Asignatura asignatura, Grupo grupo){
+	public void crearPlanificacion(Profesor profesor, Asignatura asignatura, Grupo grupo){
 
-	if(profesor == null || asignatura == null || grupo == null)
-		throw new IllegalArgumentException("Error. Debe ingresar todos los datos");
+		if(profesor == null || asignatura == null || grupo == null)
+			throw new IllegalArgumentException("Error. Debe ingresar todos los datos");
 
-	if(asignatura.getAnio() != anioAcademico)
-		throw new IllegalArgumentException("Error. La asignatura no corresponde a este año");
+		if(asignatura.getAnio() != anioAcademico)
+			throw new IllegalArgumentException("Error. La asignatura no corresponde a este año");
 
-	if(grupo.getAnio() != anioAcademico)
-		throw new IllegalArgumentException("Error. El grupo no corresponde a este año");
+		if(grupo.getAnio() != anioAcademico)
+			throw new IllegalArgumentException("Error. El grupo no corresponde a este año");
 
-	PlanificacionDocente plan = new PlanificacionDocente(profesor,asignatura,grupo);
-	existePlanificacion(plan);
-	planificaciones.add(plan);
+		PlanificacionDocente plan = new PlanificacionDocente(profesor,asignatura,grupo);
+		existePlanificacion(plan);
+		planificaciones.add(plan);
 
-}
-
-private void existePlanificacion(PlanificacionDocente p){
-
-	for(PlanificacionDocente plan : planificaciones){
-		if(p.getAsignatura() == plan.getAsignatura() && p.getGrupo() == plan.getGrupo() && p.getProfesor() == plan.getProfesor())
-			throw new IllegalArgumentException("Error. Esta planificación ya existe"); 
 	}
-}
 
-public ArrayList<PlanificacionDocente> gerPlanificaciones(){
-	return planificaciones;
-}
+	private void existePlanificacion(PlanificacionDocente p){
 
-public ArrayList<Grupo> getGrupos(){
-
-	ArrayList<Grupo> nuevo = new ArrayList<Grupo>();
-
-	nuevo.addAll(grupos);
-	for(Semestre s : semestres){
-		nuevo.addAll(s.getGruposArrastre());
+		for(PlanificacionDocente plan : planificaciones){
+			if(p.getAsignatura() == plan.getAsignatura() && p.getGrupo() == plan.getGrupo() && p.getProfesor() == plan.getProfesor())
+				throw new IllegalArgumentException("Error. Esta planificación ya existe"); 
+		}
 	}
-	return nuevo;
-}
+
+	public ArrayList<PlanificacionDocente> gerPlanificaciones(){
+		return planificaciones;
+	}
+
+	public ArrayList<Grupo> getGrupos(){
+
+		ArrayList<Grupo> nuevo = new ArrayList<Grupo>();
+
+		nuevo.addAll(grupos);
+		for(Semestre s : semestres){
+			nuevo.addAll(s.getGruposArrastre());
+		}
+		return nuevo;
+	}
+
+	public ArrayList<Evaluacion> getEvaluacionesEstudiante(int grupo, int estudiante){
+		return grupos.get(grupo).getEvaluacionesEstudiante(estudiante);
+	}
+
+	public String getNombreEstudiante(int grupo, int estudiante) {
+		return grupos.get(estudiante).getNombreEstudiante(estudiante);
+	}
+
+	public ArrayList<Estudiante> getEstudianesGrupo(int i) {
+		return estudiantes;
+	}
 }
 
 
