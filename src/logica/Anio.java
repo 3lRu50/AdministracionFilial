@@ -147,6 +147,17 @@ public class Anio {
 	public ArrayList<PlanificacionDocente> gerPlanificaciones(){
 		return planificaciones;
 	}
+	
+	public ArrayList<Grupo> getGrupos(){
+		
+		ArrayList<Grupo> nuevo = new ArrayList<Grupo>();
+		
+		nuevo.addAll(grupos);
+		for(Semestre s : semestres){
+			nuevo.addAll(s.getGruposArrastre());
+		}
+		return nuevo;
+	}
 }
 
 
