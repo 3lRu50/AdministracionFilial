@@ -41,17 +41,12 @@ public class Anio {
 			grupos.add(g);
 		}
 	}
-<<<<<<< HEAD
 	
 	public Grupo getGrupo(int i){
 		
 		return grupos.get(i-1);
 	}
-=======
-
->>>>>>> db060d903fd2f8ac0ebfa1f5a381ae57b9343087
-
-
+	
 	private void crearSemestres(){
 		int i = 0;
 		for(i = 0; i < 2; i++){
