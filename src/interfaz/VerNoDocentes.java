@@ -63,7 +63,12 @@ public class VerNoDocentes extends JPanel {
 		JButton btnEliminar = new JButton("Eliminar");
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+				int noDocente = table.getSelectedRow();
+
+				if(noDocente != -1){
+					modelo.deleteNoDocente(noDocente);
+					Filial.getInstancia().eliminarNoDocente(noDocente);
+				}
 			}
 		});
 		btnEliminar.setBounds(550, 90, 100, 25);

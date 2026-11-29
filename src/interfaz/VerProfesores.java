@@ -62,7 +62,12 @@ public class VerProfesores extends JPanel{
 		JButton btnEliminar = new JButton("Eliminar");
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				int profe = table.getSelectedRow();
 
+				if(profe != -1){
+					modelo.deleteProfesor(profe);
+					Filial.getInstancia().eliminarProfesor(profe);
+				}
 			}
 		});
 		btnEliminar.setBounds(550, 90, 100, 25);

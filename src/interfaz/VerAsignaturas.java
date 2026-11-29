@@ -65,7 +65,12 @@ public class VerAsignaturas extends JPanel {
 		JButton btnEliminar = new JButton("Eliminar");
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+				int asignatura = table.getSelectedRow();
+
+				if(asignatura != -1){
+					modelo.deleteAsignatura(asignatura);
+					Filial.getInstancia().eliminarAsignatura(asignatura);
+				}
 			}
 		});
 		btnEliminar.setBounds(550, 90, 100, 25);

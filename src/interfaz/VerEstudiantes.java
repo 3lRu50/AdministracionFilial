@@ -30,19 +30,19 @@ public class VerEstudiantes extends JPanel {
 	/**
 	 * Create the panel.
 	 */
-	public VerEstudiantes(final int anio, int grupo){
+	public VerEstudiantes(final int anio, final int grupo){
 		if(anio > 6 || anio < 1)
 			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
-		
+
 		if(grupo > 4 || grupo < 1)
 			throw new IllegalArgumentException("ERROR: el grupo debe estar entre 1 y 4");
-		
+
 		this.grupo = grupo;
 		this.anio = anio;
-		
+
 		setBounds(100,100, 700, 500);
 		setLayout(null);
-		
+
 		JLabel lblVerAsignaturas = new JLabel("Ver estudiantes | grupo " + grupo + ", a\u00F1o " + anio);
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 20));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
@@ -51,25 +51,30 @@ public class VerEstudiantes extends JPanel {
 		lblVerAsignaturas.setBounds(0, 0, 700, 47);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
 		add(lblVerAsignaturas);
-		
+
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.setBounds(50, 150, 600, 330);
 		add(scrollPane);
-		
+
 		table = new JTable();
 		modelo = new EstudianteTableModel();
 		table.setModel(modelo);
 		scrollPane.setViewportView(table);
-		
+
 		JButton btnEliminar = new JButton("Eliminar");
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+				int estudiante = table.getSelectedRow();
+
+				if(estudiante != -1){
+					modelo.deleteEstudiante(estudiante);
+					Filial.getInstancia().eliminarEstudiante(anio, grupo, estudiante);
+				}
 			}
 		});
 		btnEliminar.setBounds(550, 90, 100, 25);
 		add(btnEliminar);
-		
+
 		JButton btnModificar = new JButton("Modificar");
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -77,14 +82,25 @@ public class VerEstudiantes extends JPanel {
 		});
 		btnModificar.setBounds(50, 90, 100, 25);
 		add(btnModificar);
-		
+
 		JButton btnNotas = new JButton("Notas");
+		btnNotas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int estudiante = table.getSelectedRow();
+
+				if(estudiante != -1){
+					VerNotas dialogo = new VerNotas(anio, grupo, estudiante);
+
+					dialogo.setVisible(true);
+				}
+			}
+		});
 		btnNotas.setBounds(300, 90, 100, 25);
 		add(btnNotas);
-		
+
 		cargarTabla();
 	}
-	
+
 	public void cargarTabla(){
 		for(Estudiante n : Filial.getInstancia().getEstudiantesGrupo(anio, grupo))
 			modelo.addEstudiante(n.getCarnetId(), n.getNombre(), n.getDireccion(), n.getCentroLaboral(), n.getCentroLaboral(), n.getArrastre1(), n.getArrastre2());

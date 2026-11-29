@@ -70,7 +70,12 @@ public class VerPlanificacion extends JPanel {
 		JButton btnEliminar = new JButton("Eliminar");
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				int planificacion = table.getSelectedRow();
 
+				if(planificacion != -1){
+					modelo.deletePlanificacion(planificacion);
+					Filial.getInstancia().eliminarPlanificacion(anio, planificacion);
+				}
 			}
 		});
 		btnEliminar.setBounds(550, 90, 100, 25);

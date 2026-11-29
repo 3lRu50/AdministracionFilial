@@ -22,6 +22,8 @@ import java.awt.Color;
 
 import logica.Evaluacion;
 import logica.Filial;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class VerNotas extends JDialog {
 
@@ -74,6 +76,12 @@ public class VerNotas extends JDialog {
 		contentPanel.add(lblNotas);
 		
 		JButton btnAgregarNota = new JButton("Agregar nota");
+		btnAgregarNota.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				
+			}
+		});
 		btnAgregarNota.setBounds(50, 75, 110, 25);
 		contentPanel.add(btnAgregarNota);
 		
