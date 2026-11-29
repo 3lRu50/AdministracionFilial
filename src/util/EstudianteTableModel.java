@@ -12,7 +12,7 @@ public class EstudianteTableModel extends DefaultTableModel {
 
 
 	public EstudianteTableModel() {
-		String[] columnas = {"Carnet de identidad", "Nombre", "Direccion", "Centro Laboral", "Organismo", "Primer arrastre", "Segundo arrastre"};
+		String[] columnas = {"CI", "Nombre", "Direcci\u00F3n", "Centro Laboral", "Organismo", "1er arrastre", "2do arrastre"};
 
 		setColumnIdentifiers(columnas);
 	}
