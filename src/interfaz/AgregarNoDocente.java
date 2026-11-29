@@ -1,6 +1,7 @@
 package interfaz;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.SystemColor;
@@ -28,29 +29,22 @@ public class AgregarNoDocente extends JDialog {
 
 	private final JPanel contentPanel = new JPanel();
 	private Filial filial = Filial.getInstancia();
+	private Principal padre;
 	private JTextField textNombre;
 	private JTextField textDireccion;
 	private JTextField textId;
 	private JComboBox<AreaLaboral> comboBoxArea;
 	private JTextField textSalario;
+	private JLabel lblNumeroDeCi;
+	private JLabel eNombre;
+	private JLabel eDireccion;
+	private JLabel eSalario;
+	private JLabel eAreaLaboral;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		try {
-			AgregarNoDocente dialog = new AgregarNoDocente();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
 
-	/**
-	 * Create the dialog.
-	 */
-	public AgregarNoDocente() {
+	public AgregarNoDocente(Principal principal) {
+		super(principal,true);
+		padre = principal;
 
 		setTitle("Agregar No Docente");
 		setBounds(100, 100, 500, 500);
@@ -90,7 +84,7 @@ public class AgregarNoDocente extends JDialog {
 		contentPanel.add(panelDatos);
 
 		// Campo CI
-		JLabel lblNumeroDeCi = new JLabel("Carnet de identidad:");
+		lblNumeroDeCi = new JLabel("Carnet de identidad:");
 		lblNumeroDeCi.setFont(new Font("Arial", Font.PLAIN, 18));
 		lblNumeroDeCi.setBounds(20, 30, 167, 20);
 		panelDatos.add(lblNumeroDeCi);
@@ -101,7 +95,7 @@ public class AgregarNoDocente extends JDialog {
 		panelDatos.add(textId);
 
 		//nombre
-		JLabel eNombre = new JLabel("Nombre:");
+		eNombre = new JLabel("Nombre:");
 		eNombre.setFont(new Font("Arial", Font.PLAIN, 18));
 		eNombre.setBounds(20, 82, 73, 20);
 		panelDatos.add(eNombre);
@@ -112,7 +106,7 @@ public class AgregarNoDocente extends JDialog {
 		panelDatos.add(textNombre);
 
 		//direccion
-		JLabel eDireccion = new JLabel("Dirección:");
+		eDireccion = new JLabel("Dirección:");
 		eDireccion.setFont(new Font("Arial", Font.PLAIN, 18));
 		eDireccion.setBounds(20, 128, 102, 20);
 		panelDatos.add(eDireccion);
@@ -123,7 +117,7 @@ public class AgregarNoDocente extends JDialog {
 		panelDatos.add(textDireccion);
 
 		//salarioBase
-		JLabel eSalario = new JLabel("Salario Base:");
+		eSalario = new JLabel("Salario Base:");
 		eSalario.setFont(new Font("Arial", Font.PLAIN, 18));
 		eSalario.setBounds(20, 173, 133, 20);
 		panelDatos.add(eSalario);
@@ -134,7 +128,7 @@ public class AgregarNoDocente extends JDialog {
 		panelDatos.add(textSalario);
 
 		//area laboral
-		JLabel eAreaLaboral = new JLabel("\u00C1rea Laboral:");
+		eAreaLaboral = new JLabel("\u00C1rea Laboral:");
 		eAreaLaboral.setFont(new Font("Arial", Font.PLAIN, 18));
 		eAreaLaboral.setBounds(163, 173, 133, 20);
 		panelDatos.add(eAreaLaboral);
@@ -176,70 +170,77 @@ public class AgregarNoDocente extends JDialog {
 	}
 
 	private void agregarNoDocente() {
-		boolean validacionExitosa = true;
+		boolean datoIncorrecto = false;
 		String idTexto = textId.getText().trim();
 		String nombreTexto = textNombre.getText().trim();
 		String direccion = textDireccion.getText().trim();
+		String salarioTxt = textSalario.getText().trim();
 		double salario = 0;
 		AreaLaboral areaLaboral = (AreaLaboral) comboBoxArea.getSelectedItem();
-
-		if (idTexto.isEmpty()) {
-			JOptionPane.showMessageDialog(this,
-					"El campo 'Carnet de identidad' no puede estar vacío",
-					"Error", JOptionPane.ERROR_MESSAGE);
-			textId.requestFocusInWindow();
-			validacionExitosa = false;
+		
+		
+		if (idTexto == null || idTexto.isEmpty()){
+        	lblNumeroDeCi.setForeground(Color.RED);
+			datoIncorrecto = true;
 		}
-
-		if (validacionExitosa && !idTexto.matches("\\d{11}")) {
-			JOptionPane.showMessageDialog(this, "El ID debe contener exactamente 11 dígitos numéricos.", "Error", JOptionPane.ERROR_MESSAGE);
-			textId.requestFocusInWindow();
-			validacionExitosa = false;
+		else
+			lblNumeroDeCi.setForeground(Color.BLACK);
+        
+        if (nombreTexto == null || nombreTexto.isEmpty()){
+			eNombre.setForeground(Color.RED);
+			datoIncorrecto = true;
 		}
+		else
+			eNombre.setForeground(Color.BLACK);
 
-		if (validacionExitosa && nombreTexto.isEmpty()) {
-			JOptionPane.showMessageDialog(this,
-					"El campo 'Nombre' no puede estar vacío",
-					"Error", JOptionPane.ERROR_MESSAGE);
-			textNombre.requestFocusInWindow();
-			validacionExitosa = false;
+        
+        if (direccion == null || direccion.isEmpty()){
+			eDireccion.setForeground(Color.RED);
+			datoIncorrecto = true;
 		}
+		else
+			eDireccion.setForeground(Color.BLACK);
+        
+        if (salarioTxt.isEmpty()) {
+		    eSalario.setForeground(Color.RED);
+		    datoIncorrecto = true;
+		} else 
+		    eSalario.setForeground(Color.BLACK);
 
-		if (validacionExitosa && direccion.isEmpty()) {
-			JOptionPane.showMessageDialog(this,
-					"El campo 'Dirección' no puede estar vacío",
-					"Error", JOptionPane.ERROR_MESSAGE);
-			textDireccion.requestFocusInWindow();
-			validacionExitosa = false;
+        if (areaLaboral == null ){
+			eAreaLaboral.setForeground(Color.RED);
+			datoIncorrecto = true;
 		}
-
-
-		if(validacionExitosa){
+		else
+			eAreaLaboral.setForeground(Color.BLACK);
+        
+       
+		if (datoIncorrecto)
+			JOptionPane.showMessageDialog(AgregarNoDocente.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
+		
+		if(!datoIncorrecto){
 			try {
-				salario =  Double.parseDouble(textSalario.getText().trim());
-				if (salario <= 0) {
-					throw new NumberFormatException();
-				}
-			} catch (NumberFormatException ex) {
-				JOptionPane.showMessageDialog(this,
-						"El salario base deben ser un número mayor a 0",
-						"Error", JOptionPane.ERROR_MESSAGE);
-				textSalario.requestFocusInWindow();
-				validacionExitosa = false;
+	            salario = Double.parseDouble(salarioTxt);
+	            if (salario <= 0) {
+	                throw new NumberFormatException();
+	            }
+	            eSalario.setForeground(Color.BLACK); 
+	        } catch (NumberFormatException ex) {
+	            JOptionPane.showMessageDialog(this,
+	                "El salario debe ser un número mayor a 0",
+	                "Error", JOptionPane.ERROR_MESSAGE);
+	            textSalario.requestFocusInWindow();
+	            eSalario.setForeground(Color.RED);
+	            datoIncorrecto = true;
+	        }
 			}
-		}
 
-		if(validacionExitosa && areaLaboral == null){
-			JOptionPane.showMessageDialog(this,
-					"El campo 'Área Laboral' no puede estar vacío",
-					"Error", JOptionPane.ERROR_MESSAGE);
-			comboBoxArea.requestFocusInWindow();
-			validacionExitosa = false;
-		}
-		if (validacionExitosa) {
+		
+		if (!datoIncorrecto) {
 
 			try {
 				filial.addNoDocente(idTexto, nombreTexto, direccion, salario, areaLaboral);
+				JOptionPane.showMessageDialog(this, "Trabajador agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
 				limpiarCampos();
 
 			} catch (IllegalArgumentException ex) {

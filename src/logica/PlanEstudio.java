@@ -66,4 +66,16 @@ public class PlanEstudio {
 	public void eliminarAsignatura(int asignatura) {
 		asignaturas.remove(asignatura);
 	}
+	
+	public ArrayList<String> getAsignaturasAnio(int anio){
+		
+		 ArrayList<String> nombres = new  ArrayList<String> ();
+		 
+		 for(Asignatura a : asignaturas){
+			 if(a.getAnio() == anio)
+				 nombres.add(a.getNombre());
+		 }
+		 
+		 return nombres;
+	}
 }

@@ -34,6 +34,7 @@ public class CrearPlanificacionDocente extends JDialog {
 	private Filial filial = Filial.getInstancia();
 	private PlanEstudio plan = PlanEstudio.getInstancia();
 	private Anio anio;
+	private Principal padre;
 	private final JPanel contentPanel = new JPanel();
 	private JLabel eProfesor;
 	private JLabel Grupo;
@@ -47,23 +48,10 @@ public class CrearPlanificacionDocente extends JDialog {
 
 
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		try {
-			CrearPlanificacionDocente dialog = new CrearPlanificacionDocente();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
 
-	/**
-	 * Create the dialog.
-	 */
-	public CrearPlanificacionDocente(Anio a) {
+	public CrearPlanificacionDocente(Principal principal, Anio a) {
+		super(principal,true);
+		padre = principal;
 		anio = a;
 		setTitle("Crear Planificacion Docente");
 		setBounds(100, 100, 500, 500);
@@ -234,33 +222,33 @@ public class CrearPlanificacionDocente extends JDialog {
 
 	private void agregarPlanificacion(){
 
-		boolean validacionExitosa = true;
+		boolean datoIncorrecto = false;
 		profesor = (Profesor) comboProfesores.getSelectedItem();
 		grupo = (Grupo) comboGrupo.getSelectedItem();
 		asignatura = (Asignatura) comboAsignatura.getSelectedItem();
+		
+		  if (profesor == null ){
+	        	eProfesor.setForeground(Color.RED);
+				datoIncorrecto = true;
+			}
+			else
+				eProfesor.setForeground(Color.BLACK);
+		  
+		  if (grupo == null ){
+	        	Grupo.setForeground(Color.RED);
+				datoIncorrecto = true;
+			}
+			else
+				Grupo.setForeground(Color.BLACK);
+		  
+		  if (asignatura == null ){
+	        	eAsignatura.setForeground(Color.RED);
+				datoIncorrecto = true;
+			}
+			else
+				eAsignatura.setForeground(Color.BLACK);
 
-		if(profesor == null){
-			JOptionPane.showMessageDialog(this,
-					"El campo 'Profesor' no puede estar vacío",
-					"Error", JOptionPane.ERROR_MESSAGE);
-			comboProfesores.requestFocusInWindow();
-			validacionExitosa = false;
-		}
-		if(grupo == null){
-			JOptionPane.showMessageDialog(this,
-					"El campo 'Grupo' no puede estar vacío",
-					"Error", JOptionPane.ERROR_MESSAGE);
-			comboGrupo.requestFocusInWindow();
-			validacionExitosa = false;
-		}
-		if(asignatura == null){
-			JOptionPane.showMessageDialog(this,
-					"El campo 'Asignatura' no puede estar vacío",
-					"Error", JOptionPane.ERROR_MESSAGE);
-			comboAsignatura.requestFocusInWindow();
-			validacionExitosa = false;
-		}
-		if(validacionExitosa){
+		if(!datoIncorrecto){
 			try {
 				anio.crearPlanificacion(profesor, asignatura, grupo);;
 				JOptionPane.showMessageDialog(this, "Planificacion Docente agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
