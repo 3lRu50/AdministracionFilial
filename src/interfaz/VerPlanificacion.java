@@ -14,6 +14,7 @@ import javax.swing.SwingConstants;
 import logica.Filial;
 import logica.PlanificacionDocente;
 import util.PlanificacionTableModel;
+
 import java.awt.SystemColor;
 
 public class VerPlanificacion extends JPanel {
@@ -30,11 +31,14 @@ public class VerPlanificacion extends JPanel {
 	/**
 	 * Create the panel.
 	 */
-	public VerPlanificacion() {
+	public VerPlanificacion(int anio) {
+		if(anio > 6 || anio < 1)
+			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
+		
 		setBounds(100,100, 700, 500);
 		setLayout(null);
 		
-		JLabel lblVerAsignaturas = new JLabel("Ver profesores");
+		JLabel lblVerAsignaturas = new JLabel("Ver planificaci\u00F3n docente | a\u00F1o " + anio);
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 20));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
@@ -48,7 +52,7 @@ public class VerPlanificacion extends JPanel {
 		add(scrollPane);
 		
 		table = new JTable();
-		modelo = new PlanificacionTableModel();
+		modelo = new PlanificacionTableModel(anio);
 		table.setModel(modelo);
 		scrollPane.setViewportView(table);
 		
@@ -72,6 +76,8 @@ public class VerPlanificacion extends JPanel {
 		JButton btnModificar = new JButton("Modificar");
 		btnModificar.setBounds(300, 90, 100, 25);
 		add(btnModificar);
+		
+		
 	}
 	
 	public void cargarTabla(){

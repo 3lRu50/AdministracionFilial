@@ -8,9 +8,13 @@ public class PlanificacionTableModel extends DefaultTableModel {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
+	private int anio;
 
 
-	public PlanificacionTableModel() {
+	public PlanificacionTableModel(int anio) {
+		if(anio > 6 || anio < 1)
+			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
+		
 		String[] columnas = {"Grupo", "Profesor", "Asignatura"};
 
 		setColumnIdentifiers(columnas);
@@ -30,6 +34,10 @@ public class PlanificacionTableModel extends DefaultTableModel {
 		setValueAt(grupo, pos, 0);
 		setValueAt(profesor, pos, 1);
 		setValueAt(asignatura, pos, 2);
+	}
+	
+	public int getAnio(){
+		return anio;
 	}
 
 
