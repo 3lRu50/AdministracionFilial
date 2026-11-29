@@ -34,7 +34,7 @@ public class VerPlanificacion extends JPanel {
 		setBounds(100,100, 700, 500);
 		setLayout(null);
 		
-		JLabel lblVerAsignaturas = new JLabel("Ver planificaciones docentes");
+		JLabel lblVerAsignaturas = new JLabel("Ver profesores");
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 20));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
