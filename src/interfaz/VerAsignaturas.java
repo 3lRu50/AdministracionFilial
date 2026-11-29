@@ -29,7 +29,7 @@ public class VerAsignaturas extends JPanel {
 	/**
 	 * Create the panel.
 	 */
-	public VerAsignaturas() {
+	public VerAsignaturas(final Principal padre) {
 		setBounds(100,100, 700, 500);
 		setLayout(null);
 		
@@ -54,7 +54,7 @@ public class VerAsignaturas extends JPanel {
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				AgregarAsignatura dialogo = new AgregarAsignatura(null, null);
+				AgregarAsignatura dialogo = new AgregarAsignatura(padre);
 				dialogo.setVisible(true);
 				cargarTabla();
 			}

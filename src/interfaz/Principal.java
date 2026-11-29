@@ -505,7 +505,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmNoDocentes = new JMenuItem("No Docentes");
 		mntmNoDocentes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerNoDocentes pantalla = new VerNoDocentes();
+				VerNoDocentes pantalla = new VerNoDocentes(Principal.this);
 
 				cambiarPantalla(pantalla);
 			}
@@ -521,7 +521,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmListaProfesores = new JMenuItem("Lista profesores");
 		mntmListaProfesores.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerProfesores pantalla = new VerProfesores();
+				VerProfesores pantalla = new VerProfesores(Principal.this);
 
 				cambiarPantalla(pantalla);
 			}
@@ -534,7 +534,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmAsignaturas = new JMenuItem("Asignaturas");
 		mntmAsignaturas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerAsignaturas pantalla = new VerAsignaturas();
+				VerAsignaturas pantalla = new VerAsignaturas(Principal.this);
 
 				cambiarPantalla(pantalla);
 			}

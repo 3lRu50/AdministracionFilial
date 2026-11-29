@@ -23,11 +23,12 @@ public class VerProfesores extends JPanel{
 	private static final long serialVersionUID = 1L;
 	private JTable table;
 	private ProfesorTableModel modelo;
+	
 
 	/**
 	 * Create the panel.
 	 */
-	public VerProfesores() {
+	public VerProfesores(final Principal padre) {
 		setBounds(100,100, 700, 500);
 		setLayout(null);
 		
@@ -52,7 +53,7 @@ public class VerProfesores extends JPanel{
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				AgregarProfesor dialogo = new AgregarProfesor();
+				AgregarProfesor dialogo = new AgregarProfesor(padre);
 				dialogo.setVisible(true);
 			}
 		});
