@@ -104,7 +104,7 @@ public class CrearPlanificacionDocente extends JDialog {
 
 		Grupo = new JLabel("Grupo");
 		Grupo.setFont(new Font("Arial", Font.PLAIN, 18));
-		Grupo.setBounds(20, 116, 73, 20);
+		Grupo.setBounds(20, 90, 73, 20);
 		panelDatos.add(Grupo);
 
 
@@ -112,20 +112,20 @@ public class CrearPlanificacionDocente extends JDialog {
 
 		eAsignatura = new JLabel("Asignatura:");
 		eAsignatura.setFont(new Font("Arial", Font.PLAIN, 18));
-		eAsignatura.setBounds(20, 177, 95, 20);
+		eAsignatura.setBounds(20, 152, 95, 20);
 		panelDatos.add(eAsignatura);
 
 		//profe
 
 		eProfesor = new JLabel("Profesor:");
 		eProfesor.setFont(new Font("Arial", Font.PLAIN, 18));
-		eProfesor.setBounds(20, 47, 73, 20);
+		eProfesor.setBounds(20, 30, 73, 20);
 		panelDatos.add(eProfesor);
 
 
 
 		comboProfesores = new JComboBox<>();
-		comboProfesores.setBounds(30, 78, 218, 20);
+		comboProfesores.setBounds(20, 59, 218, 20);
 		llenarComboProfesores();
 		comboProfesores.setSelectedIndex(-1);
 		panelDatos.add(comboProfesores);
@@ -153,7 +153,7 @@ public class CrearPlanificacionDocente extends JDialog {
 
 
 		comboGrupo = new JComboBox<>();
-		comboGrupo.setBounds(30, 147, 218, 20);
+		comboGrupo.setBounds(20, 121, 218, 20);
 		llenarComboGrupo();
 		comboGrupo.setSelectedIndex(-1);
 		panelDatos.add(comboGrupo);
@@ -181,7 +181,7 @@ public class CrearPlanificacionDocente extends JDialog {
 
 
 		comboAsignatura = new JComboBox<>();
-		comboAsignatura.setBounds(30, 208, 218, 20);
+		comboAsignatura.setBounds(30, 183, 218, 20);
 		llenarComboAsignatura();
 		comboAsignatura.setSelectedIndex(-1);
 		panelDatos.add(comboAsignatura);

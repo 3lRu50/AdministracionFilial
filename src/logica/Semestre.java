@@ -71,6 +71,46 @@ public class Semestre {
 		}
 
 	}
+	
+	
+	
+	public ArrayList<Arrastre> getRankingArrastres(int cantidad) {
 
+	    ArrayList<Arrastre> ranking = new ArrayList<>();
 
+	    
+	    for (Arrastre arr : gruposArrastre) {
+	                ranking.add(arr);
+	    }
+
+	    
+	   
+
+	
+	    return ranking;
+	}
+
+	private void ordenarArrastres(ArrayList<Arrastre> ranking) {
+
+	    for (int i = 0; i < ranking.size() - 1; i++) {
+
+	        for (int j = 0; j < ranking.size() - 1 - i; j++) {
+
+	            int cantidad1 = ranking.get(j).getCantEstudiantes();
+
+	            int cantidad2 = ranking.get(j + 1).getCantEstudiantes();
+
+	            if (cantidad1 < cantidad2) {
+
+	                Arrastre aux = ranking.get(j);
+
+	                ranking.set(j, ranking.get(j + 1));
+
+	                ranking.set(j + 1, aux);
+	            }
+	        }
+	    }
+	}
+	
+	
 }
