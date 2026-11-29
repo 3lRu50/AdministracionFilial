@@ -42,7 +42,10 @@ public class Anio {
 		}
 	}
 	
-	public  getGrupo()
+	public Grupo getGrupo(int i){
+		
+		return grupos.get(i-1);
+	}
 
 
 	private void crearSemestres(){
