@@ -139,4 +139,8 @@ public class Profesor extends Trabajador {
 		return super.calcularSalario() + catCientifica.getPago() + catDocente.getPago();
 	}
 	
+	public Profesor clone(){
+		return new Profesor(getCarnetId(), getNombre(), getDireccion(), getSalarioBase(), catCientifica, catDocente, getCentroLaboral(), getOrganismo(), cargo);
+	}
+	
 }

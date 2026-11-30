@@ -21,7 +21,7 @@ public class Evaluacion {
 		this.nota2 = revalorizacion;
 	}
 	
-	public Evaluacion(String asignatura, int notaFinal){
+	public Evaluacion(String asignatura, int notaFinal, boolean abonado){
 		Persona.stringValido("asignatura", asignatura);
 		
 		validacionNotaEnRango(notaFinal, "nota final", MIN_NOTA+1, MAX_NOTA);
@@ -30,11 +30,6 @@ public class Evaluacion {
 		nota1 = notaFinal;
 	}
 	
-	public Evaluacion(String asignatura, int notaFinal, boolean abonado){
-		this(asignatura, notaFinal);
-		
-		this.abonado = abonado;
-	}
 	
 	
 	public final String getAsignatura(){
@@ -124,6 +119,16 @@ public class Evaluacion {
 	}
 	public int getNota2(){
 		return nota2;
+	}
+	
+	public Evaluacion clone(){
+		Evaluacion e;
+		
+		if(nota1 == 0)
+			e = new Evaluacion(asignatura, nota1, abonado);
+		else 
+			e = new Evaluacion(asignatura, nota1, nota2);
+		return e;
 	}
 
 }

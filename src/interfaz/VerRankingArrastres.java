@@ -11,16 +11,17 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
-import logica.Evaluacion;
 import logica.Filial;
-import logica.NoDocente;
 import util.RankingArrastreTableModel;
-import util.NoDocenteTableModel;
 import logica.Arrastre;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 public class VerRankingArrastres extends JPanel {
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private JTable table;
 	private RankingArrastreTableModel modelo;
 	private int anio = 1;
@@ -35,7 +36,7 @@ public class VerRankingArrastres extends JPanel {
 		setBounds(100,100, 700, 500);
 		setLayout(null);
 		
-		JLabel lblVerAsignaturas = new JLabel("Ver no docentes");
+		JLabel lblVerAsignaturas = new JLabel("Ver ranking de arrastres");
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 20));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVerAsignaturas.setBackground(SystemColor.textHighlight);

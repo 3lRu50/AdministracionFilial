@@ -48,7 +48,7 @@ public class Estudiante extends Persona {
 	public final void agregarEvaluacion1raConvo(String asignatura, int notaFinal){
 		validacionExisteAsignatura(asignatura);
 
-		notas.add(new Evaluacion(asignatura, notaFinal));
+		notas.add(new Evaluacion(asignatura, notaFinal, false));
 	}
 
 	public final void agregarEvaluacionAbonada(String asignatura, int nota){
@@ -171,13 +171,15 @@ public class Estudiante extends Persona {
 		ArrayList<Evaluacion> n = new ArrayList<>();
 		
 		for(Evaluacion e : notas)
-			n.add(e);
+			n.add(e.clone());
 			
 		return n;
 
 	}
 
-
+	public Estudiante clone(){
+		return  new Estudiante(getCarnetId(), getNombre(), getDireccion(), getCentroLaboral(), getOrganismo(), arrastre1, arrastre2);
+	}
 	
 
 }
