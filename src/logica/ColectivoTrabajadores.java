@@ -87,7 +87,7 @@ public class ColectivoTrabajadores {
 	public void addProfesor(String id, String nombre, String direccion, double salarioBase, 
 			CategoriaCientifica catCientifica, CategoriaDocente catDocente, String organismo, 
 			String centroLaboral){
-		trabajadores.add(new Profesor(id, nombre, direccion, salarioBase, catCientifica, catDocente, organismo, centroLaboral));
+		trabajadores.add(new Profesor(id, nombre, direccion, salarioBase, catCientifica, catDocente, centroLaboral, organismo));
 	}
 
 	public void addNoDocente(String id, String nombre, String direccion, double salarioBase, AreaLaboral areaLaboral){
