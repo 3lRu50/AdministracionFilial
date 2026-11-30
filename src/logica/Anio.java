@@ -115,6 +115,9 @@ public class Anio {
 
 	private void agregarEnArrastre(Estudiante e, String arr1, String arr2){
 
+		if(anioAcademico == 1 && (!arr1.trim().isEmpty() || !arr2.trim().isEmpty()) )
+			throw new IllegalArgumentException("Primer año no tiene arrastres");
+		
 		PlanEstudio plan = PlanEstudio.getInstancia();
 
 		if(!arr1.trim().isEmpty()){

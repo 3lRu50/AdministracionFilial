@@ -1,4 +1,4 @@
-package pruebas;
+package logica;
 
 
 import logica.*;
@@ -89,10 +89,10 @@ public class Inicializar {
 					"Calle 1", "Universidad", "MES", "", "");
 
 			filial.addEstudiante(1, 2, "90010200011", "Beatriz Diaz",
-					"Calle 2", "Universidad", "MES", "Matematicas I", "");
+					"Calle 2", "Universidad", "MES", "", "");
 
 			filial.addEstudiante(1, 1, "90010300012", "Roberto Leon",
-					"Calle 3", "Universidad", "MES", "Matematicas I", "Programacion I");
+					"Calle 3", "Universidad", "MES", "", "");
 
 			filial.addEstudiante(1, 2, "90010400013", "Daniel Perez",
 					"Calle 4", "Universidad", "MES", "","");

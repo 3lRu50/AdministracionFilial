@@ -4,7 +4,8 @@ package iniciadora;
 import interfaz.Principal;
 
 import java.awt.EventQueue;
-import pruebas.Inicializar;
+
+import logica.Inicializar;
 public class Iniciadora {
 
 	public static void main(String[] args) {
