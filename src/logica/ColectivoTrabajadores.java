@@ -3,7 +3,6 @@ package logica;
 import java.util.ArrayList;
 
 import enums.AreaLaboral;
-import enums.CargoConsejoDirectivo;
 import enums.CategoriaCientifica;
 import enums.CategoriaDocente;
 

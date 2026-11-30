@@ -2,12 +2,21 @@ package interfaz;
 
 import javax.swing.JPanel;
 import javax.swing.JLabel;
+
 import java.awt.SystemColor;
+
 import javax.swing.SwingConstants;
+
 import java.awt.Font;
-import javax.swing.JComboBox;
+
+import logica.Filial;
 
 public class ConsejoDireccion extends JPanel {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
 	/**
 	 * Create the panel.
@@ -24,25 +33,37 @@ public class ConsejoDireccion extends JPanel {
 		lblNewLabel.setBounds(0, 0, 700, 47);
 		add(lblNewLabel);
 		
-		JComboBox comboBox = new JComboBox();
-		comboBox.setBounds(360, 123, 198, 34);
-		add(comboBox);
+		JLabel lblDirector = new JLabel("Director: " + Filial.getInstancia().getDirector());
+		lblDirector.setHorizontalAlignment(SwingConstants.CENTER);
+		lblDirector.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblDirector.setBounds(50, 80, 600, 50);
+		add(lblDirector);
 		
-		JComboBox comboBox_1 = new JComboBox();
-		comboBox_1.setBounds(360, 185, 198, 34);
-		add(comboBox_1);
+		JLabel lblSubirector = new JLabel("SubDi. Docente\r\n: " + Filial.getInstancia().getSubdirectorDocente());
+		lblSubirector.setHorizontalAlignment(SwingConstants.CENTER);
+		lblSubirector.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblSubirector.setBounds(50, 150, 600, 50);
+		add(lblSubirector);
 		
-		JComboBox comboBox_2 = new JComboBox();
-		comboBox_2.setBounds(360, 253, 198, 34);
-		add(comboBox_2);
+		JLabel lblSubirectorDeInvestigaciones = new JLabel("SubDi. de Investigaciones y Posgrados: " + Filial.getInstancia().getSubdirInvestigacionPosgrado());
+		lblSubirectorDeInvestigaciones.setHorizontalAlignment(SwingConstants.CENTER);
+		lblSubirectorDeInvestigaciones.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblSubirectorDeInvestigaciones.setBounds(50, 220, 600, 50);
+		add(lblSubirectorDeInvestigaciones);
 		
-		JComboBox comboBox_3 = new JComboBox();
-		comboBox_3.setBounds(360, 326, 198, 34);
-		add(comboBox_3);
+		JLabel lblSubdiExtensinUniversitaria = new JLabel("SubDi. Extensi\u00F3n Universitaria: " + Filial.getInstancia().getSubdirExtensionUniv());
+		lblSubdiExtensinUniversitaria.setHorizontalAlignment(SwingConstants.CENTER);
+		lblSubdiExtensinUniversitaria.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblSubdiExtensinUniversitaria.setBounds(50, 290, 600, 50);
+		add(lblSubdiExtensinUniversitaria);
 		
-		JComboBox comboBox_4 = new JComboBox();
-		comboBox_4.setBounds(360, 391, 198, 34);
-		add(comboBox_4);
+		JLabel lblJefeDeLaboratorio = new JLabel("Jefe de Laboratorio: " + Filial.getInstancia().getJefeLaboratorios());
+		lblJefeDeLaboratorio.setHorizontalAlignment(SwingConstants.CENTER);
+		lblJefeDeLaboratorio.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblJefeDeLaboratorio.setBounds(50, 360, 600, 50);
+		add(lblJefeDeLaboratorio);
 
 	}
+	
+	
 }

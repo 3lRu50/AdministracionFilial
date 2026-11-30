@@ -524,6 +524,13 @@ public class Principal extends JFrame {
 		mnColectivoDeTrabajadores.add(mnProfesores);
 
 		JMenuItem mntmConsejoDeDirecin = new JMenuItem("Consejo de direci\u00F3n");
+		mntmConsejoDeDirecin.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ConsejoDireccion pantalla = new ConsejoDireccion();
+				
+				cambiarPantalla(pantalla);
+			}
+		});
 		mnProfesores.add(mntmConsejoDeDirecin);
 
 		JMenuItem mntmListaProfesores = new JMenuItem("Lista profesores");
