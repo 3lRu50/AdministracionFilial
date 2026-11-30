@@ -33,9 +33,12 @@ import java.awt.event.ItemEvent;
 public class AgregarNota extends JDialog {
 
 	private final JPanel contentPanel = new JPanel();
-	private Anio anio;
+	private int anio;
+	private int grupo;
+	private int estudiante;
 	private Principal padre;
-	private Estudiante estudiante;
+	private Estudiante e;
+	private Filial filial = Filial.getInstancia();
 	private PlanEstudio plan = PlanEstudio.getInstancia();
 	private JComboBox<String> notaFinal;
 	private JComboBox<String> revalorizacion;
@@ -48,9 +51,13 @@ public class AgregarNota extends JDialog {
 	private JLabel nRe;
 
 
-	public AgregarNota(Principal principal) {
+	public AgregarNota(Principal principal,int anio, int grupo, int estudiante) {
 		super(principal,true);
 		padre = principal;
+		this.anio = anio;
+		this.grupo = grupo;
+		this.estudiante = estudiante;
+		e = filial.getEstudiante(anio, grupo, estudiante);
 		setTitle("Agregar Nota");
 		setBounds(100, 100, 500, 338);
 		setLocationRelativeTo(null);
@@ -215,31 +222,38 @@ public class AgregarNota extends JDialog {
 			if (datoIncorrecto)
 			  JOptionPane.showMessageDialog(AgregarNota.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
 
-	}
-}
+	
 		
-		 (!datoIncorrecto) {
+		 if(!datoIncorrecto) {
 
 			try {
-				filial.addNoDocente(idTexto, nombreTexto, direccion, salario, areaLaboral);
+				if(notaR != -1 && notaF != -1){
+					filial.agregarEvaluacion2daConvo(anio, grupo, estudiante, notaF, notaR, asig);
+				}else if(abon){
+					filial.agregarEvaluacionAbonada(anio, grupo, estudiante, notaF, asig);
+				}else
+					filial.agregarEvaluacion1raConvo(anio, grupo, estudiante, notaF, asig);
+				
+				JOptionPane.showMessageDialog(this, "Evaluación agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
 				limpiarCampos();
 
 			} catch (IllegalArgumentException ex) {
-				JOptionPane.showMessageDialog(this, "Error al crear el trabajador: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(this, "Error al crear la evaluación: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 			}
 		}
 	}
 
 
 	private void limpiarCampos() {
-		textId.setText("");
-		textNombre.setText("");
-		textDireccion.setText("");
-		textSalario.setText("");
-		comboBoxArea.setSelectedIndex(-1);
+		comboAsignatura.setSelectedIndex(-1);
+		notaFinal.setSelectedIndex(-1);
+		revalorizacion.setSelectedIndex(-1);
+		Abonado.setSelected(false);
+		notaR = -1;
+		notaF = -1;
 
 	}
-}
+
 
 
 
@@ -248,8 +262,8 @@ private void cargarAsignaturas(){
 
 	ArrayList<String> asignaturas = new ArrayList<String>();
 
-	ArrayList<String> delAnio = plan.getAsignaturasAnio(anio.getAnio());
-	ArrayList<String> deArrastre = estudiante.getArrastres();
+	ArrayList<String> delAnio = plan.getAsignaturasAnio(anio);
+	ArrayList<String> deArrastre = e.getArrastres();
 
 	asignaturas.addAll(delAnio);
 	asignaturas.addAll(deArrastre);
@@ -263,3 +277,4 @@ private void cargarAsignaturas(){
 	comboAsignatura.setModel(modelo);
 }
 
+}

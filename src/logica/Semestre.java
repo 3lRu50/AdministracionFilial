@@ -84,7 +84,7 @@ public class Semestre {
 	    }
 
 	    
-	   
+	   ordenarArrastres(ranking);
 
 	
 	    return ranking;

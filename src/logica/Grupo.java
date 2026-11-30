@@ -24,9 +24,11 @@ public class Grupo {
 
 
 	public void agregarEstudiante(Estudiante e){
-			estudiantes.add(e);
+		estudiantes.add(e);
 	}
-
+	public Estudiante getEstudiante(int posicion){
+		return estudiantes.get(posicion);
+	}
 	public int getAnio(){
 		return anio;
 	}
