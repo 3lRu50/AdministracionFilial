@@ -319,7 +319,7 @@ public class ColectivoTrabajadores {
 		for(int i = 0; i < trabajadores.size() && cargoDisp; i++){
 			Trabajador t = trabajadores.get(i);
 			
-			if(t instanceof Profesor && ((Profesor) t).isCargo(cargo))
+			if(t instanceof Profesor && ((Profesor) t).isCargo(cargo) && ((Profesor) t).getCargo() != CargoConsejoDirectivo.NINGUNO)
 				cargoDisp = false;
 		}
 		return cargoDisp;
