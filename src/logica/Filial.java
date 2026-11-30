@@ -273,5 +273,12 @@ public final class Filial {
 	public boolean hayAsignaturas() {
 		return planEstudio.hayAsignaturas();
 	}
+
+	public void eliminarEvaluacion(int anio, int grupo, int estudiante, int evaluacion) {
+		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
+		
+		anios.get(anio-1).eliminarEvaluacion(grupo-1, estudiante, evaluacion);
+	}
 	
 }

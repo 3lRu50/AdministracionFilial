@@ -225,6 +225,10 @@ public class Anio {
 	public void agregarEvaluacionAbonada(int grupo, int estudiante, int nota, String asignatura) {
 		grupos.get(grupo).agregarEvaluacionAbonada(estudiante, nota, asignatura);
 	}
+
+	public void eliminarEvaluacion(int grupo, int estudiante, int evaluacion) {
+		grupos.get(grupo).eliminarEvaluacion(estudiante, evaluacion);
+	}
 	
 	
 	

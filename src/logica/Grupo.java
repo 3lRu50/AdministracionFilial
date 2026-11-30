@@ -87,4 +87,9 @@ public class Grupo {
 				
 		return est;
 	}
+
+	public void eliminarEvaluacion(int estudiante, int evaluacion) {
+		estudiantes.get(estudiante).eliminarEvalucion(evaluacion);
+	}
+
 }

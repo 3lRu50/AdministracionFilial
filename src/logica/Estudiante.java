@@ -35,10 +35,17 @@ public class Estudiante extends Persona {
 
 	public void setArrastres(String arr1,String arr2){
 		
-		if(!arr1.trim().isEmpty())
+		if(arr1 == null)
+			arrastre1 = null;
+		
+		else if(!arr1.trim().isEmpty())
 			arrastre1 = arr1;
 		
-		if(!arr2.trim().isEmpty())
+		
+		if(arr2 == null)
+			arrastre2 = null;
+		
+		else if(!arr2.trim().isEmpty())
 			arrastre2 = arr2;
 	}
 
@@ -187,6 +194,13 @@ public class Estudiante extends Persona {
 
 	public Estudiante clone(){
 		return  new Estudiante(getCarnetId(), getNombre(), getDireccion(), getCentroLaboral(), getOrganismo(), arrastre1, arrastre2);
+	}
+
+	public void eliminarEvalucion(int evaluacion) {
+		if(evaluacion < 0 || evaluacion > notas.size())
+			throw new IllegalArgumentException("ERROR: la evaluacion debe estar entre 0 y " + evaluacion);
+		
+		notas.remove(evaluacion);
 	}
 	
 

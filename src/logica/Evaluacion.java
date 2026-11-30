@@ -48,7 +48,7 @@ public class Evaluacion {
 
 	private static void validacionNotaEnRango(int nota, String tipoNota, int min, int max){
 		if(!notaValida(nota, min, max))
-			throw new IllegalArgumentException("ERROR: la nota de "+ tipoNota +" debe ser un número entero entre "+ min +" y "+ max);
+			throw new IllegalArgumentException("ERROR: la nota de "+ tipoNota +" debe ser un número entero entre "+ min +" y "+ max + "(" + nota +")");
 	}
 
 	
