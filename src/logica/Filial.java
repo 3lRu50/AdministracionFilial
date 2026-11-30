@@ -2,6 +2,7 @@ package logica;
 
 import java.util.ArrayList;
 
+import util.AuxilarReporteTrabajadores;
 import enums.AreaLaboral;
 import enums.CargoConsejoDirectivo;
 import enums.CategoriaCientifica;
@@ -175,6 +176,15 @@ public final class Filial {
 	public ArrayList<Arrastre> rankingArrastres(int anio, int semestre){
 		
 		return anios.get(anio).rankingArrastres(semestre);
+	}
+	
+	
+	public AuxilarReporteTrabajadores getTrabajadoresMejorPagados(){
+		return colectivoTrabajadores.trabajadoresMayorSalario();
+	}
+	
+	public double getPagoTotalTrabajadores(){
+		return colectivoTrabajadores.getTotalPagado();
 	}
 
 	
