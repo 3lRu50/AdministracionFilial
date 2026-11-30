@@ -135,9 +135,10 @@ public class VerNotas extends JDialog implements CargarTabla{
 			if(e.isAbonado()){
 				abonado = nota1;
 				nota1 = "";
+				nota2 = "";
 			}
 			
-			if(nota2.equals("0.0"))
+			if(nota2.equals("0"))
 				nota2 = "";
 					
 			

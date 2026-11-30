@@ -23,4 +23,6 @@ public abstract class Trabajador extends Persona {
 	public double calcularSalario(){
 		return salarioBase;
 	}
+	
+	public abstract Trabajador clone();
 }

@@ -56,10 +56,6 @@ public class Principal extends JFrame {
 		setJMenuBar(menuBar);
 
 		final JMenu mnMain = new JMenu("Main");
-		mnMain.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
 		menuBar.add(mnMain);
 		
 		JMenuItem mntmSalir = new JMenuItem("Salir");
@@ -74,6 +70,8 @@ public class Principal extends JFrame {
 		mntmInicializar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				Inicializar.inicializar();
+				contentPane.revalidate();
+				contentPane.repaint();
 			}
 		});
 		mnMain.add(mntmInicializar);

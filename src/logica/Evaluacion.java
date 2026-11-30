@@ -13,7 +13,7 @@ public class Evaluacion {
 	public Evaluacion(String asignatura, int pruebaFinal, int revalorizacion) {
 		Persona.stringValido("asignatura", asignatura);
 
-		validacionNotaEnRango(pruebaFinal, "prueba final", MIN_NOTA, MAX_NOTA);
+		validacionNotaEnRango(pruebaFinal, "prueba final", MIN_NOTA, MAX_NOTA-1);
 		validacionNotaEnRango(revalorizacion, "revalorizaci\u00F3n", MIN_NOTA, MAX_NOTA);
 
 		this.asignatura = asignatura;
