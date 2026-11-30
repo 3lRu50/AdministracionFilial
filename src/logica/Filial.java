@@ -87,11 +87,10 @@ public final class Filial {
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
 		
 		
-<<<<<<< HEAD
-		anios.get(anio).agregarEvaluacionAbonada(grupo, estudiante, nota, asignatura);
-=======
+
+
 		anios.get(anio-1).agregarEvaluacionAbonada(grupo-1, estudiante, nota, asignatura);
->>>>>>> 8fefbcf91a847340d1a9b2cf020d9aa541775c1d
+
 	}
 	
 	

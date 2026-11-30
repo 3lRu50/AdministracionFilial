@@ -223,15 +223,17 @@ public class Inicializar {
 			
 
 			//11. EVALUACIONES
-			filial.agregarEvaluacion1raConvo(1, 1, 2, 5, "Matematicas I");
-			filial.agregarEvaluacion1raConvo(1, 1, 2, 4, "Programacion I");
+			
+
+			filial.agregarEvaluacion1raConvo(1, 1, 0, 5, "Matematicas I");
+			filial.agregarEvaluacion1raConvo(1, 1, 0, 4, "Programacion I");
 
 			filial.agregarEvaluacion1raConvo(1, 1, 1, 3, "Matematicas I");
 			filial.agregarEvaluacion2daConvo(1, 1, 1, 2, 4, "Programacion I");
 
 
-			filial.agregarEvaluacion2daConvo(1, 2, 2, 2, 4, "Matematicas I");
-			filial.agregarEvaluacionAbonada(1, 2, 2, 3, "Programacion I");
+			filial.agregarEvaluacion2daConvo(1, 2, 0, 2, 4, "Matematicas I");
+			filial.agregarEvaluacionAbonada(1, 2, 0, 3, "Programacion I");
 
 			filial.agregarEvaluacion2daConvo(1, 2, 1, 2, 2, "Matematicas I");
 			filial.agregarEvaluacionAbonada(1, 2, 1, 5, "Programacion I");
