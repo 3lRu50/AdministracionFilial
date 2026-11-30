@@ -114,7 +114,7 @@ public class AgregarNota extends JDialog {
 				if(arg0.getStateChange()== ItemEvent.SELECTED){
 					revalorizacion.setSelectedIndex(-1);
 					notaR = -1;
-					notaFinal.setSelectedIndex(4);
+					notaFinal.setSelectedIndex(3);
 					revalorizacion.setEnabled(false);
 					notaFinal.setEnabled(false);
 				}else{

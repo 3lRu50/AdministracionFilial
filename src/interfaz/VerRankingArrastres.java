@@ -64,7 +64,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		comboAnio = new JComboBox<Integer>();
 		comboAnio.setBounds(170, 75, 130, 25);
 
-		for (int i = 1; i <= 6; i++) {
+		for (int i = 2; i <= 6; i++) {
 		    comboAnio.addItem(i);
 		}
 		add(comboAnio);
