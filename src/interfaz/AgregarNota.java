@@ -154,7 +154,7 @@ public class AgregarNota extends JDialog {
 				}
 			}
 		});
-		notaFinal.setModel(new DefaultComboBoxModel<String>(new String[] {"1", "2", "3", "4", "5"}));
+		notaFinal.setModel(new DefaultComboBoxModel<String>(new String[] {"2", "3", "4", "5"}));
 		notaFinal.setBounds(118, 80, 69, 20);
 		notaFinal.setSelectedIndex(-1);
 		panelDatos.add(notaFinal);
@@ -175,7 +175,7 @@ public class AgregarNota extends JDialog {
 					notaR = -1;
 			}
 		});
-		revalorizacion.setModel(new DefaultComboBoxModel<String>(new String[] {"1", "2", "3", "4", "5"}));
+		revalorizacion.setModel(new DefaultComboBoxModel<String>(new String[] {"2", "3", "4", "5"}));
 		revalorizacion.setBounds(192, 111, 69, 20);
 		revalorizacion.setSelectedIndex(-1);
 		panelDatos.add(revalorizacion);

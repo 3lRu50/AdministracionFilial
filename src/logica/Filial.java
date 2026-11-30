@@ -87,7 +87,7 @@ public final class Filial {
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
 		
 		
-		anios.get(anio).agregarEvaluacion1raConvo(grupo, estudiante, nota, asignatura);
+		anios.get(anio).agregarEvaluacionAbonada(grupo, estudiante, nota, asignatura);
 	}
 	
 	
@@ -103,6 +103,10 @@ public final class Filial {
 				registrado = true;
 		
 		return registrado;
+	}
+	
+	public Anio getAnio(int i){
+		return anios.get(i-1);
 	}
 	
 	public void validacionCarnetYaRegistrado(String carnetId){
