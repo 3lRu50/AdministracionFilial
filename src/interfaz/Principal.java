@@ -55,6 +55,14 @@ public class Principal extends JFrame {
 
 		JMenu mnMain = new JMenu("Main");
 		menuBar.add(mnMain);
+		
+		JMenuItem mntmSalir = new JMenuItem("Salir");
+		mntmSalir.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				System.exit(0);
+			}
+		});
+		mnMain.add(mntmSalir);
 
 		JMenu mnAos = new JMenu("A\u00F1os");
 		menuBar.add(mnAos);
