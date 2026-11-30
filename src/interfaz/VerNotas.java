@@ -72,7 +72,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 			scrollPane.setViewportView(table);
 		}
 		
-		JLabel lblNotas = new JLabel("Notas | " + Filial.getInstancia().getNombreEstudiante(anio, grupo, estudiante));
+		JLabel lblNotas = new JLabel("Notas | <dynamic>");
 		lblNotas.setOpaque(true);
 		lblNotas.setBackground(SystemColor.textHighlight);
 		lblNotas.setHorizontalAlignment(SwingConstants.CENTER);
@@ -95,6 +95,13 @@ public class VerNotas extends JDialog implements CargarTabla{
 		JButton btnEliminarNota = new JButton("Eliminar nota");
 		btnEliminarNota.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				int evaluacion = table.getSelectedRow();
+				
+				if(evaluacion != -1){
+					modelo.deleteEvaluacion(evaluacion);
+					
+					Filial.getInstancia().eliminarEvaluacion(anio, grupo, estudiante, evaluacion);
+				}
 			}
 		});
 		btnEliminarNota.setBounds(540, 75, 110, 25);

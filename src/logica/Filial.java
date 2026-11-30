@@ -79,7 +79,7 @@ public final class Filial {
 	}
 	
 	
-	public void agregarEvaluacionAbonada(int anio, int grupo, int estudiante, int nota, String asignatura){
+	public void agregarEvaluacionAbonada(int anio, int grupo, int estudiante, String asignatura){
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
 		
@@ -89,7 +89,7 @@ public final class Filial {
 		
 
 
-		anios.get(anio-1).agregarEvaluacionAbonada(grupo-1, estudiante, nota, asignatura);
+		anios.get(anio-1).agregarEvaluacionAbonada(grupo-1, estudiante, asignatura);
 
 	}
 	
@@ -279,6 +279,13 @@ public final class Filial {
 
 	public boolean hayAsignaturas() {
 		return planEstudio.hayAsignaturas();
+	}
+
+	public void eliminarEvaluacion(int anio, int grupo, int estudiante, int evaluacion) {
+		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
+		
+		anios.get(anio-1).eliminarEvaluacion(grupo-1, estudiante, evaluacion);
 	}
 	
 }

@@ -56,13 +56,13 @@ public class Estudiante extends Persona {
 	public final void agregarEvaluacion1raConvo(String asignatura, int notaFinal){
 		validacionExisteAsignatura(asignatura);
 
-		notas.add(new Evaluacion(asignatura, notaFinal, false));
+		notas.add(new Evaluacion(asignatura, notaFinal));
 	}
 
-	public final void agregarEvaluacionAbonada(String asignatura, int nota){
+	public final void agregarEvaluacionAbonada(String asignatura){
 		validacionExisteAsignatura(asignatura);
 
-		notas.add(new Evaluacion(asignatura, nota, true));
+		notas.add(new Evaluacion(asignatura));
 	}
 
 
@@ -187,6 +187,13 @@ public class Estudiante extends Persona {
 
 	public Estudiante clone(){
 		return  new Estudiante(getCarnetId(), getNombre(), getDireccion(), getCentroLaboral(), getOrganismo(), arrastre1, arrastre2);
+	}
+
+	public void eliminarEvalucion(int evaluacion) {
+		if(evaluacion < 0 || evaluacion > notas.size())
+			throw new IllegalArgumentException("ERROR: la evaluacion debe estar entre 0 y " + evaluacion);
+		
+		notas.remove(evaluacion);
 	}
 	
 

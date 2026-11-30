@@ -233,10 +233,10 @@ public class Inicializar {
 
 
 			filial.agregarEvaluacion2daConvo(1, 2, 0, 2, 4, "Matematicas I");
-			filial.agregarEvaluacionAbonada(1, 2, 0, 3, "Programacion I");
+			filial.agregarEvaluacionAbonada(1, 2, 0, "Programacion I");
 
 			filial.agregarEvaluacion2daConvo(1, 2, 1, 2, 2, "Matematicas I");
-			filial.agregarEvaluacionAbonada(1, 2, 1, 5, "Programacion I");
+			filial.agregarEvaluacionAbonada(1, 2, 1, "Programacion I");
 
 
 
