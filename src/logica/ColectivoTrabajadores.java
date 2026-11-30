@@ -312,7 +312,7 @@ public class ColectivoTrabajadores {
 		return !noHay;
 	}
 	
-<<<<<<< HEAD
+
 	public boolean cargoDisponible(CargoConsejoDirectivo cargo){
 		boolean cargoDisp = true;
 		
@@ -325,7 +325,7 @@ public class ColectivoTrabajadores {
 		return cargoDisp;
 	}
 	
-=======
+
 	
 	
 	//reportes
@@ -348,5 +348,5 @@ public class ColectivoTrabajadores {
 		
 		return new AuxilarReporteTrabajadores(trabajadores, mayorSalario);
 	}
->>>>>>> eeb98a3592532e739ebd3011eb7f243965298ec1
+
 }
