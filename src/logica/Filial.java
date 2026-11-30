@@ -200,12 +200,6 @@ public final class Filial {
 		return colectivoTrabajadores.getTotalPagado();
 	}
 
-	
-	public String getNombreEstudiante(int anio, int grupo, int estudiante) {
-		validacionGrupoEnRango(grupo);
-		validacionAnioEnRango(anio);
-		return anios.get(anio-1).getNombreEstudiante(grupo-1, estudiante);
-	}
 
 	public void eliminarEstudiante(int anio, int grupo, int estudiante) {
 		validacionAnioEnRango(anio);

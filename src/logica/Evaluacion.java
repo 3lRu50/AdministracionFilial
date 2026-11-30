@@ -83,7 +83,7 @@ public class Evaluacion {
 	public boolean fueSubirNotas() {
 		boolean si = false;
 
-		if(nota1 > 2 || nota2 != 0)
+		if(nota1 > 2 && nota2 != 0)
 			si = true;
 
 		return si;

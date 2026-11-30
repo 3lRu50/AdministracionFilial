@@ -31,7 +31,7 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 	/**
 	 * Create the panel.
 	 */
-	public VerPlanificacion(final int anio) {
+	public VerPlanificacion(final Principal padre, final int anio) {
 		if(anio > 6 || anio < 1)
 			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
 		this.anio = anio;
@@ -60,8 +60,8 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				//CrearPlanificacionDocente dialogo = new CrearPlanificacionDocente();
-				
+				CrearPlanificacionDocente dialogo = new CrearPlanificacionDocente(padre, anio);
+				dialogo.setVisible(true);
 			}
 		});
 		btnAgregar.setBounds(50, 90, 100, 25);

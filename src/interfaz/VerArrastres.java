@@ -50,6 +50,8 @@ public class VerArrastres extends JPanel implements CargarTabla {
 		modelo = new ArrastresTableModel(anio);
 		table.setModel(modelo);
 		scrollPane.setViewportView(table);
+		
+		cargarTabla();
 	}
 	
 	public void cargarTabla(){

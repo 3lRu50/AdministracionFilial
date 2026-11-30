@@ -133,7 +133,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmPlanificacinDocente = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(1);
+				VerPlanificacion pantalla = new VerPlanificacion(Principal.this, 1);
 
 				cambiarPantalla(pantalla);
 			}
@@ -199,7 +199,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmPlanificacinDocente_1 = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente_1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(2);
+				VerPlanificacion pantalla = new VerPlanificacion(Principal.this, 2);
 
 				cambiarPantalla(pantalla);
 			}
@@ -265,7 +265,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmPlanificacinDocente_2 = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(3);
+				VerPlanificacion pantalla = new VerPlanificacion(Principal.this, 3);
 
 				cambiarPantalla(pantalla);
 			}
@@ -331,7 +331,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmPlanificacinDocente_3 = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente_3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(4);
+				VerPlanificacion pantalla = new VerPlanificacion(Principal.this, 4);
 
 				cambiarPantalla(pantalla);
 			}
@@ -397,7 +397,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmPlanificacinDocente_4 = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente_4.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(5);
+				VerPlanificacion pantalla = new VerPlanificacion(Principal.this, 5);
 
 				cambiarPantalla(pantalla);
 			}
@@ -463,7 +463,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmPlanificacinDocente_5 = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente_5.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerPlanificacion pantalla = new VerPlanificacion(6);
+				VerPlanificacion pantalla = new VerPlanificacion(Principal.this, 6);
 
 				cambiarPantalla(pantalla);
 			}
