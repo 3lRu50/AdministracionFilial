@@ -62,11 +62,6 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		add(lblAnio);
 
 		comboAnio = new JComboBox<Integer>();
-		comboAnio.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				cargarTabla();
-			}
-		});
 		comboAnio.setBounds(170, 75, 130, 25);
 
 		for (int i = 1; i <= 6; i++) {
@@ -81,11 +76,6 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		add(lblSemestre);
 
 		comboSemestre = new JComboBox<Integer>();
-		comboSemestre.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				cargarTabla();
-			}
-		});
 		comboSemestre.setBounds(430, 75, 150, 25);
 
 		for (int i = 1; i <= 2; i++) {
@@ -93,6 +83,17 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		}
 
 		add(comboSemestre);
+		
+		comboAnio.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				cargarTabla();
+			}
+		});
+		comboSemestre.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				cargarTabla();
+			}
+		});
 		
 		cargarTabla();
 	}
