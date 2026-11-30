@@ -60,7 +60,8 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				CrearPlanificacionDocente dialogo = new CrearPlanificacionDocente(padre, anio);
+				CrearPlanificacionDocente dialogo = new CrearPlanificacionDocente(padre, VerPlanificacion.this, anio);
+				
 				dialogo.setVisible(true);
 			}
 		});

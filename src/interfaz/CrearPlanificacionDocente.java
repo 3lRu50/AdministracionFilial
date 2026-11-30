@@ -50,7 +50,7 @@ public class CrearPlanificacionDocente extends JDialog {
 
 
 
-	public CrearPlanificacionDocente(Principal principal, int a) {
+	public CrearPlanificacionDocente(Principal principal, final CargarTabla panel, int a) {
 		super(principal,true);
 		anio = filial.getAnio(a);
 		setTitle("Crear Planificacion Docente");
@@ -227,6 +227,7 @@ public class CrearPlanificacionDocente extends JDialog {
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarPlanificacion();
+				panel.cargarTabla();
 			}
 		});
 		btnAgregar.setToolTipText("agregar");
