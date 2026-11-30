@@ -72,7 +72,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 				}
 			}
 		});
-		btnEliminar.setBounds(550, 90, 100, 25);
+		btnEliminar.setBounds(510, 90, 100, 25);
 		add(btnEliminar);
 
 		JButton btnModificar = new JButton("Modificar");
@@ -80,7 +80,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnModificar.setBounds(50, 90, 100, 25);
+		btnModificar.setBounds(230, 90, 100, 25);
 		add(btnModificar);
 
 		JButton btnNotas = new JButton("Notas");
@@ -95,8 +95,17 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 				}
 			}
 		});
-		btnNotas.setBounds(300, 90, 100, 25);
+		btnNotas.setBounds(370, 90, 100, 25);
 		add(btnNotas);
+		
+		JButton btnAgregar = new JButton("Agregar");
+		btnAgregar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
+		btnAgregar.setBounds(90, 90, 100, 25);
+		add(btnAgregar);
 
 		cargarTabla();
 	}
