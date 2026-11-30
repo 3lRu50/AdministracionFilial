@@ -71,10 +71,10 @@ public class Semestre {
 		}
 
 	}
+
 	
 	
-	
-	public ArrayList<Arrastre> getRankingArrastres(int cantidad) {
+	public ArrayList<Arrastre> getRankingArrastres() {
 
 	    ArrayList<Arrastre> ranking = new ArrayList<>();
 

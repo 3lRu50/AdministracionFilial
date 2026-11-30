@@ -105,18 +105,22 @@ public class AgregarNota extends JDialog {
 		comboAsignatura.setBounds(118, 32, 108, 20);
 		panelDatos.add(comboAsignatura);
 
+		cargarAsignaturas();
 		//abonado
 		Abonado = new JCheckBox("Estudiante abonado");
 		Abonado.addItemListener(new ItemListener() {
 			public void itemStateChanged(ItemEvent arg0) {
 				if(arg0.getStateChange()== ItemEvent.SELECTED){
 					revalorizacion.setSelectedIndex(-1);
+					notaR = -1;
 					notaFinal.setSelectedIndex(4);
 					revalorizacion.setEnabled(false);
 					notaFinal.setEnabled(false);
 				}else{
 					revalorizacion.setSelectedIndex(-1);
+					notaR = -1;
 					notaFinal.setSelectedIndex(-1);
+					notaF = -1;
 					revalorizacion.setEnabled(true);
 					notaFinal.setEnabled(true);
 				}
@@ -145,6 +149,8 @@ public class AgregarNota extends JDialog {
 						revalorizacion.setEnabled(false);
 					}else
 						revalorizacion.setEnabled(true);
+				}else{
+					notaF = -1;
 				}
 			}
 		});

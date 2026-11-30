@@ -170,6 +170,11 @@ public final class Filial {
 		validacionGrupoEnRango(grupo);
 		return anios.get(anio-1).getEvaluacionesEstudiante(grupo-1, estudiante);
 	}
+	//reporte
+	public ArrayList<Arrastre> rankingArrastres(int anio, int semestre){
+		
+		return anios.get(anio).rankingArrastres(semestre);
+	}
 
 	
 	public String getNombreEstudiante(int anio, int grupo, int estudiante) {

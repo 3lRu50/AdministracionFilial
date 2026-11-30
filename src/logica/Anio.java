@@ -163,6 +163,12 @@ public class Anio {
 		planificaciones.add(plan);
 
 	}
+	
+	//reporte
+		public ArrayList<Arrastre> rankingArrastres(int semestre){
+			
+			return semestres.get(semestre).getRankingArrastres();
+		}
 
 	private void existePlanificacion(PlanificacionDocente p){
 
