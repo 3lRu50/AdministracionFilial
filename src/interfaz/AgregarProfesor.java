@@ -30,6 +30,10 @@ import logica.Filial;
 
 public class AgregarProfesor extends JDialog {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
 	private Filial filial = Filial.getInstancia();
 	private JTextField textId;

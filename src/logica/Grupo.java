@@ -27,7 +27,7 @@ public class Grupo {
 		estudiantes.add(e);
 	}
 	public Estudiante getEstudiante(int posicion){
-		return estudiantes.get(posicion);
+		return estudiantes.get(posicion).clone();
 	}
 	public int getAnio(){
 		return anio;

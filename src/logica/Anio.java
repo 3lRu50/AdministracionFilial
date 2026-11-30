@@ -202,7 +202,12 @@ public class Anio {
 	}
 
 	public ArrayList<Estudiante> getEstudianesGrupo(int i) {
-		return estudiantes;
+		ArrayList<Estudiante> est = new ArrayList<>();
+		
+		for(Estudiante e : estudiantes)
+			est.add(e.clone());
+		
+		return est;
 	}
 
 	public void eliminarEstudiante(int grupo, int estudiante) {
@@ -225,6 +230,12 @@ public class Anio {
 	public void agregarEvaluacionAbonada(int grupo, int estudiante, int nota, String asignatura) {
 		grupos.get(grupo).agregarEvaluacionAbonada(estudiante, nota, asignatura);
 	}
+	
+	
+	
+	
+
+	
 }
 
 

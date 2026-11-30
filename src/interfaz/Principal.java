@@ -558,6 +558,26 @@ public class Principal extends JFrame {
 
 		JMenu mnEstadsticas = new JMenu("Estad\u00EDsticas");
 		menuBar.add(mnEstadsticas);
+		
+		JMenuItem mntmRankingArrastres = new JMenuItem("Ranking arrastres");
+		mntmRankingArrastres.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerRankingArrastres pantalla = new VerRankingArrastres();
+				
+				cambiarPantalla(pantalla);
+			}
+		});
+		mnEstadsticas.add(mntmRankingArrastres);
+		
+		JMenuItem mntmTrabajadoresMejorPagados = new JMenuItem("Trabajadores mejor pagados");
+		mntmTrabajadoresMejorPagados.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				VerTrabajadoresMejorPagados pantalla = new VerTrabajadoresMejorPagados();
+				
+				cambiarPantalla(pantalla);
+			}
+		});
+		mnEstadsticas.add(mntmTrabajadoresMejorPagados);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);

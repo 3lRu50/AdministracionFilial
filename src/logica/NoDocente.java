@@ -21,4 +21,8 @@ public class NoDocente extends Trabajador {
 		
 		this.areaLaboral = areaLaboral;
 	}	
+	
+	public NoDocente clone(){
+		return new NoDocente(getCarnetId(), getNombre(), getDireccion(), getSalarioBase(), areaLaboral);
+	}
 }
