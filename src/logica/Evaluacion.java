@@ -14,7 +14,7 @@ public class Evaluacion {
 		Persona.stringValido("asignatura", asignatura);
 
 		validacionNotaEnRango(pruebaFinal, "prueba final", MIN_NOTA, MAX_NOTA);
-		validacionNotaEnRango(revalorizacion, "revalorizaci\u00F3", MIN_NOTA, MAX_NOTA);
+		validacionNotaEnRango(revalorizacion, "revalorizaci\u00F3n", MIN_NOTA, MAX_NOTA);
 
 		this.asignatura = asignatura;
 		this.nota1 = pruebaFinal;
@@ -135,7 +135,7 @@ public class Evaluacion {
 
 		if(abonado)
 			e = new Evaluacion(asignatura);
-		else if(nota2 != 0)
+		else if(nota2 == 0)
 			e = new Evaluacion(asignatura, nota1);
 		else 
 			e = new Evaluacion(asignatura, nota1, nota2);
