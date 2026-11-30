@@ -174,10 +174,10 @@ public class Estudiante extends Persona {
 			n.add(e);
 			
 		return n;
+
 	}
 
 
-	
 	
 
 }

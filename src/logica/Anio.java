@@ -49,7 +49,11 @@ public class Anio {
 	}
 	
 
-			private void crearSemestres(){
+
+			
+
+	private void crearSemestres(){
+
 		int i = 0;
 		for(i = 0; i < 2; i++){
 			Semestre s = new Semestre(anioAcademico,i+1);
