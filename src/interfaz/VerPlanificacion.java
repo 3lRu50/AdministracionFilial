@@ -17,7 +17,7 @@ import util.PlanificacionTableModel;
 
 import java.awt.SystemColor;
 
-public class VerPlanificacion extends JPanel {
+public class VerPlanificacion extends JPanel implements CargarTabla{
 
 
 	/**

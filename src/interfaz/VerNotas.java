@@ -22,10 +22,11 @@ import java.awt.Color;
 
 import logica.Evaluacion;
 import logica.Filial;
+
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
-public class VerNotas extends JDialog {
+public class VerNotas extends JDialog implements CargarTabla{
 
 	/**
 	 * 

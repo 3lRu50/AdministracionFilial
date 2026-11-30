@@ -16,7 +16,7 @@ import logica.Trabajador;
 import util.AuxilarReporteTrabajadores;
 import util.TrabajadoresMejorPagadosTableModel;
 
-public class VerTrabajadoresMejorPagados extends JPanel {
+public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 	/**
 	 * 
 	 */

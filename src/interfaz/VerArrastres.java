@@ -13,7 +13,7 @@ import logica.Arrastre;
 import logica.Filial;
 import util.ArrastresTableModel;
 
-public class VerArrastres extends JPanel {
+public class VerArrastres extends JPanel implements CargarTabla {
 	/**
 	 * 
 	 */

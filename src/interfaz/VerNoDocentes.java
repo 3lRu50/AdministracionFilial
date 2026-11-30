@@ -16,7 +16,7 @@ import logica.Filial;
 import logica.NoDocente;
 import util.NoDocenteTableModel;
 
-public class VerNoDocentes extends JPanel {
+public class VerNoDocentes extends JPanel implements CargarTabla{
 
 	/**
 	 * 
