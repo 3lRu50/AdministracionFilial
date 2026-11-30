@@ -12,6 +12,7 @@ public class Estudiante extends Persona {
 	public Estudiante(String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2) {
 		super(carnetId, nombre, direccion);
 
+		setArrastres(arrastre1,arrastre2);
 		centro = new CentroLaboral(centroLaboral, organismo);
 	}
 
@@ -32,7 +33,14 @@ public class Estudiante extends Persona {
 		return centro.getCentroLaboral(); 
 	}
 
-	
+	public void setArrastres(String arr1,String arr2){
+		
+		if(!arr1.trim().isEmpty())
+			arrastre1 = arr1;
+		
+		if(!arr2.trim().isEmpty())
+			arrastre2 = arr2;
+	}
 
 
 	
