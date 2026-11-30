@@ -205,7 +205,7 @@ public class AgregarProfesor extends JDialog {
 		comboConsejo.setModel(
 				new DefaultComboBoxModel<CargoConsejoDirectivo>(CargoConsejoDirectivo.values())
 				);
-		comboConsejo.setSelectedIndex(-1);
+		comboConsejo.setSelectedIndex(5);
 		panelDatos.add(comboConsejo);
 
 
