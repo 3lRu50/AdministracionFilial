@@ -77,7 +77,7 @@ public class Anio {
 
 	private void agregarGrupo(Estudiante e,int grupo){
 
-		grupos.get(grupo - 1).agregarEstudiante(e);
+		grupos.get(grupo).agregarEstudiante(e);
 	}
 	private void validarArrastre(String arr1,String arr2){
 
@@ -170,7 +170,7 @@ public class Anio {
 		}
 	}
 
-	public ArrayList<PlanificacionDocente> gerPlanificaciones(){
+	public ArrayList<PlanificacionDocente> getPlanificaciones(){
 		return planificaciones;
 	}
 
@@ -190,13 +190,13 @@ public class Anio {
 	}
 
 	public String getNombreEstudiante(int grupo, int estudiante) {
-		return grupos.get(estudiante).getNombreEstudiante(estudiante);
+		return grupos.get(grupo).getNombreEstudiante(estudiante);
 	}
 
-	public ArrayList<Estudiante> getEstudianesGrupo(int i) {
+	public ArrayList<Estudiante> getEstudianesGrupo(int grupo) {
 		ArrayList<Estudiante> est = new ArrayList<>();
 		
-		for(Estudiante e : estudiantes)
+		for(Estudiante e : grupos.get(grupo).getEstudiantes())  
 			est.add(e.clone());
 		
 		return est;

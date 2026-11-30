@@ -62,6 +62,7 @@ public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 		add(lblPagoTotalColectivo);
 	}
 	
+	@Override
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 

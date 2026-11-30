@@ -7,6 +7,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -87,12 +88,16 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 		btnNotas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int estudiante = table.getSelectedRow();
+				
+				boolean hayAsignaturas = Filial.getInstancia().hayAsignaturas();
+				
+				if(estudiante != -1)
+					if(hayAsignaturas){
+						VerNotas dialogo = new VerNotas(padre, anio, grupo, estudiante);
 
-				if(estudiante != -1){
-					VerNotas dialogo = new VerNotas(anio, grupo, estudiante);
-
-					dialogo.setVisible(true);
-				}
+						dialogo.setVisible(true);
+					}
+					else JOptionPane.showMessageDialog(padre, "ERROR: no hay asignaturas registradas", "ERROR", JOptionPane.ERROR_MESSAGE);
 			}
 		});
 		btnNotas.setBounds(370, 90, 100, 25);
@@ -112,6 +117,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 		cargarTabla();
 	}
 
+	@Override
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		

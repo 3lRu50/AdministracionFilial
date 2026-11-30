@@ -78,4 +78,13 @@ public class Grupo {
 		
 		return pos;
 	}
+
+	public ArrayList<Estudiante> getEstudiantes() {
+		ArrayList<Estudiante> est = new ArrayList<>();
+		
+		for(Estudiante e : estudiantes)
+			est.add(e.clone());
+				
+		return est;
+	}
 }

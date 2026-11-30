@@ -37,7 +37,7 @@ public final class Filial {
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
 		
-		anios.get(anio - 1).agregarEstudiante(grupo ,carnetId, nombre, direccion, centroLaboral, organismo, arrastre1, arrastre2);
+		anios.get(anio - 1).agregarEstudiante(grupo-1,carnetId, nombre, direccion, centroLaboral, organismo, arrastre1, arrastre2);
 	}
 
 	public void addProfesor(String carnetId, String nombre, String direccion, double salarioBase, CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, String organismo, CargoConsejoDirectivo cargo){
@@ -63,7 +63,7 @@ public final class Filial {
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
 		
 		
-		anios.get(anio).agregarEvaluacion1raConvo(grupo, estudiante, nota, asignatura);
+		anios.get(anio-1).agregarEvaluacion1raConvo(grupo-1, estudiante, nota, asignatura);
 	}
 	
 	
@@ -75,7 +75,7 @@ public final class Filial {
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
 		
 		
-		anios.get(anio).agregarEvaluacion2daConvo(grupo, estudiante, nota1, nota2, asignatura);
+		anios.get(anio-1).agregarEvaluacion2daConvo(grupo-1, estudiante, nota1, nota2, asignatura);
 	}
 	
 	
@@ -87,7 +87,11 @@ public final class Filial {
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
 		
 		
+<<<<<<< HEAD
 		anios.get(anio).agregarEvaluacionAbonada(grupo, estudiante, nota, asignatura);
+=======
+		anios.get(anio-1).agregarEvaluacionAbonada(grupo-1, estudiante, nota, asignatura);
+>>>>>>> 8fefbcf91a847340d1a9b2cf020d9aa541775c1d
 	}
 	
 	
@@ -129,14 +133,16 @@ public final class Filial {
 	}
 
 	public void validacionGrupoEnRango(int grupo){
-		if(!anioEnRango(grupo))
+		if(!grupoEnRango(grupo))
 			throw new IllegalArgumentException("ERROR: el grupo debe ser un entero entre 1 y 4");
 	}
 
 
 	//obtener estudiante
 	public Estudiante getEstudiante(int anio,int grupo, int pEstudiante){
-		return anios.get(anio).getEstudiante(grupo,pEstudiante);
+		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
+		return anios.get(anio-1).getEstudiante(grupo-1, pEstudiante);
 		
 	}
 	
@@ -152,7 +158,7 @@ public final class Filial {
 	
 	public ArrayList<PlanificacionDocente> getPlanificaciones(int anio){	
 		validacionAnioEnRango(anio);
-		return anios.get(anio-1).gerPlanificaciones();
+		return anios.get(anio-1).getPlanificaciones();
 	}
 	
 	public ArrayList<Arrastre> getGruposArrastre(int anio){
@@ -179,8 +185,12 @@ public final class Filial {
 	}
 	//reporte
 	public ArrayList<Arrastre> rankingArrastres(int anio, int semestre){
+		validacionAnioEnRango(anio);
 		
-		return anios.get(anio).rankingArrastres(semestre);
+		if(semestre != 1 && semestre != 2)
+			throw new IllegalArgumentException("ERROR: el semestre debe ser 1 o 2");
+		
+		return anios.get(anio-1).rankingArrastres(semestre-1);
 	}
 	
 	
@@ -195,11 +205,15 @@ public final class Filial {
 	
 	public String getNombreEstudiante(int anio, int grupo, int estudiante) {
 		validacionGrupoEnRango(grupo);
+		validacionAnioEnRango(anio);
 		return anios.get(anio-1).getNombreEstudiante(grupo-1, estudiante);
 	}
 
 	public void eliminarEstudiante(int anio, int grupo, int estudiante) {
-		anios.get(anio).eliminarEstudiante(grupo, estudiante);
+		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
+		
+		anios.get(anio-1).eliminarEstudiante(grupo-1, estudiante);
 	}
 
 	public void eliminarAsignatura(int asignatura) {
@@ -208,7 +222,7 @@ public final class Filial {
 
 	public void eliminarPlanificacion(int anio, int planificacion) {
 		validacionAnioEnRango(anio);
-		anios.get(anio).eliminarPlanificacion(planificacion);
+		anios.get(anio-1).eliminarPlanificacion(planificacion);
 	}
 
 	public void eliminarNoDocente(int noDocente) {
@@ -244,24 +258,28 @@ public final class Filial {
 		return colectivoTrabajadores.getJefeLaboratorios();
 	}
 	
-	public boolean hayProfesorDirector(int profe){
+	public boolean hayProfesorDirector(){
 		return colectivoTrabajadores.hayDirector();
 	}
 	
-	public boolean hayProfesorSubdirectorDocente(int profe){
+	public boolean hayProfesorSubdirectorDocente(){
 	    return 	colectivoTrabajadores.haySubirectorDocente();
 	}
 	
-	public boolean hayProfesorSubirectorInvestigacion(int profe){
+	public boolean hayProfesorSubirectorInvestigacion(){
 		return colectivoTrabajadores.haySubirectorInvestigacionPosg();
 	}
 	
-	public boolean haySubdirectorExtension(int profe){
+	public boolean haySubdirectorExtension(){
 		return colectivoTrabajadores.haySubirectorExtensionUniv();
 	}
 	
-	public boolean hayProfesorJefeLabs(int profe){
+	public boolean hayProfesorJefeLabs(){
 		return colectivoTrabajadores.hayJefeLaboratorio();
+	}
+
+	public boolean hayAsignaturas() {
+		return planEstudio.hayAsignaturas();
 	}
 	
 }
