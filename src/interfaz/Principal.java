@@ -70,8 +70,6 @@ public class Principal extends JFrame {
 		mntmInicializar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				Inicializar.inicializar();
-				
-				cambiarPantalla(contentPane);
 			}
 		});
 		mnMain.add(mntmInicializar);
