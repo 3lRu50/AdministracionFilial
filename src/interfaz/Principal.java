@@ -122,15 +122,6 @@ public class Principal extends JFrame {
 		});
 		mnGrupos.add(mntmIf_3);
 
-		JMenuItem mntmCrearEstudiante = new JMenuItem("Crear estudiante");
-		mntmCrearEstudiante.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 0);
-				dialogo.setVisible(true);
-			}
-		});
-		mnPrimerAo.add(mntmCrearEstudiante);
-
 		JMenuItem mntmPlanificacinDocente = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -196,15 +187,6 @@ public class Principal extends JFrame {
 			}
 		});
 		mnGrupo.add(mntmArrastre);
-
-		JMenuItem mntmCrearEstudiante_1 = new JMenuItem("Crear estudiante");
-		mntmCrearEstudiante_1.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 1);
-				dialogo.setVisible(true);
-			}
-		});
-		mnSegundoAo.add(mntmCrearEstudiante_1);
 
 		JMenuItem mntmPlanificacinDocente_1 = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente_1.addActionListener(new ActionListener() {
@@ -272,15 +254,6 @@ public class Principal extends JFrame {
 		});
 		mnGrupos_1.add(mntmArrastres);
 
-		JMenuItem mntmCrearEstudiante_2 = new JMenuItem("Crear Estudiante");
-		mntmCrearEstudiante_2.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 2);
-				dialogo.setVisible(true);
-			}
-		});
-		mnTercerAo.add(mntmCrearEstudiante_2);
-
 		JMenuItem mntmPlanificacinDocente_2 = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -346,15 +319,6 @@ public class Principal extends JFrame {
 			}
 		});
 		mnGrupos_2.add(mntmArrastres_1);
-
-		JMenuItem mntmCrearEstudiante_3 = new JMenuItem("Crear estudiante");
-		mntmCrearEstudiante_3.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 3);
-				dialogo.setVisible(true);
-			}
-		});
-		mnCuartoAo.add(mntmCrearEstudiante_3);
 
 		JMenuItem mntmPlanificacinDocente_3 = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente_3.addActionListener(new ActionListener() {
@@ -422,15 +386,6 @@ public class Principal extends JFrame {
 		});
 		mnGrupos_3.add(mntmArrastres_2);
 
-		JMenuItem mntmCrearEstudiante5 = new JMenuItem("Crear estudiante");
-		mntmCrearEstudiante5.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 4);
-				dialogo.setVisible(true);
-			}
-		});
-		mnQuintoAo.add(mntmCrearEstudiante5);
-
 		JMenuItem mntmPlanificacinDocente_4 = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente_4.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -496,15 +451,6 @@ public class Principal extends JFrame {
 			}
 		});
 		mnGrupos_4.add(mntmArrastres_3);
-
-		JMenuItem mntmCrearEstudiante_4 = new JMenuItem("Crear estudiante");
-		mntmCrearEstudiante_4.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				AgregarEstudiante dialogo = new AgregarEstudiante(Principal.this, 5);
-				dialogo.setVisible(true);
-			}
-		});
-		mnSextoAo.add(mntmCrearEstudiante_4);
 
 		JMenuItem mntmPlanificacinDocente_5 = new JMenuItem("Planificaci\u00F3n docente");
 		mntmPlanificacinDocente_5.addActionListener(new ActionListener() {

@@ -42,7 +42,7 @@ public class AgregarNoDocente extends JDialog {
 	private JLabel eAreaLaboral;
 
 
-	public AgregarNoDocente(Principal principal) {
+	public AgregarNoDocente(Principal principal, final CargarTabla panel) {
 		super(principal,true);
 		padre = principal;
 
@@ -160,6 +160,7 @@ public class AgregarNoDocente extends JDialog {
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarNoDocente();
+				panel.cargarTabla();
 			}
 		});
 		btnAgregar.setToolTipText("agregar");
