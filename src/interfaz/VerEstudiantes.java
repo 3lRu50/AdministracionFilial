@@ -122,6 +122,6 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 		modelo.setRowCount(0);
 		
 		for(Estudiante n : Filial.getInstancia().getEstudiantesGrupo(anio, grupo))
-			modelo.addEstudiante(n.getCarnetId(), n.getNombre(), n.getDireccion(), n.getCentroLaboral(), n.getCentroLaboral(), n.getArrastre1(), n.getArrastre2());
+			modelo.addEstudiante(n.getCarnetId(), n.getNombre(), n.getDireccion(), n.getOrganismo(), n.getCentroLaboral(), n.getArrastre1(), n.getArrastre2());
 	}
 }
