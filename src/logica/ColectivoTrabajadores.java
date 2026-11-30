@@ -88,7 +88,12 @@ public class ColectivoTrabajadores {
 	public void addProfesor(String id, String nombre, String direccion, double salarioBase, 
 			CategoriaCientifica catCientifica, CategoriaDocente catDocente, String organismo, 
 			String centroLaboral, CargoConsejoDirectivo cargo){
+		if(cargoDisponible(cargo)){
 		trabajadores.add(new Profesor(id, nombre, direccion, salarioBase, catCientifica, catDocente, centroLaboral, organismo, cargo));
+		}else{
+			throw new IllegalArgumentException("Error.Ese cargo ya esta ocupado en Consejo");
+		}
+			
 	}
 
 	public void addNoDocente(String id, String nombre, String direccion, double salarioBase, AreaLaboral areaLaboral){
@@ -305,4 +310,17 @@ public class ColectivoTrabajadores {
 		
 		return !noHay;
 	}
+	
+	public boolean cargoDisponible(CargoConsejoDirectivo cargo){
+		boolean cargoDisp = true;
+		
+		for(int i = 0; i < trabajadores.size() && cargoDisp; i++){
+			Trabajador t = trabajadores.get(i);
+			
+			if(t instanceof Profesor && ((Profesor) t).isCargo(cargo))
+				cargoDisp = false;
+		}
+		return cargoDisp;
+	}
+	
 }

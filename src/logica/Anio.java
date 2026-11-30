@@ -66,7 +66,7 @@ public class Anio {
 	}
 	public void agregarEstudiante(String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2){
 
-		if(arrastre1 != null || arrastre2 != null){
+		if(!arrastre1.trim().isEmpty() || !arrastre2.trim().isEmpty()){
 			validarArrastre(arrastre1,arrastre2);
 		}
 		Estudiante e = new Estudiante(carnetId,nombre,direccion,centroLaboral,organismo, arrastre1, arrastre2);
@@ -91,7 +91,7 @@ public class Anio {
 
 		PlanEstudio plan = PlanEstudio.getInstancia(); 
 
-		if(arr1 != null && arr2!= null){
+		if(!arr1.trim().isEmpty() && !arr2.trim().isEmpty()){
 			if(plan.existeAsignatura(arr1) && plan.existeAsignatura(arr2)){
 				if(plan.getSemestre(arr1) == plan.getSemestre(arr2)){
 					throw new IllegalArgumentException("Error.Las asignaturas deben ser de distinto semestre");
@@ -100,11 +100,11 @@ public class Anio {
 				throw new IllegalArgumentException("Error.Las asignaturas deben existir en el plan de estudio");
 			}
 
-		}else if(arr1 != null){
+		}else if(!arr1.trim().isEmpty()){
 			if(!plan.existeAsignatura(arr1)){
 				throw new IllegalArgumentException("Error.La asignatura debe existir en el plan de estudio");
 			}
-		}else if(arr2 != null){
+		}else if(!arr2.trim().isEmpty()){
 			if(!plan.existeAsignatura(arr2)){
 				throw new IllegalArgumentException("Error.La asignatura debe existir en el plan de estudio");
 			}
@@ -125,10 +125,10 @@ public class Anio {
 
 		PlanEstudio plan = PlanEstudio.getInstancia();
 
-		if(arr1 != null){
+		if(!arr1.trim().isEmpty()){
 			semestres.get(plan.getSemestre(arr1) - 1).agregarEstudianteArrastres(e, arr1);
 		}
-		if(arr2 != null){
+		if(!arr2.trim().isEmpty()){
 			semestres.get(plan.getSemestre(arr2) - 1).agregarEstudianteArrastres(e, arr2);
 		}
 	}		
