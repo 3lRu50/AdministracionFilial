@@ -4,17 +4,19 @@ import java.awt.Font;
 import java.awt.SystemColor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
+
 import logica.Filial;
 import logica.Profesor;
 import util.ProfesorTableModel;
 
-public class VerProfesores extends JPanel{
+public class VerProfesores extends JPanel implements CargarTabla{
 
 
 	/**

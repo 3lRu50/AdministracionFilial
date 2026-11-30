@@ -211,7 +211,7 @@ public class Anio {
 	}
 
 	public void eliminarEstudiante(int grupo, int estudiante) {
-		grupos.remove(estudiante);
+		grupos.get(grupo).eliminarEstudiante(estudiante);
 	}
 
 	public void eliminarPlanificacion(int planificacion) {

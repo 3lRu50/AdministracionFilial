@@ -53,7 +53,11 @@ public class Principal extends JFrame {
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
 
-		JMenu mnMain = new JMenu("Main");
+		final JMenu mnMain = new JMenu("Main");
+		mnMain.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
 		menuBar.add(mnMain);
 		
 		JMenuItem mntmSalir = new JMenuItem("Salir");
@@ -64,7 +68,12 @@ public class Principal extends JFrame {
 		});
 		mnMain.add(mntmSalir);
 
-		JMenu mnAos = new JMenu("A\u00F1os");
+		final JMenu mnAos = new JMenu("A\u00F1os");
+		mnAos.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
 		menuBar.add(mnAos);
 
 		JMenu mnPrimerAo = new JMenu("Primer a\u00F1o");
@@ -520,8 +529,8 @@ public class Principal extends JFrame {
 		});
 		mnColectivoDeTrabajadores.add(mntmNoDocentes);
 
-		JMenu mnProfesores = new JMenu("Profesores");
-		mnColectivoDeTrabajadores.add(mnProfesores);
+		JMenu mnClaustro = new JMenu("Claustro");
+		mnColectivoDeTrabajadores.add(mnClaustro);
 
 		JMenuItem mntmConsejoDeDirecin = new JMenuItem("Consejo de direci\u00F3n");
 		mntmConsejoDeDirecin.addActionListener(new ActionListener() {
@@ -531,17 +540,17 @@ public class Principal extends JFrame {
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnProfesores.add(mntmConsejoDeDirecin);
+		mnClaustro.add(mntmConsejoDeDirecin);
 
-		JMenuItem mntmListaProfesores = new JMenuItem("Lista profesores");
-		mntmListaProfesores.addActionListener(new ActionListener() {
+		JMenuItem mntmProfesores = new JMenuItem("Profesores");
+		mntmProfesores.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				VerProfesores pantalla = new VerProfesores(Principal.this);
 
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnProfesores.add(mntmListaProfesores);
+		mnClaustro.add(mntmProfesores);
 
 		JMenu mnPlanDeEstudios = new JMenu("Plan de estudios");
 		menuBar.add(mnPlanDeEstudios);

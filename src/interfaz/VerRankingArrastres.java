@@ -14,9 +14,10 @@ import javax.swing.SwingConstants;
 import logica.Filial;
 import util.RankingArrastreTableModel;
 import logica.Arrastre;
+
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
-public class VerRankingArrastres extends JPanel {
+public class VerRankingArrastres extends JPanel implements CargarTabla{
 	
 	/**
 	 * 
