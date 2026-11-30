@@ -64,28 +64,20 @@ public class Anio {
 	public Estudiante getEstudiante(int grupo, int pEstudiante){
 		return grupos.get(grupo).getEstudiante(pEstudiante);	
 	}
-	public void agregarEstudiante(String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2){
+	public void agregarEstudiante(int grupo, String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2){
 
 		if(!arrastre1.trim().isEmpty() || !arrastre2.trim().isEmpty()){
 			validarArrastre(arrastre1,arrastre2);
 		}
 		Estudiante e = new Estudiante(carnetId,nombre,direccion,centroLaboral,organismo, arrastre1, arrastre2);
 		agregarEnArrastre(e,arrastre1,arrastre2);
-		agregarGrupo(e);
+		agregarGrupo(e,grupo);
 		estudiantes.add(e);	
 	}
 
-	private void agregarGrupo(Estudiante e){
+	private void agregarGrupo(Estudiante e,int grupo){
 
-		Grupo menor = grupos.get(0);
-
-		for(Grupo g : grupos){
-			if( g.getCantEstudiantes() < menor.getCantEstudiantes()){
-				menor = g;
-			}
-		}
-
-		menor.agregarEstudiante(e);
+		grupos.get(grupo - 1).agregarEstudiante(e);
 	}
 	private void validarArrastre(String arr1,String arr2){
 

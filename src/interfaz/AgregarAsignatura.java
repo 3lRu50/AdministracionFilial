@@ -252,6 +252,7 @@ public class AgregarAsignatura extends JDialog {
 				plan.agregarAsignatura(nombre, anio, semestre, horas);
 				JOptionPane.showMessageDialog(this, "Asignatura agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
 				limpiarCampos();
+				
 
 			} catch (IllegalArgumentException ex) {
 				JOptionPane.showMessageDialog(this, "Error al crear la Asignatura: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);

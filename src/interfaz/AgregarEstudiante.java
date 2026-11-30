@@ -31,6 +31,7 @@ public class AgregarEstudiante extends JDialog {
 	private final JPanel contentPanel = new JPanel();
 	private Filial filial = Filial.getInstancia();
 	private int anio;
+	private int grupo;
 	private Principal padre;
 	private JTextField textId;
 	private JTextField textNombre;
@@ -46,10 +47,15 @@ public class AgregarEstudiante extends JDialog {
 	private JLabel eOrganismo;
 	private JLabel eArrastres;
 	
-	public AgregarEstudiante(Principal principal, final CargarTabla panel, int a) {
+
+	
+
+	public AgregarEstudiante(Principal principal, final CargarTabla panel, int a, int grp) {
+
 		super(principal, true);
 		padre = principal;
 		anio = a;
+		grupo = grp;
 		setTitle("Agregar Estudiante");
         setBounds(100, 100, 500, 500);
         setLocationRelativeTo(null);
@@ -249,7 +255,7 @@ public class AgregarEstudiante extends JDialog {
         if (!datoIncorrecto) {
 
             try {
-              filial.addEstudiante(anio, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
+              filial.addEstudiante(anio,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
               JOptionPane.showMessageDialog(this, "Estudiante agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
               limpiarCampos();
 

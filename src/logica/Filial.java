@@ -32,11 +32,12 @@ public final class Filial {
 	
 	
 	//crearActores
-	public void addEstudiante(int anio, String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2){
+	public void addEstudiante(int anio,int grupo, String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2){
 		validacionCarnetYaRegistrado(carnetId);
 		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
 		
-		anios.get(anio).agregarEstudiante(carnetId, nombre, direccion, centroLaboral, organismo, arrastre1, arrastre2);
+		anios.get(anio - 1).agregarEstudiante(grupo ,carnetId, nombre, direccion, centroLaboral, organismo, arrastre1, arrastre2);
 	}
 
 	public void addProfesor(String carnetId, String nombre, String direccion, double salarioBase, CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, String organismo, CargoConsejoDirectivo cargo){
