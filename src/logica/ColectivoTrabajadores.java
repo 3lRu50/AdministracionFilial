@@ -175,7 +175,7 @@ public class ColectivoTrabajadores {
 	}
 
 	public void eliminarProfesor(int profe) {
-		int pos = getPosNoDocente(profe);
+		int pos = getPosProfesor(profe);
 
 		if(pos == -1)
 			throw new IllegalArgumentException("ERROR: el profesor no existe");
@@ -348,5 +348,6 @@ public class ColectivoTrabajadores {
 		
 		return new AuxilarReporteTrabajadores(trabajadores, mayorSalario);
 	}
+
 
 }

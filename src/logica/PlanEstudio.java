@@ -78,4 +78,8 @@ public class PlanEstudio {
 		 
 		 return nombres;
 	}
+
+	public boolean hayAsignaturas() {
+		return asignaturas.size() > 0;
+	}
 }
