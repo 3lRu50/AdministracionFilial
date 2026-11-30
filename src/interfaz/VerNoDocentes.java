@@ -82,6 +82,8 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 	}
 	
 	public void cargarTabla(){
+		modelo.setRowCount(0);
+		
 		for(NoDocente n : Filial.getInstancia().getNoDocentes())
 			modelo.addNoDocente(n.getCarnetId(), n.getNombre(), n.getDireccion(), n.calcularSalario() +"", n.getAreaLaboral().name());
 	}

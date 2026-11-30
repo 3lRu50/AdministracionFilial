@@ -63,6 +63,9 @@ public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 	}
 	
 	public void cargarTabla(){
+		modelo.setRowCount(0);
+
+		
 		AuxilarReporteTrabajadores aux = Filial.getInstancia().getTrabajadoresMejorPagados();
 		String tipo = "";
 		

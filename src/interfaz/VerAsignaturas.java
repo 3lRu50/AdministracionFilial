@@ -84,6 +84,8 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 	}
 	
 	public void cargarTabla(){
+		modelo.setRowCount(0);
+		
 		for(Asignatura asig : Filial.getInstancia().getAsignaturas())
 			modelo.addAsignatura(asig.getNombre(), asig.getAnio() +"", asig.getSemestre()+"", asig.getHorasLect()+"");
 	}

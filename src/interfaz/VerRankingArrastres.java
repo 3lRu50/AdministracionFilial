@@ -99,6 +99,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 	}
 	
 	public void cargarTabla(){
+		modelo.setRowCount(0);
 		
 		 anio = (Integer) comboAnio.getSelectedItem();
 		 semestre = (Integer) comboSemestre.getSelectedItem();
