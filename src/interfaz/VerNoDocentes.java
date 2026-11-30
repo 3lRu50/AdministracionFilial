@@ -53,7 +53,7 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				AgregarNoDocente dialogo = new AgregarNoDocente(padre);
+				AgregarNoDocente dialogo = new AgregarNoDocente(padre, VerNoDocentes.this);
 				dialogo.setVisible(true);
 			}
 		});

@@ -55,7 +55,7 @@ public class VerProfesores extends JPanel implements CargarTabla{
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				AgregarProfesor dialogo = new AgregarProfesor(padre);
+				AgregarProfesor dialogo = new AgregarProfesor(padre, VerProfesores.this);
 				dialogo.setVisible(true);
 			}
 		});

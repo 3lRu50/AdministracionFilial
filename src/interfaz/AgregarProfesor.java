@@ -23,6 +23,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 
 
+
+
 import enums.CategoriaDocente;
 import enums.CategoriaCientifica;
 import enums.CargoConsejoDirectivo;
@@ -57,7 +59,7 @@ public class AgregarProfesor extends JDialog {
 	private JLabel eConsejo;
 
 
-	public AgregarProfesor(Principal principal) {
+	public AgregarProfesor(Principal principal, final CargarTabla panel) {
 		super(principal,true);
 		padre = principal;
 		setTitle("Agregar Profesor");
@@ -227,6 +229,7 @@ public class AgregarProfesor extends JDialog {
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarProfesor();
+				panel.cargarTabla();
 			}
 		});
 		btnAgregar.setToolTipText("agregar");

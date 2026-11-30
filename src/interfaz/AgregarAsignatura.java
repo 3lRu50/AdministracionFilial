@@ -51,13 +51,12 @@ public class AgregarAsignatura extends JDialog {
 
 	
 
-	public AgregarAsignatura(Principal principal) {
+	public AgregarAsignatura(Principal principal, final CargarTabla panel) {
 		super(principal,true);
 		padre = principal;
 		
 		setTitle("Agregar Asignatura");
 		setBounds(100, 100, 500, 500);
-		setLocationRelativeTo(null);
 		setResizable(false);
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
 
@@ -180,6 +179,7 @@ public class AgregarAsignatura extends JDialog {
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarAsignatura();
+				panel.cargarTabla();
 			}
 		});
 		btnAgregar.setToolTipText("agregar");

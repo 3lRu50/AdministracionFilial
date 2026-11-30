@@ -51,7 +51,7 @@ public class AgregarNota extends JDialog {
 	private JLabel nRe;
 
 
-	public AgregarNota(Principal principal,int anio, int grupo, int estudiante) {
+	public AgregarNota(Principal principal, final CargarTabla panel, int anio, int grupo, int estudiante) {
 		super(principal,true);
 		padre = principal;
 		this.anio = anio;
@@ -198,6 +198,7 @@ public class AgregarNota extends JDialog {
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarNota();
+				panel.cargarTabla();
 			}
 		});
 		btnAgregar.setToolTipText("agregar");

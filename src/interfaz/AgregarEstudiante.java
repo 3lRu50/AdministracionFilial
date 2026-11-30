@@ -47,7 +47,11 @@ public class AgregarEstudiante extends JDialog {
 	private JLabel eOrganismo;
 	private JLabel eArrastres;
 	
-	public AgregarEstudiante(Principal principal, int a, int grp) {
+
+	
+
+	public AgregarEstudiante(Principal principal, final CargarTabla panel, int a, int grp) {
+
 		super(principal, true);
 		padre = principal;
 		anio = a;
@@ -181,6 +185,7 @@ public class AgregarEstudiante extends JDialog {
         btnAgregar.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent arg0) {
         		agregarEstudiante();
+        		panel.cargarTabla();
         	}
         });
         btnAgregar.setToolTipText("agregar");
