@@ -9,6 +9,8 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 
+import pruebas.Inicializar;
+
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.BorderLayout;
@@ -67,6 +69,14 @@ public class Principal extends JFrame {
 			}
 		});
 		mnMain.add(mntmSalir);
+		
+		JMenuItem mntmInicializar = new JMenuItem("Inicializar");
+		mntmInicializar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				Inicializar.inicializar();
+			}
+		});
+		mnMain.add(mntmInicializar);
 
 		final JMenu mnAos = new JMenu("A\u00F1os");
 		mnAos.addActionListener(new ActionListener() {
