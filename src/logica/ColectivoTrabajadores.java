@@ -140,7 +140,7 @@ public class ColectivoTrabajadores {
 
 		for(int i = 0; i < trabajadores.size() && pos == -1; i++)
 			if(trabajadores.get(i) instanceof NoDocente){
-				if(cantNoDocentes-1 == enLista)
+				if(cantNoDocentes == enLista)
 					pos = i;
 
 				cantNoDocentes++;
@@ -155,7 +155,7 @@ public class ColectivoTrabajadores {
 
 		for(int i = 0; i < trabajadores.size() && pos == -1; i++)
 			if(trabajadores.get(i) instanceof Profesor){
-				if(cantNoDocentes-1 == enLista)
+				if(cantNoDocentes == enLista)
 					pos = i;
 
 				cantNoDocentes++;
