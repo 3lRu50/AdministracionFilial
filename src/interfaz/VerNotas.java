@@ -110,6 +110,8 @@ public class VerNotas extends JDialog implements CargarTabla{
 	}
 	
 	public void cargarTabla(){
+		modelo.setRowCount(0);
+		
 		for(Evaluacion e : Filial.getInstancia().getEvaluaciones(anio, grupo, estudiante)){
 			String nota1 = e.getNota1() +"", nota2 = e.getNota2() +"", abonado = "";
 			

@@ -89,6 +89,8 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 	}
 	
 	public void cargarTabla(){
+		modelo.setRowCount(0);
+		
 		for(PlanificacionDocente plan : Filial.getInstancia().getPlanificaciones(anio))
 			modelo.addPlanificacion(plan.getGrupo().getId(), plan.getProfesor().getNombre(), plan.getAsignatura().getNombre());
 	}

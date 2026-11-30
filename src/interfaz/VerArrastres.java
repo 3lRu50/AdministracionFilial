@@ -53,6 +53,8 @@ public class VerArrastres extends JPanel implements CargarTabla {
 	}
 	
 	public void cargarTabla(){
+		modelo.setRowCount(0);
+		
 		for(Arrastre grupo : Filial.getInstancia().getGruposArrastre(modelo.getAnio()))
 			modelo.addArrastre(grupo.getId(), grupo.getAsignatura(), grupo.getCantEstudiantes() +"");
 	}

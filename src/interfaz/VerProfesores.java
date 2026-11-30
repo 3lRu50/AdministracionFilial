@@ -84,6 +84,8 @@ public class VerProfesores extends JPanel implements CargarTabla{
 	}
 	
 	public void cargarTabla(){
+		modelo.setRowCount(0);
+		
 		for(Profesor profe : Filial.getInstancia().getProfesores())
 			modelo.addProfesor(profe.getCarnetId(), profe.getNombre(), profe.getDireccion(), profe.calcularSalario() +"", profe.getCatCientifica().name(), profe.getCatDocente().name(), profe.getCentroLaboral(), profe.getOrganismo());;
 	}
