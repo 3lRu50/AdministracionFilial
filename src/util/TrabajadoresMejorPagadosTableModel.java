@@ -10,7 +10,7 @@ public class TrabajadoresMejorPagadosTableModel extends DefaultTableModel {
 	private static final long serialVersionUID = 1L;
 
 	public TrabajadoresMejorPagadosTableModel(){
-		String[] columns = {"Trabajador", "Catetor\u00F0a"};
+		String[] columns = {"Trabajador", "Categor\u00EDa"};
 		
 		setColumnIdentifiers(columns);
 	}

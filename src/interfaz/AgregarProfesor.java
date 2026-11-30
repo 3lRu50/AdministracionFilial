@@ -2,7 +2,6 @@ package interfaz;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.SystemColor;
 import java.awt.event.ActionEvent;
@@ -22,13 +21,10 @@ import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 
-
-
-
-import enums.CategoriaDocente;
-import enums.CategoriaCientifica;
-import enums.CargoConsejoDirectivo;
 import logica.Filial;
+import enums.CargoConsejoDirectivo;
+import enums.CategoriaCientifica;
+import enums.CategoriaDocente;
 
 public class AgregarProfesor extends JDialog {
 
@@ -39,7 +35,6 @@ public class AgregarProfesor extends JDialog {
 	private final JPanel contentPanel = new JPanel();
 	private Filial filial = Filial.getInstancia();
 	private JTextField textId;
-	private Principal padre;
 	private JTextField textNombre;
 	private JLabel eDireccion;
 	private JTextField textSalario;
@@ -61,7 +56,6 @@ public class AgregarProfesor extends JDialog {
 
 	public AgregarProfesor(Principal principal, final CargarTabla panel) {
 		super(principal,true);
-		padre = principal;
 		setTitle("Agregar Profesor");
 		setBounds(100, 100, 500, 535);
 		setLocationRelativeTo(null);

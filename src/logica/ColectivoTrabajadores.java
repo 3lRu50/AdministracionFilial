@@ -2,7 +2,6 @@ package logica;
 
 import java.util.ArrayList;
 
-import util.AuxilarReporteTrabajadores;
 import enums.AreaLaboral;
 import enums.CargoConsejoDirectivo;
 import enums.CategoriaCientifica;
@@ -329,8 +328,8 @@ public class ColectivoTrabajadores {
 	
 	
 	//reportes
-	public AuxilarReporteTrabajadores trabajadoresMayorSalario(){
-		ArrayList<String> mejorPagados = new ArrayList<String>();
+	public ArrayList<Trabajador> trabajadoresMayorSalario(){
+		ArrayList<Trabajador> mejorPagados = new ArrayList<>();
 		double mayorSalario = 0;
 		
 		for(Trabajador t : trabajadores){
@@ -338,15 +337,15 @@ public class ColectivoTrabajadores {
 			
 			
 			if(mayorSalario == salario)
-				mejorPagados.add(t.getNombre());
+				mejorPagados.add(t.clone());
 			else if(mayorSalario < salario){
 				mayorSalario = salario;
 				mejorPagados.clear();
-				mejorPagados.add(t.getNombre());
+				mejorPagados.add(t.clone());
 			}
 		}
 		
-		return new AuxilarReporteTrabajadores(trabajadores, mayorSalario);
+		return mejorPagados;
 	}
 
 

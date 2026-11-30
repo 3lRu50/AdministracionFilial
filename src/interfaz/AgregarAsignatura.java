@@ -33,9 +33,12 @@ import java.awt.event.ItemEvent;
 
 public class AgregarAsignatura extends JDialog {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
 	private PlanEstudio plan = PlanEstudio.getInstancia();
-	private Principal padre;
 	private JTextField textHoras;
 	private JComboBox<String> comboBoxSemestre;
 	private JComboBox<String> comboBoxAnios;
@@ -53,8 +56,6 @@ public class AgregarAsignatura extends JDialog {
 
 	public AgregarAsignatura(Principal principal, final CargarTabla panel) {
 		super(principal,true);
-		padre = principal;
-		
 		setTitle("Agregar Asignatura");
 		setBounds(100, 100, 500, 500);
 		setResizable(false);
