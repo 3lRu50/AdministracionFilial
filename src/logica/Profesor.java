@@ -108,8 +108,29 @@ public class Profesor extends Trabajador {
 	
 	
 	
+	public boolean isDirector(){
+		return cargo == CargoConsejoDirectivo.DIRECTOR;
+	}
 
-
+	public boolean isSubdirectorDocente(){
+		return cargo == CargoConsejoDirectivo.SUBDIRECTOR_DOCENTE;
+	}
+	
+	public boolean isSubirectorInvestigacionPosgrado(){
+		return cargo == CargoConsejoDirectivo.SUBDIRECTOR_INVESTIGACION_POSGRADO;
+	}
+	
+	public boolean isSubirectorExtensionUniv(){
+		return cargo == CargoConsejoDirectivo.SUBDIRECTOR_EXTENSION_UNIVERSITARIA;
+	}
+	
+	public boolean isJefeLaboratorio(){
+		return cargo == CargoConsejoDirectivo.JEFE_LABORATORIO;
+	}
+	
+	public boolean isSinCargo(){
+		return cargo == CargoConsejoDirectivo.NINGUNO;
+	}
 
 
 	@Override

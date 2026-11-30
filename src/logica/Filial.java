@@ -193,4 +193,50 @@ public final class Filial {
 	public void eliminarProfesor(int profe) {
 		colectivoTrabajadores.eliminarProfesor(profe);
 	}
+	
+	
+	public ArrayList<String> getProfesoresSinCargo(){
+		return colectivoTrabajadores.getProfesoresSinCargo();
+	}
+	
+	public String getDirector(){
+		return colectivoTrabajadores.getDirector();
+	}
+	
+	public String getSubdirectorDocente(){
+		return colectivoTrabajadores.getSubdirDocente();
+	}
+	
+	public String getSubdirInvestigacionPosgrado(){
+		return colectivoTrabajadores.getSubdirInvestigacionPosgrado();
+	}
+	
+	public String getSubdirExtensionUniv(){
+		return colectivoTrabajadores.getSubdirExtensionUniv();
+	}
+	
+	public String getJefeLaboratorios(){
+		return colectivoTrabajadores.getJefeLaboratorios();
+	}
+	
+	public boolean hayProfesorDirector(int profe){
+		return colectivoTrabajadores.hayDirector();
+	}
+	
+	public boolean hayProfesorSubdirectorDocente(int profe){
+	    return 	colectivoTrabajadores.haySubirectorDocente();
+	}
+	
+	public boolean hayProfesorSubirectorInvestigacion(int profe){
+		return colectivoTrabajadores.haySubirectorInvestigacionPosg();
+	}
+	
+	public boolean haySubdirectorExtension(int profe){
+		return colectivoTrabajadores.haySubirectorExtensionUniv();
+	}
+	
+	public boolean hayProfesorJefeLabs(int profe){
+		return colectivoTrabajadores.hayJefeLaboratorio();
+	}
+	
 }
