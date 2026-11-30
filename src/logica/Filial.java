@@ -37,7 +37,7 @@ public final class Filial {
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
 		
-		anios.get(anio - 1).agregarEstudiante(grupo ,carnetId, nombre, direccion, centroLaboral, organismo, arrastre1, arrastre2);
+		anios.get(anio - 1).agregarEstudiante(grupo-1,carnetId, nombre, direccion, centroLaboral, organismo, arrastre1, arrastre2);
 	}
 
 	public void addProfesor(String carnetId, String nombre, String direccion, double salarioBase, CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, String organismo, CargoConsejoDirectivo cargo){
@@ -63,7 +63,7 @@ public final class Filial {
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
 		
 		
-		anios.get(anio).agregarEvaluacion1raConvo(grupo, estudiante, nota, asignatura);
+		anios.get(anio-1).agregarEvaluacion1raConvo(grupo-1, estudiante, nota, asignatura);
 	}
 	
 	
@@ -75,7 +75,7 @@ public final class Filial {
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
 		
 		
-		anios.get(anio).agregarEvaluacion2daConvo(grupo, estudiante, nota1, nota2, asignatura);
+		anios.get(anio-1).agregarEvaluacion2daConvo(grupo-1, estudiante, nota1, nota2, asignatura);
 	}
 	
 	
@@ -87,7 +87,7 @@ public final class Filial {
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
 		
 		
-		anios.get(anio).agregarEvaluacion1raConvo(grupo, estudiante, nota, asignatura);
+		anios.get(anio-1).agregarEvaluacion1raConvo(grupo-1, estudiante, nota, asignatura);
 	}
 	
 	
@@ -132,6 +132,8 @@ public final class Filial {
 
 	//obtener estudiante
 	public Estudiante getEstudiante(int anio,int grupo, int pEstudiante){
+		validacionAnioEnRango(anio);
+		validacionGrupoEnRango(grupo);
 		return anios.get(anio).getEstudiante(grupo,pEstudiante);
 		
 	}
@@ -176,7 +178,7 @@ public final class Filial {
 	//reporte
 	public ArrayList<Arrastre> rankingArrastres(int anio, int semestre){
 		
-		return anios.get(anio).rankingArrastres(semestre);
+		return anios.get(anio-1).rankingArrastres(semestre-1);
 	}
 	
 	
@@ -195,7 +197,7 @@ public final class Filial {
 	}
 
 	public void eliminarEstudiante(int anio, int grupo, int estudiante) {
-		anios.get(anio).eliminarEstudiante(grupo, estudiante);
+		anios.get(anio-1).eliminarEstudiante(grupo-1, estudiante);
 	}
 
 	public void eliminarAsignatura(int asignatura) {
@@ -204,7 +206,7 @@ public final class Filial {
 
 	public void eliminarPlanificacion(int anio, int planificacion) {
 		validacionAnioEnRango(anio);
-		anios.get(anio).eliminarPlanificacion(planificacion);
+		anios.get(anio-1).eliminarPlanificacion(planificacion);
 	}
 
 	public void eliminarNoDocente(int noDocente) {
