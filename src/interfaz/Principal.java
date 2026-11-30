@@ -85,7 +85,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf = new JMenuItem("IF-1");
 		mntmIf.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(1, 1);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 1, 1);
 
 				cambiarPantalla(pantalla);
 			}
@@ -95,7 +95,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_1 = new JMenuItem("IF-2");
 		mntmIf_1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(1, 2);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 1, 2);
 
 				cambiarPantalla(pantalla);
 			}
@@ -105,7 +105,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_2 = new JMenuItem("IF-3");
 		mntmIf_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(1, 3);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 1, 3);
 
 				cambiarPantalla(pantalla);
 			}
@@ -115,7 +115,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_3 = new JMenuItem("IF-4");
 		mntmIf_3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(1, 4);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 1, 4);
 
 				cambiarPantalla(pantalla);
 			}
@@ -141,7 +141,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_5 = new JMenuItem("IF-5");
 		mntmIf_5.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(2, 1);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 2, 1);
 
 				cambiarPantalla(pantalla);
 			}
@@ -151,7 +151,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_4 = new JMenuItem("IF-6");
 		mntmIf_4.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(2, 2);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 2, 2);
 
 				cambiarPantalla(pantalla);
 			}
@@ -161,7 +161,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_6 = new JMenuItem("IF-7");
 		mntmIf_6.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(2, 3);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 2, 3);
 
 				cambiarPantalla(pantalla);
 			}
@@ -171,7 +171,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_7 = new JMenuItem("IF-8");
 		mntmIf_7.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(2, 4);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 2, 4);
 
 				cambiarPantalla(pantalla);
 			}
@@ -207,7 +207,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_8 = new JMenuItem("IF-9");
 		mntmIf_8.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(3, 1);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 3, 1);
 
 				cambiarPantalla(pantalla);
 			}
@@ -217,7 +217,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_9 = new JMenuItem("IF-10");
 		mntmIf_9.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(3, 2);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 3, 2);
 
 				cambiarPantalla(pantalla);
 			}
@@ -227,7 +227,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_10 = new JMenuItem("IF-10");
 		mntmIf_10.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(3, 3);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 3, 3);
 
 				cambiarPantalla(pantalla);
 			}
@@ -237,7 +237,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_11 = new JMenuItem("IF-12");
 		mntmIf_11.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(3, 4);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 3, 4);
 
 				cambiarPantalla(pantalla);
 			}
@@ -273,7 +273,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_12 = new JMenuItem("IF-13");
 		mntmIf_12.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(4, 1);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 4, 1);
 
 				cambiarPantalla(pantalla);
 			}
@@ -283,7 +283,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_13 = new JMenuItem("IF-14");
 		mntmIf_13.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(4, 2);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 4, 2);
 
 				cambiarPantalla(pantalla);
 			}
@@ -293,7 +293,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_14 = new JMenuItem("IF-15");
 		mntmIf_14.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(4, 3);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 4, 3);
 
 				cambiarPantalla(pantalla);
 			}
@@ -303,7 +303,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_15 = new JMenuItem("IF-16");
 		mntmIf_15.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(4, 4);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 4, 4);
 
 				cambiarPantalla(pantalla);
 			}
@@ -339,7 +339,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_16 = new JMenuItem("IF-17");
 		mntmIf_16.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(5, 1);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 5, 1);
 
 				cambiarPantalla(pantalla);
 			}
@@ -349,7 +349,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_17 = new JMenuItem("IF-18");
 		mntmIf_17.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(5, 2);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 5, 2);
 
 				cambiarPantalla(pantalla);
 			}
@@ -359,7 +359,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_18 = new JMenuItem("IF-19");
 		mntmIf_18.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(5, 3);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 5, 3);
 
 				cambiarPantalla(pantalla);
 			}
@@ -369,7 +369,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_19 = new JMenuItem("IF-20");
 		mntmIf_19.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(5, 4);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 5, 4);
 
 				cambiarPantalla(pantalla);
 			}
@@ -405,7 +405,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_20 = new JMenuItem("IF-21");
 		mntmIf_20.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(6, 1);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 6, 1);
 
 				cambiarPantalla(pantalla);
 			}
@@ -415,7 +415,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_21 = new JMenuItem("IF-22");
 		mntmIf_21.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(6, 2);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 6, 2);
 
 				cambiarPantalla(pantalla);
 			}
@@ -425,7 +425,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_22 = new JMenuItem("IF-23");
 		mntmIf_22.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(6, 3);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 6, 3);
 
 				cambiarPantalla(pantalla);
 			}
@@ -435,7 +435,7 @@ public class Principal extends JFrame {
 		JMenuItem mntmIf_23 = new JMenuItem("IF-24");
 		mntmIf_23.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerEstudiantes pantalla = new VerEstudiantes(6, 4);
+				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 6, 4);
 
 				cambiarPantalla(pantalla);
 			}

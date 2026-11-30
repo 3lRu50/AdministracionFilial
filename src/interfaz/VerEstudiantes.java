@@ -30,7 +30,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 	/**
 	 * Create the panel.
 	 */
-	public VerEstudiantes(final int anio, final int grupo){
+	public VerEstudiantes(final Principal padre, final int anio, final int grupo){
 		if(anio > 6 || anio < 1)
 			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
 
@@ -101,7 +101,9 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+				AgregarEstudiante dialogo = new AgregarEstudiante(padre, VerEstudiantes.this, anio, grupo);
+			
+				dialogo.setVisible(true);
 			}
 		});
 		btnAgregar.setBounds(90, 90, 100, 25);
