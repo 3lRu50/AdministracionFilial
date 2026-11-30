@@ -22,9 +22,10 @@ import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 
-import enums.AreaLaboral;
+
 import enums.CategoriaDocente;
 import enums.CategoriaCientifica;
+import enums.CargoConsejoDirectivo;
 import logica.Filial;
 
 public class AgregarProfesor extends JDialog {
@@ -52,6 +53,8 @@ public class AgregarProfesor extends JDialog {
 	private JLabel eDocente;
 	private JLabel eOrganismo;
 	private JLabel eCentro;
+	private JComboBox<CargoConsejoDirectivo> comboConsejo;
+	private JLabel eConsejo;
 
 
 	public AgregarProfesor(Principal principal) {
@@ -190,155 +193,172 @@ public class AgregarProfesor extends JDialog {
 		textCentro .setBounds(213, 293, 167, 25);
 		textCentro .setFont(new Font("Arial", Font.PLAIN, 12));
 		panelDatos.add(textCentro);
-
 		
-		 //cancelar
-        JButton btnCancelar = new JButton("Cancelar");
-        btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
-        btnCancelar.addActionListener(new ActionListener() {
-        	public void actionPerformed(ActionEvent arg0) {
-        		dispose();
-        	}
-        });
-        btnCancelar.setToolTipText("cancelar");
-        btnCancelar.setBounds(72, 358, 115, 37);
-        panelDatos.add(btnCancelar);
-        
-        //agregar
-        JButton btnAgregar = new JButton("Agregar");
-        btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
-        btnAgregar.addActionListener(new ActionListener() {
-        	public void actionPerformed(ActionEvent arg0) {
-        		agregarProfesor();
-        	}
-        });
-        btnAgregar.setToolTipText("agregar");
-        btnAgregar.setBounds(215, 358, 115, 37);
-        panelDatos.add(btnAgregar);
+		//cargo consejo 
+		eConsejo = new JLabel("Cargo Consejo:");
+		eConsejo.setFont(new Font("Arial", Font.PLAIN, 18));
+		eConsejo.setBounds(184, 171, 133, 20);
+		panelDatos.add(eConsejo);
+
+		comboConsejo = new JComboBox<CargoConsejoDirectivo>();
+		comboConsejo.setBounds(184, 193, 196, 20);
+		comboConsejo.setModel(
+				new DefaultComboBoxModel<CargoConsejoDirectivo>(CargoConsejoDirectivo.values())
+				);
+		comboConsejo.setSelectedIndex(-1);
+		panelDatos.add(comboConsejo);
+
+
+		//cancelar
+		JButton btnCancelar = new JButton("Cancelar");
+		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				dispose();
+			}
+		});
+		btnCancelar.setToolTipText("cancelar");
+		btnCancelar.setBounds(72, 358, 115, 37);
+		panelDatos.add(btnCancelar);
+
+		//agregar
+		JButton btnAgregar = new JButton("Agregar");
+		btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnAgregar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				agregarProfesor();
+			}
+		});
+		btnAgregar.setToolTipText("agregar");
+		btnAgregar.setBounds(215, 358, 115, 37);
+		panelDatos.add(btnAgregar);
+
+
 
 	}
-	
-	 private void agregarProfesor() {
-	        boolean datoIncorrecto = false;
-	        String idTexto = textId.getText().trim();
-	        String nombreTexto = textNombre.getText().trim();
-	        String direccion = textDireccion.getText().trim();
-	        String salarioTxt = textSalario.getText().trim();
-	        double salario = 0;
-			CategoriaCientifica categoriaCientifica = (CategoriaCientifica) comboCientifica.getSelectedItem();
-			CategoriaDocente categoriaDocente = (CategoriaDocente) comboDocente.getSelectedItem();
-	        String organismo = textOrganismo.getText().trim();
-	        String centro = textCentro.getText().trim();
-	        
-	        
-	        if (idTexto == null || idTexto.isEmpty()){
-	        	lblNumeroDeCi.setForeground(Color.RED);
-				datoIncorrecto = true;
-			}
-			else
-				lblNumeroDeCi.setForeground(Color.BLACK);
-	        
-	        if (nombreTexto == null || nombreTexto.isEmpty()){
-				eNombre.setForeground(Color.RED);
-				datoIncorrecto = true;
-			}
-			else
-				eNombre.setForeground(Color.BLACK);
 
-	        
-	        if (direccion == null || direccion.isEmpty()){
-				eDireccion.setForeground(Color.RED);
-				datoIncorrecto = true;
-			}
-			else
-				eDireccion.setForeground(Color.BLACK);
-	        
-	        if (salarioTxt.isEmpty()) {
-			    eSalario.setForeground(Color.RED);
-			    datoIncorrecto = true;
-			} else 
-			    eSalario.setForeground(Color.BLACK);
-	        
-	        
-	        if (categoriaCientifica == null ){
-	        	eCientifica.setForeground(Color.RED);
-				datoIncorrecto = true;
-			}
-			else
-				eCientifica.setForeground(Color.BLACK);
+	private void agregarProfesor() {
+		boolean datoIncorrecto = false;
+		String idTexto = textId.getText().trim();
+		String nombreTexto = textNombre.getText().trim();
+		String direccion = textDireccion.getText().trim();
+		String salarioTxt = textSalario.getText().trim();
+		double salario = 0;
+		CategoriaCientifica categoriaCientifica = (CategoriaCientifica) comboCientifica.getSelectedItem();
+		CategoriaDocente categoriaDocente = (CategoriaDocente) comboDocente.getSelectedItem();
+		CargoConsejoDirectivo cargo = (CargoConsejoDirectivo) comboConsejo.getSelectedItem();
+		String organismo = textOrganismo.getText().trim();
+		String centro = textCentro.getText().trim();
 
-	        
-	        if (categoriaDocente == null){
-	        	eDocente.setForeground(Color.RED);
-				datoIncorrecto = true;
-			}
-			else
-				eDocente.setForeground(Color.BLACK);
-	        
-	        if (centro == null || centro.isEmpty()){
-				eCentro.setForeground(Color.RED);
-				datoIncorrecto = true;
-			}
-			else
-				eCentro.setForeground(Color.BLACK);
-	        
-	        
-	        if (organismo == null || organismo.isEmpty()){
-				eOrganismo.setForeground(Color.RED);
-				datoIncorrecto = true;
-			}
-			else
-				eOrganismo.setForeground(Color.BLACK);
-	        
-	        if (datoIncorrecto)
-				JOptionPane.showMessageDialog(AgregarProfesor.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
-			
-			if(!datoIncorrecto){
-				try {
-		            salario = Double.parseDouble(salarioTxt);
-		            if (salario <= 0) {
-		                throw new NumberFormatException();
-		            }
-		            eSalario.setForeground(Color.BLACK); 
-		        } catch (NumberFormatException ex) {
-		            JOptionPane.showMessageDialog(this,
-		                "El salario debe ser un número mayor a 0",
-		                "Error", JOptionPane.ERROR_MESSAGE);
-		            textSalario.requestFocusInWindow();
-		            eSalario.setForeground(Color.RED);
-		            datoIncorrecto = true;
-		        }
+
+		if (idTexto == null || idTexto.isEmpty()){
+			lblNumeroDeCi.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			lblNumeroDeCi.setForeground(Color.BLACK);
+
+		if (nombreTexto == null || nombreTexto.isEmpty()){
+			eNombre.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eNombre.setForeground(Color.BLACK);
+
+
+		if (direccion == null || direccion.isEmpty()){
+			eDireccion.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eDireccion.setForeground(Color.BLACK);
+
+		if (salarioTxt.isEmpty()) {
+			eSalario.setForeground(Color.RED);
+			datoIncorrecto = true;
+		} else 
+			eSalario.setForeground(Color.BLACK);
+
+
+		if (categoriaCientifica == null ){
+			eCientifica.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eCientifica.setForeground(Color.BLACK);
+
+
+		if (categoriaDocente == null){
+			eDocente.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eDocente.setForeground(Color.BLACK);
+
+		if (centro == null || centro.isEmpty()){
+			eCentro.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eCentro.setForeground(Color.BLACK);
+
+
+		if (organismo == null || organismo.isEmpty()){
+			eOrganismo.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eOrganismo.setForeground(Color.BLACK);
+
+		if (datoIncorrecto)
+			JOptionPane.showMessageDialog(AgregarProfesor.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
+
+		if(!datoIncorrecto){
+			try {
+				salario = Double.parseDouble(salarioTxt);
+				if (salario <= 0) {
+					throw new NumberFormatException();
 				}
+				eSalario.setForeground(Color.BLACK); 
+			} catch (NumberFormatException ex) {
+				JOptionPane.showMessageDialog(this,
+						"El salario debe ser un número mayor a 0",
+						"Error", JOptionPane.ERROR_MESSAGE);
+				textSalario.requestFocusInWindow();
+				eSalario.setForeground(Color.RED);
+				datoIncorrecto = true;
+			}
+		}
 
-	        if (!datoIncorrecto) {
+		if (!datoIncorrecto) {
 
-	            try {
-	              filial.addProfesor(idTexto, nombreTexto, direccion, salario, categoriaCientifica, categoriaDocente, centro, organismo);
-	              JOptionPane.showMessageDialog(this, "Profesor agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-	              limpiarCampos();
+			try {
+				filial.addProfesor(idTexto, nombreTexto, direccion, salario, categoriaCientifica, categoriaDocente, centro, organismo,cargo);
+				JOptionPane.showMessageDialog(this, "Profesor agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+				limpiarCampos();
 
-	            } catch (IllegalArgumentException ex) {
-	                JOptionPane.showMessageDialog(this, "Error al crear el profesor: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-	            }
-	        }
-	    }
-	        
-
-	    private void limpiarCampos() {
-	        textId.setText("");
-	        textNombre.setText("");
-	       textDireccion.setText("");
-	       textSalario.setText("");
-	       comboCientifica.setSelectedIndex(-1);
-	       comboDocente.setSelectedIndex(-1);
-	       textCentro.setText("");
-	       textOrganismo.setText("");
-	      
-	       
-	    }
+			} catch (IllegalArgumentException ex) {
+				JOptionPane.showMessageDialog(this, "Error al crear el profesor: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+			}
+		}
 	}
 
 
-	
+	private void limpiarCampos() {
+		textId.setText("");
+		textNombre.setText("");
+		textDireccion.setText("");
+		textSalario.setText("");
+		comboCientifica.setSelectedIndex(-1);
+		comboDocente.setSelectedIndex(-1);
+		textCentro.setText("");
+		textOrganismo.setText("");
+
+
+	}
+}
+
+
+
 
 

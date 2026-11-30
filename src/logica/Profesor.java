@@ -133,6 +133,9 @@ public class Profesor extends Trabajador {
 		return cargo == CargoConsejoDirectivo.NINGUNO;
 	}
 
+	public boolean isCargo(CargoConsejoDirectivo cargo){
+		return this.cargo == cargo;
+	}
 
 	@Override
 	public double calcularSalario(){
