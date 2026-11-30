@@ -41,13 +41,18 @@ public class VerNotas extends JDialog implements CargarTabla{
 	/**
 	 * Create the dialog.
 	 */
-	public VerNotas(int anio, int grupo, int estudiante) {
+	public VerNotas(final Principal padre, final int anio, final int grupo, final int estudiante) {
+		super(padre, true);
 		if(anio > 6 || anio < 1)
-			throw new IllegalArgumentException("ERROR: el a\u00F3o debes estar entre 1 y 6");
+			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
 		if(grupo > 4 || grupo < 1)
-			throw new IllegalArgumentException("ERROR: el grupo dege estar entre 1 y 4");
-		if(estudiante < 1)
-			throw new IllegalArgumentException("ERROR: se debe selecionar un estudiante");
+			throw new IllegalArgumentException("ERROR: el grupo debe estar entre 1 y 4");
+		if(estudiante < 0)
+			throw new IllegalArgumentException("ERROR: se debe seleccionar un estudiante");
+		
+		this.anio = anio;
+		this.grupo = grupo;
+		this.estudiante = estudiante;
 		
 		
 		setBounds(100, 100, 715, 500);
@@ -79,14 +84,19 @@ public class VerNotas extends JDialog implements CargarTabla{
 		JButton btnAgregarNota = new JButton("Agregar nota");
 		btnAgregarNota.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				AgregarNota dialogo = new AgregarNota(padre, VerNotas.this, anio, grupo, estudiante);
 				
-				
+				dialogo.setVisible(true);
 			}
 		});
 		btnAgregarNota.setBounds(50, 75, 110, 25);
 		contentPanel.add(btnAgregarNota);
 		
 		JButton btnEliminarNota = new JButton("Eliminar nota");
+		btnEliminarNota.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
 		btnEliminarNota.setBounds(540, 75, 110, 25);
 		contentPanel.add(btnEliminarNota);
 		{
@@ -94,13 +104,12 @@ public class VerNotas extends JDialog implements CargarTabla{
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
-				JButton okButton = new JButton("OK");
-				okButton.setActionCommand("OK");
-				buttonPane.add(okButton);
-				getRootPane().setDefaultButton(okButton);
-			}
-			{
-				JButton cancelButton = new JButton("Cancel");
+				JButton cancelButton = new JButton("Cerrar");
+				cancelButton.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent e) {
+						dispose();
+					}
+				});
 				cancelButton.setActionCommand("Cancel");
 				buttonPane.add(cancelButton);
 			}
@@ -109,6 +118,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 		cargarTabla();
 	}
 	
+	@Override
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		
@@ -120,7 +130,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 				nota1 = "";
 			}
 			
-			if(nota2.equals("0"))
+			if(nota2.equals("0.0"))
 				nota2 = "";
 					
 			

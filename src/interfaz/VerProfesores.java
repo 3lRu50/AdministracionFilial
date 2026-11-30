@@ -83,6 +83,8 @@ public class VerProfesores extends JPanel implements CargarTabla{
 		cargarTabla();
 	}
 	
+	
+	@Override
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		

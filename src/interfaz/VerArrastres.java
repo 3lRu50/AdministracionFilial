@@ -43,7 +43,7 @@ public class VerArrastres extends JPanel implements CargarTabla {
 		add(lblVerAsignaturas);
 		
 		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(50, 70, 600, 400);
+		scrollPane.setBounds(50, 136, 600, 334);
 		add(scrollPane);
 
 		table = new JTable();

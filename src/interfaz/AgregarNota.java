@@ -2,7 +2,6 @@ package interfaz;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.SystemColor;
 import java.util.ArrayList;
@@ -14,7 +13,6 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
@@ -22,7 +20,6 @@ import javax.swing.border.TitledBorder;
 import javax.swing.JComboBox;
 import javax.swing.JCheckBox;
 
-import enums.AreaLaboral;
 import logica.*;
 
 import java.awt.event.ActionEvent;
@@ -32,6 +29,10 @@ import java.awt.event.ItemEvent;
 
 public class AgregarNota extends JDialog {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
 	private int anio;
 	private int grupo;
@@ -60,7 +61,7 @@ public class AgregarNota extends JDialog {
 		e = filial.getEstudiante(anio, grupo, estudiante);
 		setTitle("Agregar Nota");
 		setBounds(100, 100, 500, 338);
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(padre);
 		setResizable(false);
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
 

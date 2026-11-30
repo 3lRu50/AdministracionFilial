@@ -98,6 +98,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		cargarTabla();
 	}
 	
+	@Override
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		

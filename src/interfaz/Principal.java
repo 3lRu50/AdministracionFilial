@@ -224,7 +224,7 @@ public class Principal extends JFrame {
 		});
 		mnGrupos_1.add(mntmIf_9);
 
-		JMenuItem mntmIf_10 = new JMenuItem("IF-10");
+		JMenuItem mntmIf_10 = new JMenuItem("IF-11");
 		mntmIf_10.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				VerEstudiantes pantalla = new VerEstudiantes(Principal.this, 3, 3);
