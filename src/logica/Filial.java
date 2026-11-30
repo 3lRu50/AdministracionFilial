@@ -3,6 +3,7 @@ package logica;
 import java.util.ArrayList;
 
 import enums.AreaLaboral;
+import enums.CargoConsejoDirectivo;
 import enums.CategoriaCientifica;
 import enums.CategoriaDocente;
 import static logica.Persona.stringValido;
@@ -37,10 +38,10 @@ public final class Filial {
 		anios.get(anio).agregarEstudiante(carnetId, nombre, direccion, centroLaboral, organismo, arrastre1, arrastre2);
 	}
 
-	public void addProfesor(String carnetId, String nombre, String direccion, double salarioBase, CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, String organismo){
+	public void addProfesor(String carnetId, String nombre, String direccion, double salarioBase, CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, String organismo, CargoConsejoDirectivo cargo){
 		validacionCarnetYaRegistrado(carnetId);
 		
-		colectivoTrabajadores.addProfesor(carnetId, nombre, direccion, salarioBase, catCientifica, catDocente, organismo, centroLaboral);
+		colectivoTrabajadores.addProfesor(carnetId, nombre, direccion, salarioBase, catCientifica, catDocente, organismo, centroLaboral, cargo);
 	}
 	
 	public void addNoDocente(String carnetId, String nombre, String direccion, double salarioBase, AreaLaboral areaLaboral){

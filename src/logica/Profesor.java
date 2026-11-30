@@ -10,11 +10,12 @@ public class Profesor extends Trabajador {
 	private CargoConsejoDirectivo cargo;
 	private CentroLaboral centro;
 
-	public Profesor(String carnetId, String nombre, String direccion, double salarioBase, CategoriaCientifica catCientifica,CategoriaDocente catDocente,
-			String centroLaboral, String organismo) {
+	public Profesor(String carnetId, String nombre, String direccion, double salarioBase, 
+			CategoriaCientifica catCientifica,CategoriaDocente catDocente,
+			String centroLaboral, String organismo, CargoConsejoDirectivo cargo) {
 		super(carnetId, nombre, direccion, salarioBase);
 		
-		setCargo(CargoConsejoDirectivo.NINGUNO);
+		setCargo(cargo);
 		setCatDocente(catDocente);
 		setCatCientifica(catCientifica);
 		centro = new CentroLaboral(centroLaboral, organismo);
