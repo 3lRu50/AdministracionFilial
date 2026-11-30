@@ -1,7 +1,6 @@
 package logica;
 
 
-import logica.*;
 import enums.*;
 
 public class Inicializar {

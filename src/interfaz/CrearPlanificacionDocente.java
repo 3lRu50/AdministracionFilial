@@ -1,11 +1,9 @@
 package interfaz;
 
 import java.awt.BorderLayout;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.SystemColor;
 
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
@@ -31,10 +29,13 @@ import javax.swing.JList;
 
 public class CrearPlanificacionDocente extends JDialog {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private Filial filial = Filial.getInstancia();
 	private PlanEstudio plan = PlanEstudio.getInstancia();
 	private Anio anio;
-	private Principal padre;
 	private final JPanel contentPanel = new JPanel();
 	private JLabel eProfesor;
 	private JLabel Grupo;
@@ -51,7 +52,6 @@ public class CrearPlanificacionDocente extends JDialog {
 
 	public CrearPlanificacionDocente(Principal principal, Anio a) {
 		super(principal,true);
-		padre = principal;
 		anio = a;
 		setTitle("Crear Planificacion Docente");
 		setBounds(100, 100, 500, 500);
@@ -122,6 +122,11 @@ public class CrearPlanificacionDocente extends JDialog {
 
 
 
+			/**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+
 			@Override
 			public Component getListCellRendererComponent(
 					JList<?> list, Object value, int index,
@@ -150,6 +155,11 @@ public class CrearPlanificacionDocente extends JDialog {
 
 
 
+			/**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+
 			@Override
 			public Component getListCellRendererComponent(
 					JList<?> list, Object value, int index,
@@ -177,6 +187,11 @@ public class CrearPlanificacionDocente extends JDialog {
 		comboAsignatura.setRenderer(new DefaultListCellRenderer() {
 
 
+
+			/**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
 
 			@Override
 			public Component getListCellRendererComponent(

@@ -2,7 +2,6 @@ package interfaz;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.SystemColor;
 import java.awt.event.ActionEvent;
@@ -27,9 +26,12 @@ import logica.Filial;
 
 public class AgregarNoDocente extends JDialog {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
 	private Filial filial = Filial.getInstancia();
-	private Principal padre;
 	private JTextField textNombre;
 	private JTextField textDireccion;
 	private JTextField textId;
@@ -44,8 +46,6 @@ public class AgregarNoDocente extends JDialog {
 
 	public AgregarNoDocente(Principal principal, final CargarTabla panel) {
 		super(principal,true);
-		padre = principal;
-
 		setTitle("Agregar No Docente");
 		setBounds(100, 100, 500, 500);
 		setLocationRelativeTo(null);

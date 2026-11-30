@@ -32,7 +32,6 @@ public class AgregarEstudiante extends JDialog {
 	private Filial filial = Filial.getInstancia();
 	private int anio;
 	private int grupo;
-	private Principal padre;
 	private JTextField textId;
 	private JTextField textNombre;
 	private JTextField textDireccion;
@@ -53,7 +52,6 @@ public class AgregarEstudiante extends JDialog {
 	public AgregarEstudiante(Principal principal, final CargarTabla panel, int a, int grp) {
 
 		super(principal, true);
-		padre = principal;
 		anio = a;
 		grupo = grp;
 		setTitle("Agregar Estudiante");
