@@ -50,9 +50,9 @@ public class CrearPlanificacionDocente extends JDialog {
 
 
 
-	public CrearPlanificacionDocente(Principal principal, Anio a) {
+	public CrearPlanificacionDocente(Principal principal, int a) {
 		super(principal,true);
-		anio = a;
+		anio = filial.getAnio(a);
 		setTitle("Crear Planificacion Docente");
 		setBounds(100, 100, 500, 500);
 		setLocationRelativeTo(null);
