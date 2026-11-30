@@ -65,7 +65,17 @@ public class Grupo {
 		estudiantes.get(estudiante).agregarEvaluacionAbonada(asignatura, nota);
 	}
 
-	public void eliminarEstudiante(int estudiante) {
-		estudiantes.remove(estudiante);
+	public Estudiante eliminarEstudiante(int estudiante) {
+		return estudiantes.remove(estudiante);
+	}
+	
+	public int getPosEstudiante(String id){
+		int pos = -1;
+		
+		for(int i = 0; i < estudiantes.size() && pos == -1; i++)
+			if(estudiantes.get(i).carnetEs(id))
+				pos = i;
+		
+		return pos;
 	}
 }

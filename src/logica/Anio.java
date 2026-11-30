@@ -211,7 +211,10 @@ public class Anio {
 	}
 
 	public void eliminarEstudiante(int grupo, int estudiante) {
-		grupos.get(grupo).eliminarEstudiante(estudiante);
+		String id = grupos.get(grupo).eliminarEstudiante(estudiante).getCarnetId();
+		
+		for(Semestre s : semestres)
+			s.eliminarEstudiante(id);
 	}
 
 	public void eliminarPlanificacion(int planificacion) {

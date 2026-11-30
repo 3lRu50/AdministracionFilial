@@ -113,4 +113,10 @@ public class Semestre {
 	}
 	
 	
+	
+	//eliminarEstudiante
+	public void eliminarEstudiante(String id){
+		for(Arrastre a : gruposArrastre)
+			a.eliminarEstudiante(id);
+	}
 }
