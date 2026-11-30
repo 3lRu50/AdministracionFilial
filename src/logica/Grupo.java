@@ -61,8 +61,8 @@ public class Grupo {
 		estudiantes.get(estudiante).agregarEvaluacion2daConvo(asignatura, nota1, nota2);
 	}
 
-	public void agregarEvaluacionAbonada(int estudiante, int nota, String asignatura) {
-		estudiantes.get(estudiante).agregarEvaluacionAbonada(asignatura, nota);
+	public void agregarEvaluacionAbonada(int estudiante, String asignatura) {
+		estudiantes.get(estudiante).agregarEvaluacionAbonada(asignatura);
 	}
 
 	public Estudiante eliminarEstudiante(int estudiante) {

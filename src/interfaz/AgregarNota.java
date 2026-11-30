@@ -238,7 +238,7 @@ public class AgregarNota extends JDialog {
 				if(notaR != -1 && notaF != -1){
 					filial.agregarEvaluacion2daConvo(anio, grupo, estudiante, notaF, notaR, asig);
 				}else if(abon){
-					filial.agregarEvaluacionAbonada(anio, grupo, estudiante, notaF, asig);
+					filial.agregarEvaluacionAbonada(anio, grupo, estudiante, asig);
 				}else
 					filial.agregarEvaluacion1raConvo(anio, grupo, estudiante, notaF, asig);
 				

@@ -72,7 +72,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 			scrollPane.setViewportView(table);
 		}
 		
-		JLabel lblNotas = new JLabel("Notas | " + Filial.getInstancia().getNombreEstudiante(anio, grupo, estudiante));
+		JLabel lblNotas = new JLabel("Notas | <dynamic>");
 		lblNotas.setOpaque(true);
 		lblNotas.setBackground(SystemColor.textHighlight);
 		lblNotas.setHorizontalAlignment(SwingConstants.CENTER);
