@@ -127,7 +127,11 @@ public final class Filial {
 	}
 
 
-	
+	//obtener estudiante
+	public Estudiante getEstudiante(int anio,int grupo, int pEstudiante){
+		return anios.get(anio).getEstudiante(grupo,pEstudiante);
+		
+	}
 	
 	
 	///metodos para listas
