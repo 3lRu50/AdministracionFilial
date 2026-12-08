@@ -42,7 +42,7 @@ public class Principal extends JFrame {
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
 
-		final JMenu mnMain = new JMenu("Main");
+		final JMenu mnMain = new JMenu("Sistema");
 		menuBar.add(mnMain);
 		
 		JMenuItem mntmSalir = new JMenuItem("Salir");
