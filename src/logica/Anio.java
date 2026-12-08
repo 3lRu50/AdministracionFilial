@@ -5,7 +5,6 @@ import java.util.ArrayList;
 public class Anio {
 
 	private int anioAcademico;
-	private ArrayList<Estudiante> estudiantes;
 	private  ArrayList<Grupo> grupos;
 	private ArrayList<Semestre> semestres;
 	private ArrayList<PlanificacionDocente> planificaciones;
@@ -13,7 +12,6 @@ public class Anio {
 	public Anio(int numero){
 
 		setAnio(numero);
-		estudiantes = new ArrayList<Estudiante>();
 		grupos = new ArrayList<Grupo>();
 		crearGrupos();
 		semestres = new ArrayList<Semestre>();
@@ -72,7 +70,7 @@ public class Anio {
 		Estudiante e = new Estudiante(carnetId,nombre,direccion,centroLaboral,organismo, arrastre1, arrastre2);
 		agregarEnArrastre(e,arrastre1,arrastre2);
 		agregarGrupo(e,grupo);
-		estudiantes.add(e);	
+			
 	}
 
 	private void agregarGrupo(Estudiante e,int grupo){
@@ -135,8 +133,8 @@ public class Anio {
 
 		boolean encontrado = false;
 		int i;
-		for(i = 0; i < estudiantes.size() && !encontrado; i++){
-			if(estudiantes.get(i).carnetEs(id))
+		for(i = 0; i < grupos.size() && !encontrado; i++){
+			if(grupos.get(i).existeId(id))
 				encontrado = true;
 		}
 		return encontrado;
