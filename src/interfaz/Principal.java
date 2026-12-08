@@ -32,7 +32,7 @@ public class Principal extends JFrame {
 	public Principal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
-		setBounds(100, 100, 730, 600);
+		setSize(730, 600);
 		setTitle("Filia Ciencias T\u00E9cnicas");
 		getContentPane().setLayout(new BorderLayout());
 		setLocationRelativeTo(null);
