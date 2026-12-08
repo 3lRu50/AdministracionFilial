@@ -128,7 +128,7 @@ public class Semestre {
 			String asignaturaGrupo = gruposArrastre.get(grupo).getAsignatura();
 			
 			if(asignaturaGrupo.equalsIgnoreCase(asignatura)){
-				gruposArrastre.remove(grupo);
+				gruposArrastre.remove(grupo).eliminarArrastreEstudiantes();
 				noEliminado = false;
 			}
 		}
