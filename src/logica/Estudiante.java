@@ -195,6 +195,20 @@ public class Estudiante extends Persona {
 		
 		notas.remove(evaluacion);
 	}
+
+	public void eliminarEvalucion(String asignatura) {
+		boolean noEliminada = true;
+		
+		for(int nota = 0; nota < notas.size() && noEliminada; nota++){
+			String asignaturaNota = notas.get(nota).getAsignatura();
+			
+			if(asignaturaNota.equalsIgnoreCase(asignatura)){
+				notas.remove(nota);
+				noEliminada = false;
+			}
+				
+		}
+	}
 	
 
 }

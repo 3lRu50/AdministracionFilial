@@ -92,4 +92,9 @@ public class Grupo {
 		estudiantes.get(estudiante).eliminarEvalucion(evaluacion);
 	}
 
+	public void eliminarEvaluacionesAsignatura(String asignatura) {
+		for(Estudiante estudiante : estudiantes)
+			estudiante.eliminarEvalucion(asignatura);
+	}
+
 }

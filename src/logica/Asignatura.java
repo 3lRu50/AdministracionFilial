@@ -10,14 +10,14 @@ public class Asignatura {
 
 	
 	
-	public Asignatura(String nombre, int anio, int semestre, int horas){
+	public Asignatura(String nombre, int anio, int semestre, int horasLectivas){
 	
 		
 		
 		setNombre(nombre);
 		setAnio(anio);
 		setSemestre(semestre);
-		setHorasLect(horas);
+		setHorasLect(horasLectivas);
 		
 	}
 	
@@ -102,6 +102,11 @@ public class Asignatura {
 	    }
 		  
 	    return iguales;
+	}
+	
+	@Override
+	public Asignatura clone(){
+		return new Asignatura(nombre, anio, semestre, horasLectivas);
 	}
 	
 

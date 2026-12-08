@@ -173,13 +173,13 @@ public class ColectivoTrabajadores {
 		trabajadores.remove(pos);
 	}
 
-	public void eliminarProfesor(int profe) {
+	public String eliminarProfesor(int profe) {
 		int pos = getPosProfesor(profe);
 
 		if(pos == -1)
 			throw new IllegalArgumentException("ERROR: el profesor no existe");
 
-		trabajadores.remove(pos);
+		return trabajadores.remove(pos).getNombre();
 	}
 
 	public ArrayList<String> getProfesoresSinCargo() {

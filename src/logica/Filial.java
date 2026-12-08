@@ -151,7 +151,7 @@ public final class Filial {
 	}
 	
 	public ArrayList<Asignatura> getAsignaturas(){
-		return planEstudio.getAsignatura();
+		return planEstudio.getAsignaturas();
 	}
 	
 	public ArrayList<PlanificacionDocente> getPlanificaciones(int anio){	
@@ -208,10 +208,23 @@ public final class Filial {
 		anios.get(anio-1).eliminarEstudiante(grupo-1, estudiante);
 	}
 
-	public void eliminarAsignatura(int asignatura) {
-		planEstudio.eliminarAsignatura(asignatura);
+	public void eliminarAsignatura(int posAsignatura) {
+		Asignatura asignatura = planEstudio.eliminarAsignatura(posAsignatura);
+		int anio = asignatura.getAnio(),
+			semestre = asignatura.getSemestre();
+		String nombre = asignatura.getNombre();
+		
+		
+		anios.get(anio-1).eliminarEvaluacionesAsignatura(nombre);
+		anios.get(anio-1).eliminarPlanificacionesAsignatura(nombre);
+		
+		
+		if(anio > 1)
+			anios.get(anio).eliminarAsignaturaArrastre(nombre, semestre);
 	}
 
+	
+	
 	public void eliminarPlanificacion(int anio, int planificacion) {
 		validacionAnioEnRango(anio);
 		anios.get(anio-1).eliminarPlanificacion(planificacion);
@@ -222,7 +235,10 @@ public final class Filial {
 	}
 
 	public void eliminarProfesor(int profe) {
-		colectivoTrabajadores.eliminarProfesor(profe);
+		String nombreProfe = colectivoTrabajadores.eliminarProfesor(profe);
+		
+		for(Anio a : anios)
+			a.eliminarPlanificacionProfesor(nombreProfe);
 	}
 	
 	

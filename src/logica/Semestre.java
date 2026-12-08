@@ -119,4 +119,18 @@ public class Semestre {
 		for(Arrastre a : gruposArrastre)
 			a.eliminarEstudiante(id);
 	}
+
+
+	public void eliminarAsignaturaArrastre(String asignatura) {
+		boolean noEliminado = true;
+		
+		for(int grupo = 0; grupo < gruposArrastre.size() && noEliminado; grupo++){
+			String asignaturaGrupo = gruposArrastre.get(grupo).getAsignatura();
+			
+			if(asignaturaGrupo.equalsIgnoreCase(asignatura)){
+				gruposArrastre.remove(grupo);
+				noEliminado = false;
+			}
+		}
+	}
 }

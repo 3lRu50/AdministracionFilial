@@ -25,10 +25,16 @@ public class PlanEstudio {
 			throw new IllegalArgumentException("Error. La asignatura ya existe en el plan: " + nombre);
 		asignaturas.add(nueva);
 	}
-	public ArrayList<Asignatura> getAsignatura(){
-
+	public ArrayList<Asignatura> getAsignaturas(){
+		ArrayList<Asignatura> asignaturas = new ArrayList<>();
+		
+		for(Asignatura a : this.asignaturas)
+			asignaturas.add(a.clone());
+		
 		return asignaturas;
 	}
+	
+	
 	public String getNombre(){
 
 		return nombre;
@@ -63,8 +69,8 @@ public class PlanEstudio {
 		return a;
 	}
 
-	public void eliminarAsignatura(int asignatura) {
-		asignaturas.remove(asignatura);
+	public Asignatura eliminarAsignatura(int asignatura) {
+		return asignaturas.remove(asignatura);
 	}
 	
 	public ArrayList<String> getAsignaturasAnio(int anio){

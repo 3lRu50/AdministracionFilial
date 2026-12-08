@@ -236,6 +236,33 @@ public class Anio {
 	
 	
 	
+	//efectos colaterales de eliminar asignatura
+	public void eliminarEvaluacionesAsignatura(String asignatura) {
+		for(Grupo grupo : grupos)
+			grupo.eliminarEvaluacionesAsignatura(asignatura);
+	}
+	
+	public void eliminarAsignaturaArrastre(String asignatura, int semestre){
+		semestres.get(semestre).eliminarAsignaturaArrastre(asignatura);
+	}
+
+	public void eliminarPlanificacionesAsignatura(String asignatura) {
+		for(int planificacion = 0; planificacion < planificaciones.size(); planificacion++){
+			String asigPlanificacion = planificaciones.get(planificacion).getAsignatura().getNombre();
+			
+			if(asigPlanificacion.equalsIgnoreCase(asignatura))
+				planificaciones.remove(planificacion);
+		}
+	}
+
+	public void eliminarPlanificacionProfesor(String profe) {
+		for(int planificacion = 0; planificacion < planificaciones.size(); planificacion++){
+			String profePlanificacion = planificaciones.get(planificacion).getProfesor().getNombre();
+			
+			if(profePlanificacion.equalsIgnoreCase(profe))
+				planificaciones.remove(planificacion);
+		}
+	}
 
 	
 }
