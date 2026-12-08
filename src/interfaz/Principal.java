@@ -50,6 +50,7 @@ public class Principal extends JFrame {
 		setBounds(100, 100, 730, 600);
 		setTitle("Filia Ciencias T\u00E9cnicas");
 		getContentPane().setLayout(new BorderLayout());
+		setLocationRelativeTo(null);
 
 
 		JMenuBar menuBar = new JMenuBar();

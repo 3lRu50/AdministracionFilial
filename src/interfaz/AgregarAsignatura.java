@@ -60,6 +60,7 @@ public class AgregarAsignatura extends JDialog {
 		setBounds(100, 100, 500, 500);
 		setResizable(false);
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
+		setLocationRelativeTo(null);
 
 
 		// Configuración del panel principal
