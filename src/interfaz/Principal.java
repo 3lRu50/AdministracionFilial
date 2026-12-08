@@ -1,7 +1,5 @@
 package interfaz;
 
-import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -24,20 +22,8 @@ public class Principal extends JFrame {
 
 	private JPanel contentPane;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					Principal frame = new Principal();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
+	public static void main(String[] args){
+		(new Principal()).setVisible(true);
 	}
 
 	/**
@@ -70,16 +56,12 @@ public class Principal extends JFrame {
 		mntmInicializar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				Inicializar.inicializar();
+				actualizar();
 			}
 		});
 		mnMain.add(mntmInicializar);
 
 		final JMenu mnAos = new JMenu("A\u00F1os");
-		mnAos.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
-			}
-		});
 		menuBar.add(mnAos);
 
 		JMenu mnPrimerAo = new JMenu("Primer a\u00F1o");
@@ -551,6 +533,13 @@ public class Principal extends JFrame {
 		contentPane.revalidate();
 		contentPane.repaint();
 		pantalla.setVisible(true);
+	}
+	
+	public void actualizar(){
+		JPanel pantalla = (JPanel) contentPane.getComponent(0);
+		((CargarTabla) pantalla).cargarTabla();
+		contentPane.revalidate();
+		contentPane.repaint();
 	}
 
 
