@@ -87,6 +87,17 @@ public class Grupo {
 				
 		return est;
 	}
+	
+	public boolean existeId(String id){
+
+		boolean encontrado = false;
+		int i;
+		for(i = 0; i < estudiantes.size() && !encontrado; i++){
+			if(estudiantes.get(i).carnetEs(id))
+				encontrado = true;
+		}
+		return encontrado;
+	}
 
 	public void eliminarEvaluacion(int estudiante, int evaluacion) {
 		estudiantes.get(estudiante).eliminarEvalucion(evaluacion);
