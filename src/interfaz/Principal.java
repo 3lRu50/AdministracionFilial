@@ -30,9 +30,8 @@ public class Principal extends JFrame {
 	 * Create the frame.
 	 */
 	public Principal() {
-		setAlwaysOnTop(true);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setResizable(true);
+		setResizable(false);
 		setBounds(100, 100, 730, 600);
 		setTitle("Filia Ciencias T\u00E9cnicas");
 		getContentPane().setLayout(new BorderLayout());
@@ -42,17 +41,28 @@ public class Principal extends JFrame {
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
 
-		final JMenu mnMain = new JMenu("Main");
+		final JMenu mnMain = new JMenu("Sistema");
 		menuBar.add(mnMain);
-		
+
 		JMenuItem mntmSalir = new JMenuItem("Salir");
 		mntmSalir.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				System.exit(0);
 			}
 		});
-		mnMain.add(mntmSalir);
 		
+		JMenuItem mntmPrincipio = new JMenuItem("Principio");
+		mntmPrincipio.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				/*Main pantalla = new Main();
+				
+				  cambiarPantalla(pantalla);
+				*/
+			}
+		});
+		mnMain.add(mntmPrincipio);
+		mnMain.add(mntmSalir);
+
 		JMenuItem mntmInicializar = new JMenuItem("Inicializar");
 		mntmInicializar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -471,7 +481,7 @@ public class Principal extends JFrame {
 		mntmConsejoDeDirecin.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				ConsejoDireccion pantalla = new ConsejoDireccion();
-				
+
 				cambiarPantalla(pantalla);
 			}
 		});
@@ -502,22 +512,22 @@ public class Principal extends JFrame {
 
 		JMenu mnEstadsticas = new JMenu("Estad\u00EDsticas");
 		menuBar.add(mnEstadsticas);
-		
+
 		JMenuItem mntmRankingArrastres = new JMenuItem("Ranking arrastres");
 		mntmRankingArrastres.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				VerRankingArrastres pantalla = new VerRankingArrastres();
-				
+
 				cambiarPantalla(pantalla);
 			}
 		});
 		mnEstadsticas.add(mntmRankingArrastres);
-		
+
 		JMenuItem mntmTrabajadoresMejorPagados = new JMenuItem("Trabajadores mejor pagados");
 		mntmTrabajadoresMejorPagados.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				VerTrabajadoresMejorPagados pantalla = new VerTrabajadoresMejorPagados();
-				
+
 				cambiarPantalla(pantalla);
 			}
 		});
@@ -535,12 +545,17 @@ public class Principal extends JFrame {
 		contentPane.repaint();
 		pantalla.setVisible(true);
 	}
-	
+
 	public void actualizar(){
-		JPanel pantalla = (JPanel) contentPane.getComponent(0);
-		((CargarTabla) pantalla).cargarTabla();
-		contentPane.revalidate();
-		contentPane.repaint();
+		if(contentPane.getComponentCount() > 0){
+			JPanel pantalla = (JPanel) contentPane.getComponent(0);
+
+			if(pantalla instanceof CargarTabla){
+				((CargarTabla) pantalla).cargarTabla();
+				contentPane.revalidate();
+				contentPane.repaint();
+			}
+		}
 	}
 
 

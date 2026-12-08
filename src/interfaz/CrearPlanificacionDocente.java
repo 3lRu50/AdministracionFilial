@@ -317,8 +317,8 @@ public class CrearPlanificacionDocente extends JDialog {
 
 	private void llenarComboAsignatura(){
 
-		if (plan.getAsignatura() != null) {
-			for (Asignatura a : plan.getAsignatura()) {
+		if (plan.getAsignaturas() != null) {
+			for (Asignatura a : plan.getAsignaturas()) {
 
 				if (anio.getAnio() == a.getAnio()) {
 					comboAsignatura.addItem(a);
