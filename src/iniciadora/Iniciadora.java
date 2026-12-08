@@ -1,7 +1,7 @@
 package iniciadora;
 
 
-import interfaz.Principal;
+import interfaz.IniciarSesion;
 
 import java.awt.EventQueue;
 
@@ -14,7 +14,7 @@ public class Iniciadora {
 
 			    
 				try {
-					Principal frame = new Principal();
+					IniciarSesion frame = new IniciarSesion();
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
