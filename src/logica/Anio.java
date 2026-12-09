@@ -245,7 +245,7 @@ public class Anio {
 	}
 
 	public void eliminarPlanificacionesAsignatura(String asignatura) {
-		for(int planificacion = 0; planificacion < planificaciones.size(); planificacion++){
+		  for (int planificacion = planificaciones.size() - 1; planificacion >= 0; planificacion--) {
 			String asigPlanificacion = planificaciones.get(planificacion).getAsignatura().getNombre();
 			
 			if(asigPlanificacion.equalsIgnoreCase(asignatura))

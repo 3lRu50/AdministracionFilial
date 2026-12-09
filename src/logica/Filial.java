@@ -220,7 +220,7 @@ public final class Filial {
 		
 		
 		if(anio > 1)
-			anios.get(anio).eliminarAsignaturaArrastre(nombre, semestre);
+			anios.get(anio-1).eliminarAsignaturaArrastre(nombre, semestre - 1);
 	}
 
 	

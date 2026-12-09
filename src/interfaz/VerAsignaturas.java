@@ -1,6 +1,7 @@
 package interfaz;
 
 import javax.swing.JPanel;
+
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
@@ -25,6 +26,7 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 	private static final long serialVersionUID = 1L;
 	private JTable table;
 	private AsignaturaTableModel modelo;
+	private VerRankingArrastres vR = new VerRankingArrastres();
 
 	/**
 	 * Create the panel.
@@ -68,8 +70,10 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 				int asignatura = table.getSelectedRow();
 
 				if(asignatura != -1){
-					modelo.deleteAsignatura(asignatura);
+					
 					Filial.getInstancia().eliminarAsignatura(asignatura);
+					modelo.deleteAsignatura(asignatura);
+					
 				}
 			}
 		});

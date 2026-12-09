@@ -12,7 +12,8 @@ public class Estudiante extends Persona {
 	public Estudiante(String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2) {
 		super(carnetId, nombre, direccion);
 
-		setArrastres(arrastre1,arrastre2);
+		setArrastre1(arrastre1);
+		setArrastre2(arrastre2);
 		centro = new CentroLaboral(centroLaboral, organismo);
 	}
 
@@ -33,14 +34,7 @@ public class Estudiante extends Persona {
 		return centro.getCentroLaboral(); 
 	}
 
-	public void setArrastres(String arr1,String arr2){
-		
-		if(arr1 != null && !arr1.trim().isEmpty())
-			arrastre1 = arr1;
-		
-		if(arr2 != null && !arr2.trim().isEmpty())
-			arrastre2 = arr2;
-	}
+	
 
 
 	
@@ -146,21 +140,22 @@ public class Estudiante extends Persona {
 		return arrastre1;
 	}
 
-	public final void setArrastre1(String arrastre1) {
-		stringValido("arrastre 1", arrastre1);
-		
-		this.arrastre1 = arrastre1;
+	public final void setArrastre1(String arr1) {
+		if(arr1 != null && !arr1.trim().isEmpty()){
+			arrastre1 = arr1;
+		}else 
+			arrastre1 = null;
 	}
 
 	public final String getArrastre2() {
 		return arrastre2;
 	}
 
-	public final void setArrastre2(String arrastre2) {
-		stringValido("arrstre 2", arrastre2);
-		
-		
-		this.arrastre2 = arrastre2;
+	public final void setArrastre2(String arr2) {
+		if(arr2 != null && !arr2.trim().isEmpty()){
+			arrastre2 = arr2;
+		}else 
+			arrastre2 = null;
 	}
 
 
