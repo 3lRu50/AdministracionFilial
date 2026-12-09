@@ -16,11 +16,13 @@ import java.awt.SystemColor;
 
 import javax.swing.SwingConstants;
 
+import util.ManejadorColorSobreComponente;
 import util.VerNotasTableModel;
 
 import java.awt.Color;
 
 import logica.Evaluacion;
+
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.GridLayout;
@@ -92,6 +94,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 		modelo = new VerNotasTableModel();
 		table.setModel(modelo);
 		scrollPane.setViewportView(table);
+		btnEliminarNota.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
 		btnEliminarNota.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int evaluacion = table.getSelectedRow();

@@ -1,5 +1,6 @@
 package interfaz;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.SystemColor;
@@ -14,6 +15,7 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
 import logica.Profesor;
+import util.ManejadorColorSobreComponente;
 import util.ProfesorTableModel;
 
 import java.awt.BorderLayout;
@@ -69,11 +71,11 @@ public class VerProfesores extends JPanel implements CargarTabla{
 		panel_1.add(btnModificar);
 		
 		JButton btnEliminar = new JButton("Eliminar");
-
 		btnEliminar.setPreferredSize(new Dimension(90, 40));
 		btnEliminar.setMinimumSize(new Dimension(90, 40));
 		btnEliminar.setMaximumSize(new Dimension(90, 40));
 		panel_1.add(btnEliminar);
+		btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int profe = table.getSelectedRow();

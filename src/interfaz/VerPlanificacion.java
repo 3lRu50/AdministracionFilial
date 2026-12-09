@@ -12,8 +12,10 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
 import logica.PlanificacionDocente;
+import util.ManejadorColorSobreComponente;
 import util.PlanificacionTableModel;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.SystemColor;
 import java.awt.BorderLayout;
@@ -74,6 +76,7 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 		panel_1.add(btnModificar);
 		
 		JButton btnEliminar = new JButton("Eliminar");
+		btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
 		btnEliminar.setPreferredSize(new Dimension(90, 40));
 		btnEliminar.setMinimumSize(new Dimension(90, 40));
 		btnEliminar.setMaximumSize(new Dimension(90, 40));

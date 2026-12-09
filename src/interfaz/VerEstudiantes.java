@@ -1,5 +1,6 @@
 package interfaz;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.SystemColor;
@@ -16,6 +17,7 @@ import javax.swing.SwingConstants;
 
 import logica.Estudiante;
 import util.EstudianteTableModel;
+import util.ManejadorColorSobreComponente;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
@@ -99,6 +101,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 														table = new JTable();
 														table.setModel(modelo);
 														scrollPane.setViewportView(table);
+										btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
 										btnEliminar.addActionListener(new ActionListener() {
 											public void actionPerformed(ActionEvent e) {
 												int estudiante = table.getSelectedRow();
