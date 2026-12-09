@@ -1,5 +1,6 @@
 package interfaz;
 
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.SystemColor;
 import java.awt.event.ActionEvent;
@@ -14,6 +15,11 @@ import javax.swing.SwingConstants;
 
 import logica.Profesor;
 import util.ProfesorTableModel;
+
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+
+import javax.swing.border.EmptyBorder;
 
 public class VerProfesores extends JPanel implements CargarTabla{
 
@@ -31,37 +37,43 @@ public class VerProfesores extends JPanel implements CargarTabla{
 	 */
 	public VerProfesores(final Principal padre) {
 		setBounds(100,100, 700, 500);
-		setLayout(null);
+		setLayout(new BorderLayout(0, 0));
 		
 		JLabel lblVerAsignaturas = new JLabel("Ver profesores");
-		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 20));
+		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 65));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
 		lblVerAsignaturas.setOpaque(true);
-		lblVerAsignaturas.setBounds(0, 0, 700, 47);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
-		add(lblVerAsignaturas);
+		add(lblVerAsignaturas, BorderLayout.NORTH);
 		
-		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(50, 150, 600, 330);
-		add(scrollPane);
+		JPanel panel = new JPanel();
+		add(panel, BorderLayout.CENTER);
+		panel.setLayout(new BorderLayout(0, 0));
 		
-		table = new JTable();
-		modelo = new ProfesorTableModel();
-		table.setModel(modelo);
-		scrollPane.setViewportView(table);
+		JPanel panel_1 = new JPanel();
+		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
+		panel.add(panel_1, BorderLayout.NORTH);
+		panel_1.setLayout(new GridLayout(0, 3, 150, 0));
 		
 		JButton btnAgregar = new JButton("Agregar");
-		btnAgregar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				AgregarProfesor dialogo = new AgregarProfesor(padre, VerProfesores.this);
-				dialogo.setVisible(true);
-			}
-		});
-		btnAgregar.setBounds(50, 90, 100, 25);
-		add(btnAgregar);
+		btnAgregar.setPreferredSize(new Dimension(90, 40));
+		btnAgregar.setMinimumSize(new Dimension(90, 40));
+		btnAgregar.setMaximumSize(new Dimension(90, 40));
+		panel_1.add(btnAgregar);
+		
+		JButton btnModificar = new JButton("Modificar");
+		btnModificar.setPreferredSize(new Dimension(90, 40));
+		btnModificar.setMinimumSize(new Dimension(90, 40));
+		btnModificar.setMaximumSize(new Dimension(90, 40));
+		panel_1.add(btnModificar);
 		
 		JButton btnEliminar = new JButton("Eliminar");
+
+		btnEliminar.setPreferredSize(new Dimension(90, 40));
+		btnEliminar.setMinimumSize(new Dimension(90, 40));
+		btnEliminar.setMaximumSize(new Dimension(90, 40));
+		panel_1.add(btnEliminar);
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int profe = table.getSelectedRow();
@@ -72,12 +84,21 @@ public class VerProfesores extends JPanel implements CargarTabla{
 				}
 			}
 		});
-		btnEliminar.setBounds(550, 90, 100, 25);
-		add(btnEliminar);
+		btnAgregar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				AgregarProfesor dialogo = new AgregarProfesor(padre, VerProfesores.this);
+				dialogo.setVisible(true);
+			}
+		});
 		
-		JButton btnModificar = new JButton("Modificar");
-		btnModificar.setBounds(300, 90, 100, 25);
-		add(btnModificar);
+		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
+		panel.add(scrollPane);
+		
+		table = new JTable();
+		modelo = new ProfesorTableModel();
+		table.setModel(modelo);
+		scrollPane.setViewportView(table);
 		
 		cargarTabla();
 	}
