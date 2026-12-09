@@ -333,6 +333,16 @@ public class Principal extends JFrame {
 			}
 		});
 		mnEstadsticas.add(mntmTrabajadoresMejorPagados);
+		
+		JMenuItem mntmSuspensosPorAsignatura = new JMenuItem("Suspensos por asignatura");
+		mntmSuspensosPorAsignatura.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				VerEstadisticasAsignatura pantalla = new VerEstadisticasAsignatura();
+				
+				cambiarPantalla(pantalla);
+			}
+		});
+		mnEstadsticas.add(mntmSuspensosPorAsignatura);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(0,0,0,0));
 		setContentPane(contentPane);
