@@ -32,7 +32,7 @@ public class Principal extends JFrame {
 	 */
 	public Principal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setMinimumSize(new Dimension(730, 600));
+		setMinimumSize(new Dimension(1280, 720));
 		setTitle("Filia Ciencias T\u00E9cnicas");
 		getContentPane().setLayout(new BorderLayout());
 		setLocationRelativeTo(null);
@@ -41,15 +41,8 @@ public class Principal extends JFrame {
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
 
-		final JMenu mnMain = new JMenu("Sistema");
-		menuBar.add(mnMain);
-
-		JMenuItem mntmSalir = new JMenuItem("Salir");
-		mntmSalir.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				System.exit(0);
-			}
-		});
+		final JMenu mnSistema = new JMenu("Sistema");
+		menuBar.add(mnSistema);
 		
 		JMenuItem mntmPrincipio = new JMenuItem("Principio");
 		mntmPrincipio.addActionListener(new ActionListener() {
@@ -59,8 +52,7 @@ public class Principal extends JFrame {
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnMain.add(mntmPrincipio);
-		mnMain.add(mntmSalir);
+		mnSistema.add(mntmPrincipio);
 
 		JMenuItem mntmInicializar = new JMenuItem("Inicializar");
 		mntmInicializar.addActionListener(new ActionListener() {
@@ -69,7 +61,15 @@ public class Principal extends JFrame {
 				actualizar();
 			}
 		});
-		mnMain.add(mntmInicializar);
+		mnSistema.add(mntmInicializar);
+		
+				JMenuItem mntmSalir = new JMenuItem("Salir");
+				mntmSalir.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent e) {
+						System.exit(0);
+					}
+				});
+				mnSistema.add(mntmSalir);
 
 		final JMenu mnAos = new JMenu("A\u00F1os");
 		menuBar.add(mnAos);
