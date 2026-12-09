@@ -1,6 +1,7 @@
 package interfaz;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Font;
 import java.awt.SystemColor;
 import java.util.ArrayList;
@@ -14,6 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.TitledBorder;
+
 
 
 
@@ -34,6 +36,7 @@ public class VerEstadisticasAsignatura extends JPanel {
 	private JLabel cantporciento;
 	private JLabel desaprobados;
 	private JLabel totalEvaluados;
+	private JLabel labelAlerta;
 
 	
 	 
@@ -111,6 +114,12 @@ public class VerEstadisticasAsignatura extends JPanel {
 		cantporciento.setFont(new Font("Arial", Font.PLAIN, 24));
 		cantporciento.setBounds(425, 260, 32, 42);
 		panelDatos.add(cantporciento);
+		
+		labelAlerta = new JLabel("");
+		labelAlerta.setFont(new Font("Arial", Font.PLAIN, 20));
+		labelAlerta.setBounds(159, 305, 259, 42);
+		labelAlerta.setVisible(false);
+		panelDatos.add(labelAlerta);
 
 		cargarAsignaturas();
 		
@@ -129,6 +138,18 @@ public class VerEstadisticasAsignatura extends JPanel {
 		cantEvaluados.setText(String.valueOf(evaluados));
 		cantDesaprobados.setText(String.valueOf(desaprobados));
 		cantporciento.setText(String.format("%.2f%%",porciento));
+		
+		if(porciento >= 40){
+			labelAlerta.setText("Alerta. Alto índice de desaprobados.");
+			labelAlerta.setForeground(Color.RED);
+		}else if(porciento >= 20 && porciento < 40){
+			labelAlerta.setText("Regular.Índice de desaprobados moderado.");
+			labelAlerta.setForeground(Color.YELLOW);
+		}else{
+			labelAlerta.setText("Bien.Índice de desaprobados bajo.");
+			labelAlerta.setForeground(Color.GREEN);
+		}
+		labelAlerta.setVisible(true);
 		}
 		}catch(Exception ex){
 			JOptionPane.showMessageDialog(this, "Hay un error al cargar las asignaturas. " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
