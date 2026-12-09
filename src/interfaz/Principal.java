@@ -532,7 +532,7 @@ public class Principal extends JFrame {
 		});
 		mnEstadsticas.add(mntmTrabajadoresMejorPagados);
 		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		contentPane.setBorder(new EmptyBorder(0,0,0,0));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout());
 	}

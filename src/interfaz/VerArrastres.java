@@ -11,6 +11,8 @@ import javax.swing.SwingConstants;
 
 import logica.Arrastre;
 import util.ArrastresTableModel;
+import java.awt.BorderLayout;
+import javax.swing.border.EmptyBorder;
 
 public class VerArrastres extends JPanel implements CargarTabla {
 	/**
@@ -30,19 +32,18 @@ public class VerArrastres extends JPanel implements CargarTabla {
 		
 		
 		setBounds(100,100, 700, 500);
-		setLayout(null);
+		setLayout(new BorderLayout(0, 0));
 		
 		JLabel lblVerAsignaturas = new JLabel("Ver grupos arrastres | a\u00F1o " + anio);
-		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 20));
+		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 65));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
 		lblVerAsignaturas.setOpaque(true);
-		lblVerAsignaturas.setBounds(0, 0, 700, 47);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
-		add(lblVerAsignaturas);
+		add(lblVerAsignaturas, BorderLayout.NORTH);
 		
 		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(50, 136, 600, 334);
+		scrollPane.setBorder(new EmptyBorder(40, 20, 20, 20));
 		add(scrollPane);
 
 		table = new JTable();
