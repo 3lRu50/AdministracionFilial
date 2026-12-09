@@ -19,6 +19,9 @@ import javax.swing.border.TitledBorder;
 
 
 
+
+
+
 import logica.Filial;
 import logica.PlanEstudio;
 import logica.EstadisticasAsignatura;
@@ -26,7 +29,7 @@ import logica.Asignatura;
 
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
-public class VerEstadisticasAsignatura extends JPanel {
+public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 	/**
 	 * 
 	 */
@@ -60,7 +63,7 @@ public class VerEstadisticasAsignatura extends JPanel {
 		// Panel de estadisticas
 				JPanel panelDatos = new JPanel();
 				panelDatos.setBounds(79, 74, 532, 347);
-				panelDatos.setBackground(SystemColor.text);
+				panelDatos.setBackground(SystemColor.textHighlightText);
 				panelDatos.setBorder(BorderFactory.createTitledBorder(
 						null, "Estadisticas", TitledBorder.LEFT, TitledBorder.TOP,
 						new Font("Arial", Font.BOLD, 14)));
@@ -90,22 +93,22 @@ public class VerEstadisticasAsignatura extends JPanel {
 		
 		totalEvaluados = new JLabel("Total de Evaluados:");
 		totalEvaluados.setFont(new Font("Arial", Font.PLAIN, 20));
-		totalEvaluados.setBounds(27, 148, 239, 42);
+		totalEvaluados.setBounds(27, 148, 230, 42);
 		panelDatos.add(totalEvaluados);
 		
 		desaprobados = new JLabel("Total de desaprobados:");
 		desaprobados.setFont(new Font("Arial", Font.PLAIN, 20));
-		desaprobados.setBounds(423, 148, 239, 42);
+		desaprobados.setBounds(280, 148, 240, 42);
 		panelDatos.add(desaprobados);
 		
-		cantEvaluados = new JLabel("0");
+		cantEvaluados = new JLabel("");
 		cantEvaluados.setFont(new Font("Arial", Font.PLAIN, 24));
-		cantEvaluados.setBounds(83, 189, 32, 42);
+		cantEvaluados.setBounds(83, 189, 100, 42);
 		panelDatos.add(cantEvaluados);
 		
-		cantDesaprobados = new JLabel("0");
+		cantDesaprobados = new JLabel("");
 		cantDesaprobados.setFont(new Font("Arial", Font.PLAIN, 24));
-		cantDesaprobados.setBounds(507, 189, 32, 42);
+		cantDesaprobados.setBounds(350, 189, 120, 42);
 		panelDatos.add(cantDesaprobados);
 		
 		porciento = new JLabel("Porciento de desaprobados:");
@@ -113,18 +116,18 @@ public class VerEstadisticasAsignatura extends JPanel {
 		porciento.setBounds(159, 260, 259, 42);
 		panelDatos.add(porciento);
 		
-		cantporciento = new JLabel("0");
+		cantporciento = new JLabel("");
 		cantporciento.setFont(new Font("Arial", Font.PLAIN, 24));
-		cantporciento.setBounds(425, 260, 32, 42);
+		cantporciento.setBounds(423, 258, 97, 42);
 		panelDatos.add(cantporciento);
 		
 		labelAlerta = new JLabel("");
 		labelAlerta.setFont(new Font("Arial", Font.PLAIN, 20));
-		labelAlerta.setBounds(159, 305, 259, 42);
+		labelAlerta.setBounds(159, 305, 395, 42);
 		labelAlerta.setVisible(false);
 		panelDatos.add(labelAlerta);
 
-		cargarAsignaturas();
+		cargarTabla();
 		
 
 	}
@@ -142,26 +145,39 @@ public class VerEstadisticasAsignatura extends JPanel {
 		cantDesaprobados.setText(String.valueOf(desaprobados));
 		cantporciento.setText(String.format("%.2f%%",porciento));
 		
-		if(porciento >= 40){
+		if(evaluados == 0){
+		    labelAlerta.setVisible(false);
+		}else if(porciento >= 40){
 			labelAlerta.setText("Alerta. Alto índice de desaprobados.");
 			labelAlerta.setForeground(Color.RED);
+			labelAlerta.setVisible(true);
 		}else if(porciento >= 20 && porciento < 40){
 			labelAlerta.setText("Regular.Índice de desaprobados moderado.");
 			labelAlerta.setForeground(Color.YELLOW);
+			labelAlerta.setVisible(true);
 		}else{
 			labelAlerta.setText("Bien.Índice de desaprobados bajo.");
 			labelAlerta.setForeground(Color.GREEN);
+			labelAlerta.setVisible(true);
 		}
-		labelAlerta.setVisible(true);
+		
+		}else{
+			 cantEvaluados.setText("0");
+	            cantDesaprobados.setText("0");
+	            cantporciento.setText("0%");
+	            labelAlerta.setVisible(false);
 		}
+		  revalidate();
+	        repaint();
+		
 		}catch(Exception ex){
 			JOptionPane.showMessageDialog(this, "Hay un error al cargar las asignaturas. " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 
 		}
 		
 	}
-	
-	private void cargarAsignaturas(){
+	@Override
+	public void cargarTabla(){
 
 		ArrayList<Asignatura> asignaturas = new ArrayList<Asignatura>();
 
@@ -175,5 +191,8 @@ public class VerEstadisticasAsignatura extends JPanel {
 		}
 
 		comboAsignatura.setModel(modelo);
+		 if (modelo.getSize() > 0) {
+		        actualizarEstadisticas(comboAsignatura.getSelectedIndex());
+		    }
 	}
 }

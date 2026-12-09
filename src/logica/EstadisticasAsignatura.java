@@ -16,12 +16,12 @@ public class EstadisticasAsignatura {
 
 	}
 	
-	public int sumarDesaprobados(int i) {
-		return desaprobados + i;
+	public void sumarDesaprobados(int i) {
+		 desaprobados += i;
 	}
 
-	public int sumarCursaron(int i) {
-		return cursaron + i;
+	public void sumarCursaron(int i) {
+		 cursaron +=  i;
 	}
 
 	public int getDesaprobados() {

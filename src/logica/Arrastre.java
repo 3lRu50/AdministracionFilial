@@ -44,7 +44,7 @@ public class Arrastre extends Grupo {
 		for(Estudiante est : getEstudiantes()){
 			if(est.asignaturaEvaluada(asignatura)){
 				e.sumarCursaron(1);
-			if(est.asignaturaAprobada(asignatura))
+			if(!est.asignaturaAprobada(asignatura))
 				e.sumarDesaprobados(1);
 			}
 			
