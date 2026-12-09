@@ -14,7 +14,6 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
 import logica.Estudiante;
-import logica.Filial;
 import util.EstudianteTableModel;
 
 public class VerEstudiantes extends JPanel implements CargarTabla{
@@ -69,7 +68,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 
 				if(estudiante != -1){
 					modelo.deleteEstudiante(estudiante);
-					Filial.getInstancia().eliminarEstudiante(anio, grupo, estudiante);
+					filial.eliminarEstudiante(anio, grupo, estudiante);
 				}
 			}
 		});
@@ -89,7 +88,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				int estudiante = table.getSelectedRow();
 				
-				boolean hayAsignaturas = Filial.getInstancia().hayAsignaturas();
+				boolean hayAsignaturas = filial.hayAsignaturas();
 				
 				if(estudiante != -1)
 					if(hayAsignaturas){
@@ -121,7 +120,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		
-		for(Estudiante n : Filial.getInstancia().getEstudiantesGrupo(anio, grupo))
+		for(Estudiante n : filial.getEstudiantesGrupo(anio, grupo))
 			modelo.addEstudiante(n.getCarnetId(), n.getNombre(), n.getDireccion(), n.getOrganismo(), n.getCentroLaboral(), n.getArrastre1(), n.getArrastre2());
 	}
 }

@@ -11,7 +11,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
-import logica.Filial;
 import logica.PlanificacionDocente;
 import util.PlanificacionTableModel;
 
@@ -75,7 +74,7 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 
 				if(planificacion != -1){
 					modelo.deletePlanificacion(planificacion);
-					Filial.getInstancia().eliminarPlanificacion(anio, planificacion);
+					filial.eliminarPlanificacion(anio, planificacion);
 				}
 			}
 		});
@@ -93,7 +92,7 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		
-		for(PlanificacionDocente plan : Filial.getInstancia().getPlanificaciones(anio))
+		for(PlanificacionDocente plan : filial.getPlanificaciones(anio))
 			modelo.addPlanificacion(plan.getGrupo().getId(), plan.getProfesor().getNombre(), plan.getAsignatura().getNombre());
 	}
 

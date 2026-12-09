@@ -21,8 +21,6 @@ import util.VerNotasTableModel;
 import java.awt.Color;
 
 import logica.Evaluacion;
-import logica.Filial;
-
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
@@ -100,7 +98,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 				if(evaluacion != -1){
 					modelo.deleteEvaluacion(evaluacion);
 					
-					Filial.getInstancia().eliminarEvaluacion(anio, grupo, estudiante, evaluacion);
+					filial.eliminarEvaluacion(anio, grupo, estudiante, evaluacion);
 				}
 			}
 		});
@@ -129,7 +127,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		
-		for(Evaluacion e : Filial.getInstancia().getEvaluaciones(anio, grupo, estudiante)){
+		for(Evaluacion e : filial.getEvaluaciones(anio, grupo, estudiante)){
 			String nota1 = e.getNota1() +"", nota2 = e.getNota2() +"", abonado = "";
 			
 			if(e.isAbonado()){

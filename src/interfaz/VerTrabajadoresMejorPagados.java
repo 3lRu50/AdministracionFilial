@@ -10,7 +10,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
-import logica.Filial;
 import logica.NoDocente;
 import logica.Profesor;
 import logica.Trabajador;
@@ -71,7 +70,6 @@ public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 	@Override
 	public void cargarTabla(){
 		modelo.setRowCount(0);
-		Filial filial = Filial.getInstancia();
 		ArrayList<Trabajador> mejorPagados = filial.getTrabajadoresMejorPagados();
 		
 		

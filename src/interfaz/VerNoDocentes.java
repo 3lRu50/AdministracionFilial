@@ -12,7 +12,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
-import logica.Filial;
 import logica.NoDocente;
 import util.NoDocenteTableModel;
 
@@ -67,7 +66,7 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 
 				if(noDocente != -1){
 					modelo.deleteNoDocente(noDocente);
-					Filial.getInstancia().eliminarNoDocente(noDocente);
+					filial.eliminarNoDocente(noDocente);
 				}
 			}
 		});
@@ -85,7 +84,7 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		
-		for(NoDocente n : Filial.getInstancia().getNoDocentes())
+		for(NoDocente n : filial.getNoDocentes())
 			modelo.addNoDocente(n.getCarnetId(), n.getNombre(), n.getDireccion(), n.calcularSalario() +"", n.getAreaLaboral().name());
 	}
 }

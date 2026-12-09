@@ -11,7 +11,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
-import logica.Filial;
 import util.RankingArrastreTableModel;
 import logica.Arrastre;
 
@@ -106,7 +105,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		 semestre = (Integer) comboSemestre.getSelectedItem();
 		 
 			modelo.limpiar();
-		ArrayList<Arrastre> arrastres = Filial.getInstancia().rankingArrastres(anio, semestre);
+		ArrayList<Arrastre> arrastres = filial.rankingArrastres(anio, semestre);
 		
 	
 		

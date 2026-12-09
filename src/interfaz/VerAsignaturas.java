@@ -13,7 +13,6 @@ import util.AsignaturaTableModel;
 import javax.swing.JButton;
 
 import logica.Asignatura;
-import logica.Filial;
 import java.awt.Font;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -58,7 +57,6 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				AgregarAsignatura dialogo = new AgregarAsignatura(padre, VerAsignaturas.this);
 				dialogo.setVisible(true);
-				cargarTabla();
 			}
 		});
 		btnAgregar.setBounds(50, 90, 100, 25);
@@ -71,7 +69,7 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 
 				if(asignatura != -1){
 					
-					Filial.getInstancia().eliminarAsignatura(asignatura);
+					filial.eliminarAsignatura(asignatura);
 					modelo.deleteAsignatura(asignatura);
 					
 				}
@@ -91,7 +89,7 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		
-		for(Asignatura asig : Filial.getInstancia().getAsignaturas())
+		for(Asignatura asig : filial.getAsignaturas())
 			modelo.addAsignatura(asig.getNombre(), asig.getAnio() +"", asig.getSemestre()+"", asig.getHorasLect()+"");
 	}
 }

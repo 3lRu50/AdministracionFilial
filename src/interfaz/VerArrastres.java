@@ -10,7 +10,6 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
 import logica.Arrastre;
-import logica.Filial;
 import util.ArrastresTableModel;
 
 public class VerArrastres extends JPanel implements CargarTabla {
@@ -57,7 +56,7 @@ public class VerArrastres extends JPanel implements CargarTabla {
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		
-		for(Arrastre grupo : Filial.getInstancia().getGruposArrastre(modelo.getAnio()))
+		for(Arrastre grupo : filial.getGruposArrastre(modelo.getAnio()))
 			modelo.addArrastre(grupo.getId(), grupo.getAsignatura(), grupo.getCantEstudiantes() +"");
 	}
 }

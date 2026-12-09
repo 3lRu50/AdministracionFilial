@@ -12,7 +12,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
-import logica.Filial;
 import logica.Profesor;
 import util.ProfesorTableModel;
 
@@ -69,7 +68,7 @@ public class VerProfesores extends JPanel implements CargarTabla{
 
 				if(profe != -1){
 					modelo.deleteProfesor(profe);
-					Filial.getInstancia().eliminarProfesor(profe);
+					filial.eliminarProfesor(profe);
 				}
 			}
 		});
@@ -88,7 +87,7 @@ public class VerProfesores extends JPanel implements CargarTabla{
 	public void cargarTabla(){
 		modelo.setRowCount(0);
 		
-		for(Profesor profe : Filial.getInstancia().getProfesores())
+		for(Profesor profe : filial.getProfesores())
 			modelo.addProfesor(profe.getCarnetId(), profe.getNombre(), profe.getDireccion(), profe.calcularSalario() +"", profe.getCatCientifica().name(), profe.getCatDocente().name(), profe.getCentroLaboral(), profe.getOrganismo());
 	}
 
