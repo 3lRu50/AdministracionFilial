@@ -1,5 +1,6 @@
 package interfaz;
 
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.SystemColor;
 import java.util.ArrayList;
@@ -15,6 +16,11 @@ import logica.Profesor;
 import logica.Trabajador;
 import util.TrabajadoresMejorPagadosTableModel;
 
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+
+import javax.swing.border.EmptyBorder;
+
 public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 	/**
 	 * 
@@ -26,43 +32,61 @@ public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 	private double total;
 	private JLabel lblSalario;
 	private JLabel lblPagoTotalColectivo;
+	private JPanel panel;
+	private JPanel panel_1;
 
 	/**
 	 * Create the panel.
 	 */
 	public VerTrabajadoresMejorPagados() {
 		setBounds(100,100, 700, 500);
-		setLayout(null);
+		setLayout(new BorderLayout(0, 0));
 		
 		JLabel lblVerAsignaturas = new JLabel("Ver trabajadores mejor pagados\n");
-		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 20));
+		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 65));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
 		lblVerAsignaturas.setOpaque(true);
-		lblVerAsignaturas.setBounds(0, 0, 700, 47);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
-		add(lblVerAsignaturas);
-		
-		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(50, 140, 600, 330);
-		add(scrollPane);
-
-		table = new JTable();
+		add(lblVerAsignaturas, BorderLayout.NORTH);
 		modelo = new TrabajadoresMejorPagadosTableModel();
-		table.setModel(modelo);
-		scrollPane.setViewportView(table);
+		
+		panel = new JPanel();
+		add(panel, BorderLayout.CENTER);
+		panel.setLayout(new BorderLayout(0, 0));
+		
+		panel_1 = new JPanel();
+		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
+		panel.add(panel_1, BorderLayout.NORTH);
+		panel_1.setLayout(new GridLayout(0, 2, 200, 0));
 		
 		lblSalario = new JLabel();
+
+		lblSalario.setPreferredSize(new Dimension(90, 40));
+		lblSalario.setMinimumSize(new Dimension(90, 40));
+		lblSalario.setMaximumSize(new Dimension(90, 40));
+		lblSalario.setOpaque(true);
+		panel_1.add(lblSalario);
 		lblSalario.setHorizontalAlignment(SwingConstants.CENTER);
 		lblSalario.setFont(new Font("Arial", Font.BOLD, 15));
-		lblSalario.setBounds(50, 80, 290, 16);
-		add(lblSalario);
 		
 		lblPagoTotalColectivo = new JLabel();
+
+		lblPagoTotalColectivo.setPreferredSize(new Dimension(90, 40));
+		lblPagoTotalColectivo.setMinimumSize(new Dimension(90, 40));
+		lblPagoTotalColectivo.setMaximumSize(new Dimension(90, 40));
+		lblPagoTotalColectivo.setOpaque(true);
+		panel_1.add(lblPagoTotalColectivo);
 		lblPagoTotalColectivo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblPagoTotalColectivo.setFont(new Font("Arial", Font.BOLD, 15));
-		lblPagoTotalColectivo.setBounds(360, 81, 290, 16);
-		add(lblPagoTotalColectivo);
+		
+		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
+		panel.add(scrollPane);
+		
+				table = new JTable();
+				table.setModel(modelo);
+				scrollPane.setViewportView(table);
 		
 		cargarTabla();
 	}
@@ -77,8 +101,8 @@ public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 			salarioMaximo = mejorPagados.get(0).calcularSalario();
 			total = filial.getPagoTotalTrabajadores();
 			
-			lblSalario.setText("Pago total colectivo: " + total);
-			lblPagoTotalColectivo.setText("Mayor salario: " + salarioMaximo);
+			lblSalario.setText("Pago total colectivo: $" + total);
+			lblPagoTotalColectivo.setText("Mayor salario: $" + salarioMaximo);
 		}
 		String tipo = "";
 		
