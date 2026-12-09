@@ -50,7 +50,7 @@ public class Semestre {
 	public void agregarEstudianteArrastres(Estudiante e,String a){
 
 		PlanEstudio plan = PlanEstudio.getInstancia();
-		
+
 		if(plan.getSemestre(a) == numeroSemestre){
 
 			boolean agregado = false;
@@ -72,48 +72,62 @@ public class Semestre {
 
 	}
 
-	
-	
+
+
 	public ArrayList<Arrastre> getRankingArrastres() {
 
-	    ArrayList<Arrastre> ranking = new ArrayList<>();
+		ArrayList<Arrastre> ranking = new ArrayList<>();
 
-	    
-	    for (Arrastre arr : gruposArrastre) {
-	                ranking.add(arr);
-	    }
 
-	    
-	   ordenarArrastres(ranking);
+		for (Arrastre arr : gruposArrastre) {
+			ranking.add(arr);
+		}
 
-	
-	    return ranking;
+
+		ordenarArrastres(ranking);
+
+
+		return ranking;
 	}
 
 	private void ordenarArrastres(ArrayList<Arrastre> ranking) {
 
-	    for (int i = 0; i < ranking.size() - 1; i++) {
+		for (int i = 0; i < ranking.size() - 1; i++) {
 
-	        for (int j = 0; j < ranking.size() - 1 - i; j++) {
+			for (int j = 0; j < ranking.size() - 1 - i; j++) {
 
-	            int cantidad1 = ranking.get(j).getCantEstudiantes();
+				int cantidad1 = ranking.get(j).getCantEstudiantes();
 
-	            int cantidad2 = ranking.get(j + 1).getCantEstudiantes();
+				int cantidad2 = ranking.get(j + 1).getCantEstudiantes();
 
-	            if (cantidad1 < cantidad2) {
+				if (cantidad1 < cantidad2) {
 
-	                Arrastre aux = ranking.get(j);
+					Arrastre aux = ranking.get(j);
 
-	                ranking.set(j, ranking.get(j + 1));
+					ranking.set(j, ranking.get(j + 1));
 
-	                ranking.set(j + 1, aux);
-	            }
-	        }
-	    }
+					ranking.set(j + 1, aux);
+				}
+			}
+		}
 	}
-	
-	
-	
+	//estadisticas de notas
+
+	public void estadisticasAsignaturaArrastre(EstadisticasAsignatura e, String asignatura) {
+		boolean noEncontrado = true;
+
+		for(int grupo = 0; grupo < gruposArrastre.size() && noEncontrado; grupo++){
+			String asignaturaGrupo = gruposArrastre.get(grupo).getAsignatura();
+
+			if(asignaturaGrupo.equalsIgnoreCase(asignatura)){
+				gruposArrastre.get(grupo).estadisticasAsignaturaArrastres(e, asignatura);
+
+				noEncontrado = false;
+			}
+		}
+	}
+
+
 	//eliminarEstudiante
 	public void eliminarEstudiante(String id){
 		for(Arrastre a : gruposArrastre)
@@ -123,10 +137,10 @@ public class Semestre {
 
 	public void eliminarAsignaturaArrastre(String asignatura) {
 		boolean noEliminado = true;
-		
+
 		for(int grupo = 0; grupo < gruposArrastre.size() && noEliminado; grupo++){
 			String asignaturaGrupo = gruposArrastre.get(grupo).getAsignatura();
-			
+
 			if(asignaturaGrupo.equalsIgnoreCase(asignatura)){
 				gruposArrastre.get(grupo).eliminarArrastreEstudiantes();
 				gruposArrastre.remove(grupo);

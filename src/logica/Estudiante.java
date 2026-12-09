@@ -135,6 +135,22 @@ public class Estudiante extends Persona {
 
 		return mundiales;
 	}
+	
+	public final boolean asignaturaAprobada(String asignatura){
+		boolean detener = false;
+		boolean aprobada = false;
+
+		for(int asig = 0; asig < notas.size() && !detener; asig++){
+			if(notas.get(asig).getAsignatura().equalsIgnoreCase(asignatura)){
+				detener = true;
+				if(notas.get(asig).isAprobado())
+					aprobada = true;
+			}
+		}
+		return aprobada;
+	}
+
+	
 
 	public final String getArrastre1() {
 		return arrastre1;

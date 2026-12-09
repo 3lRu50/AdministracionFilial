@@ -72,6 +72,9 @@ public class PlanEstudio {
 	public Asignatura eliminarAsignatura(int asignatura) {
 		return asignaturas.remove(asignatura);
 	}
+	public Asignatura obtenerAsignatura(int asignatura) {
+		return asignaturas.get(asignatura);
+	}
 	
 	public ArrayList<String> getAsignaturasAnio(int anio){
 		

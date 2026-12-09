@@ -2,115 +2,117 @@ package logica;
 
 import java.util.ArrayList;
 
+
 import enums.AreaLaboral;
 import enums.CargoConsejoDirectivo;
 import enums.CategoriaCientifica;
 import enums.CategoriaDocente;
 import static logica.Persona.stringValido;
+import logica.EstadisticasAsignatura;
 
 public final class Filial {
 	private static Filial filial;
-	
+
 	private ArrayList<Anio> anios = new ArrayList<>();
 	private ColectivoTrabajadores colectivoTrabajadores = new ColectivoTrabajadores();
 	private PlanEstudio planEstudio = PlanEstudio.getInstancia();
-	
+
 	//Singleton
 	private Filial() {
 		for(int anio = 1; anio <= 6; anio++)
 			anios.add(new Anio(anio));
 	}
-	
+
 	public static Filial getInstancia() {
 		if(filial == null)
 			filial = new Filial();
-		
+
 		return filial;	
 	}
 
-	
-	
+
+
 	//crearActores
 	public void addEstudiante(int anio,int grupo, String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2){
 		validacionCarnetYaRegistrado(carnetId);
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
-		
+
 		anios.get(anio - 1).agregarEstudiante(grupo-1,carnetId, nombre, direccion, centroLaboral, organismo, arrastre1, arrastre2);
 	}
 
 	public void addProfesor(String carnetId, String nombre, String direccion, double salarioBase, CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, String organismo, CargoConsejoDirectivo cargo){
 		validacionCarnetYaRegistrado(carnetId);
-		
+
 		colectivoTrabajadores.addProfesor(carnetId, nombre, direccion, salarioBase, catCientifica, catDocente, organismo, centroLaboral, cargo);
 	}
-	
+
 	public void addNoDocente(String carnetId, String nombre, String direccion, double salarioBase, AreaLaboral areaLaboral){
 		validacionCarnetYaRegistrado(carnetId);
-		
+
 		colectivoTrabajadores.addNoDocente(carnetId, nombre, direccion, salarioBase, areaLaboral);
 	}
 
-	
-	
+
+
 	//Notas
 	public void agregarEvaluacion1raConvo(int anio, int grupo, int estudiante, int nota, String asignatura){
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
-		
+
 		if(estudiante < 0)
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
-		
-		
+
+
 		anios.get(anio-1).agregarEvaluacion1raConvo(grupo-1, estudiante, nota, asignatura);
 	}
-	
-	
+
+
 	public void agregarEvaluacion2daConvo(int anio, int grupo, int estudiante, int nota1, int nota2, String asignatura){
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
-		
+
 		if(estudiante < 0)
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
-		
-		
+
+
 		anios.get(anio-1).agregarEvaluacion2daConvo(grupo-1, estudiante, nota1, nota2, asignatura);
 	}
-	
-	
+
+
 	public void agregarEvaluacionAbonada(int anio, int grupo, int estudiante, String asignatura){
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
-		
+
 		if(estudiante < 0)
 			throw new IllegalArgumentException("ERROR: el estudiante debe ser mayor que 0");
-		
-		
+
+
 
 
 		anios.get(anio-1).agregarEvaluacionAbonada(grupo-1, estudiante, asignatura);
 
 	}
-	
-	
+
+
 	//utiles
 	public boolean carnetYaRegistrado(String carnet){
 		stringValido("carnet de identidad", carnet);
-		
+
 		boolean registrado = colectivoTrabajadores.carnetYaRegistrado(carnet);
-		
-		
+
+
 		for(int anio = 0; anio < anios.size() && !registrado; anio++)
 			if(anios.get(anio).existeId(carnet))
 				registrado = true;
-		
+
 		return registrado;
 	}
-	
+
 	public Anio getAnio(int i){
 		return anios.get(i-1);
 	}
-	
+
 	public void validacionCarnetYaRegistrado(String carnetId){
 		if(carnetYaRegistrado(carnetId))
 			throw new IllegalArgumentException("ERROR: ya existe una persona con ese número de carnet");
@@ -124,8 +126,8 @@ public final class Filial {
 		if(!anioEnRango(anio))
 			throw new IllegalArgumentException("ERROR: el año debe ser un entero entre 1 y 6");
 	}
-	
-	
+
+
 	public static boolean grupoEnRango(int anio){
 		return anio >= 1 && anio <= 4;
 	}
@@ -141,41 +143,41 @@ public final class Filial {
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
 		return anios.get(anio-1).getEstudiante(grupo-1, pEstudiante);
-		
+
 	}
-	
-	
+
+
 	///metodos para listas
 	public ArrayList<Profesor> getProfesores(){
 		return colectivoTrabajadores.getProfesores();
 	}
-	
+
 	public ArrayList<Asignatura> getAsignaturas(){
 		return planEstudio.getAsignaturas();
 	}
-	
+
 	public ArrayList<PlanificacionDocente> getPlanificaciones(int anio){	
 		validacionAnioEnRango(anio);
 		return anios.get(anio-1).getPlanificaciones();
 	}
-	
+
 	public ArrayList<Arrastre> getGruposArrastre(int anio){
 		validacionAnioEnRango(anio);
 		return anios.get(anio-1).getArrastres();
 	}
-	
-	
+
+
 	public ArrayList<Estudiante> getEstudiantesGrupo(int anio, int grupo){
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
 		return anios.get(anio-1).getEstudianesGrupo(grupo-1);
 	}
-	
-	
+
+
 	public ArrayList<NoDocente> getNoDocentes(){
 		return colectivoTrabajadores.getNoDocentes();
 	}
-	
+
 	public ArrayList<Evaluacion> getEvaluaciones(int anio, int grupo, int estudiante){
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
@@ -184,47 +186,61 @@ public final class Filial {
 	//reporte
 	public ArrayList<Arrastre> rankingArrastres(int anio, int semestre){
 		validacionAnioEnRango(anio);
-		
+
 		if(semestre != 1 && semestre != 2)
 			throw new IllegalArgumentException("ERROR: el semestre debe ser 1 o 2");
-		
+
 		return anios.get(anio-1).rankingArrastres(semestre-1);
 	}
-	
-	
+
+
 	public ArrayList<Trabajador> getTrabajadoresMejorPagados(){
 		return colectivoTrabajadores.trabajadoresMayorSalario();
 	}
-	
+
 	public double getPagoTotalTrabajadores(){
 		return colectivoTrabajadores.getTotalPagado();
 	}
 
+	public EstadisticasAsignatura estadisticaAsignatura(int posAsig){
+		
+		EstadisticasAsignatura e = new EstadisticasAsignatura();
+		Asignatura asignatura = planEstudio.obtenerAsignatura(posAsig);
+		String nomAsignatura = asignatura.getNombre();
+		int semestre = asignatura.getSemestre();
+		int anio = asignatura.getAnio();
+		anios.get(anio - 1).estadisicasAsignatura(e, nomAsignatura);
+		
+		if(anio < 6)
+			anios.get(anio).estadisicasAsignaturaArrastre(e,nomAsignatura,semestre - 1);
+			
+		return e;
+	}
 
 	public void eliminarEstudiante(int anio, int grupo, int estudiante) {
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
-		
+
 		anios.get(anio-1).eliminarEstudiante(grupo-1, estudiante);
 	}
 
 	public void eliminarAsignatura(int posAsignatura) {
 		Asignatura asignatura = planEstudio.eliminarAsignatura(posAsignatura);
 		int anio = asignatura.getAnio(),
-			semestre = asignatura.getSemestre();
+				semestre = asignatura.getSemestre();
 		String nombre = asignatura.getNombre();
-		
-		
+
+
 		anios.get(anio-1).eliminarEvaluacionesAsignatura(nombre);
 		anios.get(anio-1).eliminarPlanificacionesAsignatura(nombre);
-		
-		
+
+
 		if(anio < 6)
 			anios.get(anio).eliminarAsignaturaArrastre(nombre, semestre - 1);
 	}
 
-	
-	
+
+
 	public void eliminarPlanificacion(int anio, int planificacion) {
 		validacionAnioEnRango(anio);
 		anios.get(anio-1).eliminarPlanificacion(planificacion);
@@ -236,52 +252,52 @@ public final class Filial {
 
 	public void eliminarProfesor(int profe) {
 		String nombreProfe = colectivoTrabajadores.eliminarProfesor(profe);
-		
+
 		for(Anio a : anios)
 			a.eliminarPlanificacionProfesor(nombreProfe);
 	}
-	
-	
+
+
 	public ArrayList<String> getProfesoresSinCargo(){
 		return colectivoTrabajadores.getProfesoresSinCargo();
 	}
-	
+
 	public String getDirector(){
 		return colectivoTrabajadores.getDirector();
 	}
-	
+
 	public String getSubdirectorDocente(){
 		return colectivoTrabajadores.getSubdirDocente();
 	}
-	
+
 	public String getSubdirInvestigacionPosgrado(){
 		return colectivoTrabajadores.getSubdirInvestigacionPosgrado();
 	}
-	
+
 	public String getSubdirExtensionUniv(){
 		return colectivoTrabajadores.getSubdirExtensionUniv();
 	}
-	
+
 	public String getJefeLaboratorios(){
 		return colectivoTrabajadores.getJefeLaboratorios();
 	}
-	
+
 	public boolean hayProfesorDirector(){
 		return colectivoTrabajadores.hayDirector();
 	}
-	
+
 	public boolean hayProfesorSubdirectorDocente(){
-	    return 	colectivoTrabajadores.haySubirectorDocente();
+		return 	colectivoTrabajadores.haySubirectorDocente();
 	}
-	
+
 	public boolean hayProfesorSubirectorInvestigacion(){
 		return colectivoTrabajadores.haySubirectorInvestigacionPosg();
 	}
-	
+
 	public boolean haySubdirectorExtension(){
 		return colectivoTrabajadores.haySubirectorExtensionUniv();
 	}
-	
+
 	public boolean hayProfesorJefeLabs(){
 		return colectivoTrabajadores.hayJefeLaboratorio();
 	}
@@ -293,8 +309,8 @@ public final class Filial {
 	public void eliminarEvaluacion(int anio, int grupo, int estudiante, int evaluacion) {
 		validacionAnioEnRango(anio);
 		validacionGrupoEnRango(grupo);
-		
+
 		anios.get(anio-1).eliminarEvaluacion(grupo-1, estudiante, evaluacion);
 	}
-	
+
 }

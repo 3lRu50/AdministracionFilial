@@ -320,7 +320,7 @@ public class CrearPlanificacionDocente extends JDialog {
 		if (plan.getAsignaturas() != null) {
 			for (Asignatura a : plan.getAsignaturas()) {
 
-				if (anio.getAnio() == a.getAnio()) {
+				if (anio.getAnio() == a.getAnio() || anio.getAnio() == a.getAnio() + 1) {
 					comboAsignatura.addItem(a);
 				}
 			}

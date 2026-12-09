@@ -1,6 +1,7 @@
 package logica;
 
 import java.util.ArrayList;
+import logica.EstadisticasAsignatura;
 
 public class Anio {
 
@@ -39,16 +40,16 @@ public class Anio {
 			grupos.add(g);
 		}
 	}
-	
+
 
 	public Grupo getGrupo(int i){
 
 		return grupos.get(i-1);
 	}
-	
 
 
-			
+
+
 
 	private void crearSemestres(){
 
@@ -70,7 +71,7 @@ public class Anio {
 		Estudiante e = new Estudiante(carnetId,nombre,direccion,centroLaboral,organismo, arrastre1, arrastre2);
 		agregarEnArrastre(e,arrastre1,arrastre2);
 		agregarGrupo(e,grupo);
-			
+
 	}
 
 	private void agregarGrupo(Estudiante e,int grupo){
@@ -115,7 +116,7 @@ public class Anio {
 
 		if(anioAcademico == 1 && (!arr1.trim().isEmpty() || !arr2.trim().isEmpty()) )
 			throw new IllegalArgumentException("Primer año no tiene arrastres");
-		
+
 		PlanEstudio plan = PlanEstudio.getInstancia();
 
 		if(!arr1.trim().isEmpty()){
@@ -156,12 +157,12 @@ public class Anio {
 		planificaciones.add(plan);
 
 	}
-	
+
 	//reporte
-		public ArrayList<Arrastre> rankingArrastres(int semestre){
-			
-			return semestres.get(semestre).getRankingArrastres();
-		}
+	public ArrayList<Arrastre> rankingArrastres(int semestre){
+
+		return semestres.get(semestre).getRankingArrastres();
+	}
 
 	private void existePlanificacion(PlanificacionDocente p){
 
@@ -169,6 +170,17 @@ public class Anio {
 			if(p.getAsignatura() == plan.getAsignatura() && p.getGrupo() == plan.getGrupo() && p.getProfesor() == plan.getProfesor())
 				throw new IllegalArgumentException("Error. Esta planificación ya existe"); 
 		}
+	}
+
+	public void estadisicasAsignatura(EstadisticasAsignatura e, String asignatura){
+
+		for(Grupo g : grupos){
+			g.estadisticasAsignatura(e, asignatura);
+		}
+	}
+	public void estadisicasAsignaturaArrastre(EstadisticasAsignatura e, String asignatura, int semestre){
+
+		semestres.get(semestre).estadisticasAsignaturaArrastre(e, asignatura);
 	}
 
 	public ArrayList<PlanificacionDocente> getPlanificaciones(){
@@ -196,16 +208,16 @@ public class Anio {
 
 	public ArrayList<Estudiante> getEstudianesGrupo(int grupo) {
 		ArrayList<Estudiante> est = new ArrayList<>();
-		
+
 		for(Estudiante e : grupos.get(grupo).getEstudiantes())  
 			est.add(e.clone());
-		
+
 		return est;
 	}
 
 	public void eliminarEstudiante(int grupo, int estudiante) {
 		String id = grupos.get(grupo).eliminarEstudiante(estudiante).getCarnetId();
-		
+
 		for(Semestre s : semestres)
 			s.eliminarEstudiante(id);
 	}
@@ -230,24 +242,24 @@ public class Anio {
 	public void eliminarEvaluacion(int grupo, int estudiante, int evaluacion) {
 		grupos.get(grupo).eliminarEvaluacion(estudiante, evaluacion);
 	}
-	
-	
-	
-	
+
+
+
+
 	//efectos colaterales de eliminar asignatura
 	public void eliminarEvaluacionesAsignatura(String asignatura) {
 		for(Grupo grupo : grupos)
 			grupo.eliminarEvaluacionesAsignatura(asignatura);
 	}
-	
+
 	public void eliminarAsignaturaArrastre(String asignatura, int semestre){
 		semestres.get(semestre).eliminarAsignaturaArrastre(asignatura);
 	}
 
 	public void eliminarPlanificacionesAsignatura(String asignatura) {
-		  for (int planificacion = planificaciones.size() - 1; planificacion >= 0; planificacion--) {
+		for (int planificacion = planificaciones.size() - 1; planificacion >= 0; planificacion--) {
 			String asigPlanificacion = planificaciones.get(planificacion).getAsignatura().getNombre();
-			
+
 			if(asigPlanificacion.equalsIgnoreCase(asignatura))
 				planificaciones.remove(planificacion);
 		}
@@ -256,13 +268,13 @@ public class Anio {
 	public void eliminarPlanificacionProfesor(String profe) {
 		for(int planificacion = 0; planificacion < planificaciones.size(); planificacion++){
 			String profePlanificacion = planificaciones.get(planificacion).getProfesor().getNombre();
-			
+
 			if(profePlanificacion.equalsIgnoreCase(profe))
 				planificaciones.remove(planificacion);
 		}
 	}
 
-	
+
 }
 
 

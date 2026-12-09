@@ -37,5 +37,18 @@ public class Arrastre extends Grupo {
 		quitarArrastreEstudiantes(arrastre);
 	}
 
+	//estadisticas arrastres
+	
+	public void estadisticasAsignaturaArrastres(EstadisticasAsignatura e, String asignatura){
+		
+		for(Estudiante est : getEstudiantes()){
+			if(est.asignaturaEvaluada(asignatura)){
+				e.sumarCursaron(1);
+			if(est.asignaturaAprobada(asignatura))
+				e.sumarDesaprobados(1);
+			}
+			
+		}
+	}
 
 }

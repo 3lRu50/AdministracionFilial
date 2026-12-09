@@ -1,6 +1,7 @@
 package logica;
 
 import java.util.ArrayList;
+import logica.EstadisticasAsignatura;
 
 public class Grupo {
 
@@ -116,6 +117,17 @@ public class Grupo {
 	public void eliminarEvaluacionesAsignatura(String asignatura) {
 		for(Estudiante estudiante : estudiantes)
 			estudiante.eliminarEvalucion(asignatura);
+	}
+	
+	public void estadisticasAsignatura(EstadisticasAsignatura e, String asignatura){
+		
+		for(Estudiante est : estudiantes){
+			if(est.asignaturaEvaluada(asignatura)){
+				e.sumarCursaron(1);
+				if(est.asignaturaAprobada(asignatura))
+					e.sumarDesaprobados(1);
+			}
+		}
 	}
 
 }
