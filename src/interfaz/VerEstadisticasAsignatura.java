@@ -1,5 +1,6 @@
 package interfaz;
 
+import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.SystemColor;
 import java.util.ArrayList;
@@ -8,13 +9,22 @@ import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.TitledBorder;
 
+
+
+
+import logica.Filial;
 import logica.PlanEstudio;
+import logica.EstadisticasAsignatura;
 import logica.Asignatura;
+
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 public class VerEstadisticasAsignatura extends JPanel {
 	private JComboBox<String> comboAsignatura;
 	private JLabel asignatura;
@@ -30,7 +40,7 @@ public class VerEstadisticasAsignatura extends JPanel {
 	 
 	public VerEstadisticasAsignatura() {
 		setBounds(100,100, 700, 500);
-		setLayout(null);
+		setLayout(new BorderLayout(0, 0));
 		
 		JLabel lblVerAsignaturas = new JLabel("Ver estadisticas asignaturas");
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 20));
@@ -54,47 +64,77 @@ public class VerEstadisticasAsignatura extends JPanel {
 		// Campo Asignatura
 		asignatura = new JLabel("Asignatura:");
 		asignatura.setFont(new Font("Arial", Font.PLAIN, 20));
-		asignatura.setBounds(159, 35, 239, 42);
+		asignatura.setBounds(209, 62, 112, 42);
 		panelDatos.add(asignatura);
 
 		comboAsignatura = new JComboBox<String>();
+		comboAsignatura.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				
+				int asignaturaSeleccionada = comboAsignatura.getSelectedIndex();
+				if(asignaturaSeleccionada != -1){
+					
+					actualizarEstadisticas(asignaturaSeleccionada);
+				}
+			}
+		});
 		comboAsignatura.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		comboAsignatura.setBounds(159, 73, 182, 31);
+		comboAsignatura.setBounds(209, 105, 224, 31);
 		panelDatos.add(comboAsignatura);
 		
 		totalEvaluados = new JLabel("Total de Evaluados:");
 		totalEvaluados.setFont(new Font("Arial", Font.PLAIN, 20));
-		totalEvaluados.setBounds(10, 131, 239, 42);
+		totalEvaluados.setBounds(27, 148, 239, 42);
 		panelDatos.add(totalEvaluados);
 		
 		desaprobados = new JLabel("Total de desaprobados:");
 		desaprobados.setFont(new Font("Arial", Font.PLAIN, 20));
-		desaprobados.setBounds(268, 131, 239, 42);
+		desaprobados.setBounds(423, 148, 239, 42);
 		panelDatos.add(desaprobados);
 		
 		cantEvaluados = new JLabel("0");
 		cantEvaluados.setFont(new Font("Arial", Font.PLAIN, 24));
-		cantEvaluados.setBounds(68, 171, 32, 42);
+		cantEvaluados.setBounds(83, 189, 32, 42);
 		panelDatos.add(cantEvaluados);
 		
 		cantDesaprobados = new JLabel("0");
 		cantDesaprobados.setFont(new Font("Arial", Font.PLAIN, 24));
-		cantDesaprobados.setBounds(366, 171, 32, 42);
+		cantDesaprobados.setBounds(507, 189, 32, 42);
 		panelDatos.add(cantDesaprobados);
 		
 		porciento = new JLabel("Porciento de desaprobados:");
 		porciento.setFont(new Font("Arial", Font.PLAIN, 20));
-		porciento.setBounds(68, 224, 295, 42);
+		porciento.setBounds(159, 260, 259, 42);
 		panelDatos.add(porciento);
 		
 		cantporciento = new JLabel("0");
 		cantporciento.setFont(new Font("Arial", Font.PLAIN, 24));
-		cantporciento.setBounds(331, 224, 32, 42);
+		cantporciento.setBounds(425, 260, 32, 42);
 		panelDatos.add(cantporciento);
 
 		cargarAsignaturas();
 		
 
+	}
+	
+	private void actualizarEstadisticas(int asig){
+		try{
+		EstadisticasAsignatura est = new EstadisticasAsignatura();
+		est = Filial.getInstancia().estadisticaAsignatura(asig);
+		if(est != null){
+		int evaluados = est.getCursaron();
+		int desaprobados = est.getDesaprobados();
+		double porciento = est.getPorcentaje();
+		
+		cantEvaluados.setText(String.valueOf(evaluados));
+		cantDesaprobados.setText(String.valueOf(desaprobados));
+		cantporciento.setText(String.format("%.2f%%",porciento));
+		}
+		}catch(Exception ex){
+			JOptionPane.showMessageDialog(this, "Hay un error al cargar las asignaturas. " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+
+		}
+		
 	}
 	
 	private void cargarAsignaturas(){
