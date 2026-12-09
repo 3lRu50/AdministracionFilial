@@ -23,6 +23,7 @@ import java.awt.Color;
 import logica.Evaluacion;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.GridLayout;
 
 public class VerNotas extends JDialog implements CargarTabla{
 
@@ -47,63 +48,69 @@ public class VerNotas extends JDialog implements CargarTabla{
 			throw new IllegalArgumentException("ERROR: el grupo debe estar entre 1 y 4");
 		if(estudiante < 0)
 			throw new IllegalArgumentException("ERROR: se debe seleccionar un estudiante");
-		
+
 		this.anio = anio;
 		this.grupo = grupo;
 		this.estudiante = estudiante;
-		
-		
+
+
 		setBounds(100, 100, 715, 500);
 		getContentPane().setLayout(new BorderLayout());
-		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
+		contentPanel.setBorder(new EmptyBorder(0, 0, 0, 0));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
-		contentPanel.setLayout(null);
-		
-		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(50, 130, 600, 275);
-		contentPanel.add(scrollPane);
-		{
-			modelo = new VerNotasTableModel();
-			
-			table = new JTable();
-			table.setModel(modelo);
-			scrollPane.setViewportView(table);
-		}
-		
+		contentPanel.setLayout(new BorderLayout(0, 0));
+		setResizable(false);
+
 		JLabel lblNotas = new JLabel("Notas | " + filial.getEstudiante(anio, grupo, estudiante).getNombre());
 		lblNotas.setOpaque(true);
 		lblNotas.setBackground(SystemColor.textHighlight);
 		lblNotas.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNotas.setForeground(Color.BLACK);
-		lblNotas.setFont(new Font("Arial", Font.BOLD, 20));
-		lblNotas.setBounds(0, 0, 697, 50);
-		contentPanel.add(lblNotas);
-		
+		lblNotas.setFont(new Font("Arial", Font.BOLD, 50));
+		contentPanel.add(lblNotas, BorderLayout.NORTH);
+
+		JPanel panel = new JPanel();
+		contentPanel.add(panel, BorderLayout.CENTER);
+		panel.setLayout(new BorderLayout(0, 0));
+
+		JPanel panel_1 = new JPanel();
+		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
+		panel.add(panel_1, BorderLayout.NORTH);
+		panel_1.setLayout(new GridLayout(0, 2, 150, 0));
+
 		JButton btnAgregarNota = new JButton("Agregar nota");
-		btnAgregarNota.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				AgregarNota dialogo = new AgregarNota(padre, VerNotas.this, anio, grupo, estudiante);
-				
-				dialogo.setVisible(true);
-			}
-		});
-		btnAgregarNota.setBounds(50, 75, 110, 25);
-		contentPanel.add(btnAgregarNota);
-		
+		panel_1.add(btnAgregarNota);
+
 		JButton btnEliminarNota = new JButton("Eliminar nota");
+		panel_1.add(btnEliminarNota);
+
+		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
+		panel.add(scrollPane);
+
+		table = new JTable();
+		modelo = new VerNotasTableModel();
+		table.setModel(modelo);
+		scrollPane.setViewportView(table);
 		btnEliminarNota.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int evaluacion = table.getSelectedRow();
-				
+
 				if(evaluacion != -1){
 					modelo.deleteEvaluacion(evaluacion);
-					
+
 					filial.eliminarEvaluacion(anio, grupo, estudiante, evaluacion);
 				}
 			}
 		});
-		btnEliminarNota.setBounds(540, 75, 110, 25);
-		contentPanel.add(btnEliminarNota);
+		btnAgregarNota.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				AgregarNota dialogo = new AgregarNota(padre, VerNotas.this, anio, grupo, estudiante);
+
+				dialogo.setVisible(true);
+			}
+		});
+		
 		{
 			JPanel buttonPane = new JPanel();
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
@@ -119,27 +126,27 @@ public class VerNotas extends JDialog implements CargarTabla{
 				buttonPane.add(cancelButton);
 			}
 		}
-		
+
 		cargarTabla();
 	}
-	
+
 	@Override
 	public void cargarTabla(){
 		modelo.setRowCount(0);
-		
+
 		for(Evaluacion e : filial.getEvaluaciones(anio, grupo, estudiante)){
 			String nota1 = e.getNota1() +"", nota2 = e.getNota2() +"", abonado = "";
-			
+
 			if(e.isAbonado()){
 				abonado = nota1;
 				nota1 = "";
 				nota2 = "";
 			}
-			
+
 			if(nota2.equals("0"))
 				nota2 = "";
-					
-			
+
+
 			modelo.addEvaluacion(e.getAsignatura(), nota1, nota2, abonado, e.getNotaFinal() +"");
 		}
 	}
