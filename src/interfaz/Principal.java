@@ -12,6 +12,7 @@ import logica.Inicializar;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 
 
 public class Principal extends JFrame {
@@ -31,8 +32,7 @@ public class Principal extends JFrame {
 	 */
 	public Principal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setResizable(false);
-		setSize(730, 600);
+		setMinimumSize(new Dimension(730, 600));
 		setTitle("Filia Ciencias T\u00E9cnicas");
 		getContentPane().setLayout(new BorderLayout());
 		setLocationRelativeTo(null);
@@ -54,10 +54,9 @@ public class Principal extends JFrame {
 		JMenuItem mntmPrincipio = new JMenuItem("Principio");
 		mntmPrincipio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				/*Main pantalla = new Main();
+				Main pantalla = new Main();
 				
-				  cambiarPantalla(pantalla);
-				*/
+				cambiarPantalla(pantalla);
 			}
 		});
 		mnMain.add(mntmPrincipio);
