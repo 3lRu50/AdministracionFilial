@@ -219,8 +219,8 @@ public final class Filial {
 		anios.get(anio-1).eliminarPlanificacionesAsignatura(nombre);
 		
 		
-		if(anio > 1)
-			anios.get(anio-1).eliminarAsignaturaArrastre(nombre, semestre - 1);
+		if(anio < 6)
+			anios.get(anio).eliminarAsignaturaArrastre(nombre, semestre - 1);
 	}
 
 	

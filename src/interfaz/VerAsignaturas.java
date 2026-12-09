@@ -26,7 +26,7 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 	private static final long serialVersionUID = 1L;
 	private JTable table;
 	private AsignaturaTableModel modelo;
-	private VerRankingArrastres vR = new VerRankingArrastres();
+	
 
 	/**
 	 * Create the panel.

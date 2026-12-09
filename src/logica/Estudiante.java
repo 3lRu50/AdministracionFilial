@@ -144,7 +144,7 @@ public class Estudiante extends Persona {
 		if(arr1 != null && !arr1.trim().isEmpty()){
 			arrastre1 = arr1;
 		}else 
-			arrastre1 = null;
+			arrastre1 = "";
 	}
 
 	public final String getArrastre2() {
@@ -155,7 +155,7 @@ public class Estudiante extends Persona {
 		if(arr2 != null && !arr2.trim().isEmpty()){
 			arrastre2 = arr2;
 		}else 
-			arrastre2 = null;
+			arrastre2 = "";
 	}
 
 

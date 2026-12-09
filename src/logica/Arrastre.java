@@ -34,11 +34,7 @@ public class Arrastre extends Grupo {
 	
 	
 	public void eliminarArrastreEstudiantes() {
-		for(Estudiante e : getEstudiantes())
-			if(arrastre.equalsIgnoreCase(e.getArrastre1()))
-				e.setArrastre1("");
-			else if(arrastre.equalsIgnoreCase(e.getArrastre2()))
-				e.setArrastre2("");
+		quitarArrastreEstudiantes(arrastre);
 	}
 
 

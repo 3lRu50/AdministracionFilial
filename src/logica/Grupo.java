@@ -88,6 +88,16 @@ public class Grupo {
 		return est;
 	}
 	
+	public void quitarArrastreEstudiantes(String asignatura) {
+		
+	    for (Estudiante e : estudiantes) {          
+	        if (asignatura.equalsIgnoreCase(e.getArrastre1()))
+	            e.setArrastre1("");
+	        if (asignatura.equalsIgnoreCase(e.getArrastre2()))
+	            e.setArrastre2("");
+	    }
+	}
+	
 	public boolean existeId(String id){
 
 		boolean encontrado = false;
