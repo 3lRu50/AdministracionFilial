@@ -15,41 +15,43 @@ public class GraficoPastel extends JPanel {
 	private static final long serialVersionUID = 1L;
 
 	private double porciento;
+	private String texto;
 	private JLabel etiqueta;
 	
 	/**
 	 * Create the panel.
 	 */
-	public GraficoPastel(String texto, double porciento){
-		setPorciento(porciento);
+	public GraficoPastel(String texto){
 		setSize(500,500);
 		setLayout(new BorderLayout(0, 0));
 		setVisible(true);
 		
 		
 		etiqueta = new JLabel();
+		etiqueta.setOpaque(true);
 		setTexto(texto);
-		etiqueta.setFont(new Font("Tahoma", Font.PLAIN, 25));
+		etiqueta.setFont(new Font("Tahoma", Font.BOLD, 12));
 		etiqueta.setHorizontalAlignment(SwingConstants.CENTER);
 		add(etiqueta, BorderLayout.SOUTH);
 	}
 	
 	@Override
 	public void paintComponent(Graphics g) {
-		super.paint(g);
+		super.paintComponent(g);
 		
 			
 		g.setColor(SystemColor.textHighlight);
 		g.fillArc(0, 0, getWidth(), getHeight(), 0, (int) (porciento * 3.6));
+
+		g.drawOval(0, 0, getWidth(), getHeight());
 	}
 
 
 	public final void setPorciento(double porciento) {
 		if(porciento >  100 || porciento < 0)
 			throw new IllegalArgumentException("ERROR: el porciento debe estar entre 0 y 100");
-			
-		revalidate();
-		repaint();
+
+		this.porciento = porciento;
 	}
 
 	public final void setTexto(String texto){
@@ -57,9 +59,11 @@ public class GraficoPastel extends JPanel {
 		if(!texto.matches("[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ ]+"))
 			throw new IllegalArgumentException("ERROR: el texto debe tener solo letras o números("+ texto + ")");
 			
-		etiqueta.setText(texto);
+		this.texto = texto;
 	}
 
-	
+	public final void actualizarEtiqueta(){
+		etiqueta.setText(texto +": "+ porciento +"%");
+	}
 	
 }
