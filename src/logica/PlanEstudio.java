@@ -57,7 +57,7 @@ public class PlanEstudio {
 		return num;
 	}
 
-	private Asignatura buscarAsignatura(String nombre){
+	public Asignatura buscarAsignatura(String nombre){
 		Asignatura a = null;
 		int i;
 		if(nombre != null){

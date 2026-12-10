@@ -6,22 +6,16 @@ import logica.EstadisticasAsignatura;
 
 public class Grupo {
 
-	private String id;
+
 	private int anio;
 	private ArrayList<Estudiante> estudiantes;
 
-	//contador estático
-	private static int contador = 0;
 
 	public Grupo(int anio){
 
-		this.id = String.format("IF-%d", ++contador);
+
 		estudiantes = new ArrayList<Estudiante>();
 		setAnio(anio);
-	}
-
-	public String getId(){
-		return id;
 	}
 
 

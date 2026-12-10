@@ -470,9 +470,27 @@ public class Anio {
 
 	public void modificarEvaluacion(int grupo, int estudiante,String asignatura, String asig, int notaF, int notaR, boolean abon) {
 		validacionGrupoEnRango(grupo);  
-		
-		grupos.get(grupo - 1).modificarEvaluacion( estudiante, asignatura,asig, notaF, notaR, abon);
-		
+
+		Grupo g = grupos.get(grupo - 1);
+		g.validarPosEstudiante(estudiante);
+
+		Estudiante e = g.getEstudianteReal(estudiante);
+
+		Asignatura nueva = PlanEstudio.getInstancia().buscarAsignatura(asig);
+		if (nueva == null)
+			throw new IllegalArgumentException("La asignatura no existe en el plan de estudio.");
+
+		boolean corresponde = nueva.getAnio() == anioAcademico;
+
+		if (!corresponde) {
+			corresponde = asig.equalsIgnoreCase(e.getArrastre1()) || asig.equalsIgnoreCase(e.getArrastre2());
+		}
+
+		if (!corresponde)
+			throw new IllegalArgumentException( "La asignatura no corresponde al año del estudiante " + "ni a sus arrastres.");
+
+		g.modificarEvaluacion( estudiante, asignatura,asig, notaF, notaR, abon);
+
 	}
 
 }

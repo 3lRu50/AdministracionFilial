@@ -222,7 +222,7 @@ public final class Filial {
 		if(!idActual.equals(idTexto))
 			validacionCarnetYaRegistrado(idTexto);
 
-		anios.get(anio - 1).cambiarEstudiante(grupo - 1, idActual, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
+		anios.get(anio - 1).cambiarEstudiante(grupo, idActual, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
 	}
 
 	public void modificarNoDocente(NoDocente noDocenteModificar,String idTexto, String nombreTexto, String direccion,double salario, AreaLaboral areaLaboral) {
