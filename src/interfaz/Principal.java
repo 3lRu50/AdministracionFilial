@@ -353,7 +353,7 @@ public class Principal extends JFrame {
 			}
 		});
 		mnEstadsticas.add(mntmRecorridoPorEstudiante);
-		contentPane = new JPanel();
+		contentPane = new Main();
 		contentPane.setBorder(new EmptyBorder(0,0,0,0));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout());
