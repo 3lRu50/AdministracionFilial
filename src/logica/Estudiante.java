@@ -199,6 +199,11 @@ public class Estudiante extends Persona {
 	public Estudiante clone(){
 		return  new Estudiante(getCarnetId(), getNombre(), getDireccion(), getCentroLaboral(), getOrganismo(), arrastre1, arrastre2);
 	}
+	
+	public Evaluacion getEvaluacion(int posicion) {
+	    validarPosEvaluacion(posicion);
+	    return notas.get(posicion).clone();
+	}
 
 	public void eliminarEvalucion(int evaluacion) {
 		validarPosEvaluacion(evaluacion);
@@ -291,6 +296,32 @@ public class Estudiante extends Persona {
 	public void validarPosEvaluacion(int evaluacion){
 		if(evaluacion < 0 || evaluacion >= notas.size())
 			throw new IllegalArgumentException("ERROR: la evaluacion debe estar entre 0 y "+ (notas.size()-1));
+	}
+
+	public void modificarEvaluacion(String asignatura, String asig, int notaF,int notaR, boolean abon) {
+		
+		 if (asignatura == null || asignatura.trim().isEmpty())
+		        throw new IllegalArgumentException("Debe seleccionar una evaluación.");
+
+		    for (Evaluacion e : notas) {
+		        if (!e.getAsignatura().equalsIgnoreCase(asignatura)&& e.getAsignatura().equalsIgnoreCase(asig)) {
+		            throw new IllegalArgumentException(
+		                    "El estudiante ya tiene evaluada esa asignatura.");
+		        }
+		    }
+
+		    boolean encontrada = false;
+
+		    for (int i = 0; i < notas.size() && !encontrada; i++ ) {
+		        if (notas.get(i).getAsignatura().equalsIgnoreCase(asignatura)) {
+		            notas.get(i).modificarEvaluacion(asig, notaF, notaR, abon);;
+		            encontrada = true;
+		        }
+		    }
+
+		    if (!encontrada)
+		        throw new IllegalArgumentException("No se encontró la evaluación.");
+		
 	}
 
 

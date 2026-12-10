@@ -148,4 +148,33 @@ public class Evaluacion {
 		return e;
 	}
 
+	public void modificarEvaluacion(String asig, int notaF, int notaR, boolean abon) {
+		
+		 Persona.stringValido("asignatura", asig);
+
+		    if (abon) {
+		        this.asignatura = asig;
+		        this.nota1 = 5;
+		        this.nota2 = 0;
+		        this.abonado = true;
+
+		    } else if (notaR == 0) {
+		        validacionNotaEnRango(nota1, "nota final", 3, MAX_NOTA);
+
+		        this.asignatura = asig;
+		        this.nota1 = notaF;
+		        this.nota2 = 0;
+		        this.abonado = false;
+
+		    } else {
+		        validacionNotaEnRango(notaF, "prueba final", MIN_NOTA, MAX_NOTA - 1);
+		        validacionNotaEnRango(notaR, "revalorización", MIN_NOTA, MAX_NOTA);
+
+		        this.asignatura = asig;
+		        this.nota1 = notaF;
+		        this.nota2 = notaR;
+		        this.abonado = false;
+		    }
+	}
+
 }

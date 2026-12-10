@@ -14,6 +14,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
+import logica.Filial;
 import logica.NoDocente;
 import util.ManejadorColorSobreComponente;
 import util.NoDocenteTableModel;
@@ -66,6 +67,13 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 		btnModificar.setMaximumSize(new Dimension(90, 40));
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
+				int noDocente = table.getSelectedRow();
+
+				if(noDocente != -1){
+					NoDocente n = Filial.getInstancia().getNoDocente(noDocente);
+					AgregarNoDocente dialog = new AgregarNoDocente(padre, VerNoDocentes.this, n);
+					dialog.setVisible(true);
+				}
 			}
 		});
 		panel_1.add(btnModificar);

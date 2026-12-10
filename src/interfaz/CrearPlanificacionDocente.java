@@ -37,6 +37,7 @@ public class CrearPlanificacionDocente extends JDialog {
 	private PlanEstudio plan = PlanEstudio.getInstancia();
 	private Anio anio;
 	private final JPanel contentPanel = new JPanel();
+	private PlanificacionDocente planificacionModificar = null;
 	private JLabel eProfesor;
 	private JLabel Grupo;
 	private JLabel eAsignatura;
@@ -50,10 +51,17 @@ public class CrearPlanificacionDocente extends JDialog {
 
 
 
-	public CrearPlanificacionDocente(Principal principal, final CargarTabla panel, int a) {
+	public CrearPlanificacionDocente(Principal principal,
+			final CargarTabla panel, int a) {
+
+		this(principal, panel, a, null);
+	}
+
+	public CrearPlanificacionDocente(Principal principal, final CargarTabla panel, int a,PlanificacionDocente p) {
 		super(principal,true);
+		planificacionModificar = p;
 		anio = filial.getAnio(a);
-		setTitle("Crear Planificacion Docente");
+		setTitle(planificacionModificar == null? "Crear Planificación Docente" : "Modificar Planificación Docente");
 		setBounds(100, 100, 500, 500);
 		setLocationRelativeTo(null);
 		setResizable(false);
@@ -223,7 +231,7 @@ public class CrearPlanificacionDocente extends JDialog {
 		panelDatos.add(btnCancelar);
 
 		//agregar
-		JButton btnAgregar = new JButton("Agregar");
+		JButton btnAgregar = new JButton(planificacionModificar == null ? "Agregar" : "Modificar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarPlanificacion();
@@ -233,6 +241,18 @@ public class CrearPlanificacionDocente extends JDialog {
 		btnAgregar.setToolTipText("agregar");
 		btnAgregar.setBounds(222, 244, 115, 37);
 		panelDatos.add(btnAgregar);
+
+		if (planificacionModificar != null) {
+
+			comboProfesores.setSelectedItem(
+					planificacionModificar.getProfesor());
+
+			comboGrupo.setSelectedItem(
+					planificacionModificar.getGrupo());
+
+			comboAsignatura.setSelectedItem(
+					planificacionModificar.getAsignatura());
+		}
 	} 
 
 
@@ -242,34 +262,40 @@ public class CrearPlanificacionDocente extends JDialog {
 		profesor = (Profesor) comboProfesores.getSelectedItem();
 		grupo = (Grupo) comboGrupo.getSelectedItem();
 		asignatura = (Asignatura) comboAsignatura.getSelectedItem();
-		
-		  if (profesor == null ){
-	        	eProfesor.setForeground(Color.RED);
-				datoIncorrecto = true;
-			}
-			else
-				eProfesor.setForeground(Color.BLACK);
-		  
-		  if (grupo == null ){
-	        	Grupo.setForeground(Color.RED);
-				datoIncorrecto = true;
-			}
-			else
-				Grupo.setForeground(Color.BLACK);
-		  
-		  if (asignatura == null ){
-	        	eAsignatura.setForeground(Color.RED);
-				datoIncorrecto = true;
-			}
-			else
-				eAsignatura.setForeground(Color.BLACK);
+
+		if (profesor == null ){
+			eProfesor.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eProfesor.setForeground(Color.BLACK);
+
+		if (grupo == null ){
+			Grupo.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			Grupo.setForeground(Color.BLACK);
+
+		if (asignatura == null ){
+			eAsignatura.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			eAsignatura.setForeground(Color.BLACK);
 
 		if(!datoIncorrecto){
 			try {
-				anio.crearPlanificacion(profesor, asignatura, grupo);;
-				JOptionPane.showMessageDialog(this, "Planificacion Docente agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-				limpiarCampos();
+				if (planificacionModificar == null) {
+					anio.crearPlanificacion(profesor, asignatura, grupo);
+					JOptionPane.showMessageDialog(this, "Planificacion Docente agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					limpiarCampos();
+				} else {
 
+					anio.modificarPlanificacion(planificacionModificar, profesor, asignatura,grupo);
+					JOptionPane.showMessageDialog(this, "Planificación Docente modificada exitosamente", "Éxito",JOptionPane.INFORMATION_MESSAGE);
+					dispose();
+				}
 			} catch (IllegalArgumentException ex) {
 				JOptionPane.showMessageDialog(this, "Error al crear la Planificacion: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 			}
@@ -277,10 +303,10 @@ public class CrearPlanificacionDocente extends JDialog {
 	}
 
 	private void limpiarCampos() {
-	    
-	    comboProfesores.setSelectedIndex(-1);
-	    comboGrupo.setSelectedIndex(-1);
-	    comboAsignatura.setSelectedIndex(-1);
+
+		comboProfesores.setSelectedIndex(-1);
+		comboGrupo.setSelectedIndex(-1);
+		comboAsignatura.setSelectedIndex(-1);
 	}
 
 	private void llenarComboProfesores(){
@@ -331,11 +357,11 @@ public class CrearPlanificacionDocente extends JDialog {
 					JOptionPane.WARNING_MESSAGE);
 		}
 		if (comboAsignatura.getItemCount() == 0) {
-	        JOptionPane.showMessageDialog(this,
-	                "No hay asignaturas para este año.",
-	                "Advertencia",
-	                JOptionPane.WARNING_MESSAGE);
-	    }
+			JOptionPane.showMessageDialog(this,
+					"No hay asignaturas para este año.",
+					"Advertencia",
+					JOptionPane.WARNING_MESSAGE);
+		}
 
 	}
 

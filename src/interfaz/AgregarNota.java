@@ -37,6 +37,7 @@ public class AgregarNota extends JDialog {
 	private int anio;
 	private int grupo;
 	private int estudiante;
+	private Evaluacion evaluacionModificar;
 	private Principal padre;
 	private Estudiante e;
 	private Filial filial = Filial.getInstancia();
@@ -52,14 +53,19 @@ public class AgregarNota extends JDialog {
 	private JLabel nRe;
 
 
-	public AgregarNota(Principal principal, final CargarTabla panel, int anio, int grupo, int estudiante) {
+	public AgregarNota(Principal principal, final CargarTabla panel,int anio, int grupo, int estudiante) {
+
+		this(principal, panel, anio, grupo, estudiante, null);
+	}
+	public AgregarNota(Principal principal, final CargarTabla panel, int anio, int grupo, int estudiante,Evaluacion evaluacion) {
 		super(principal,true);
 		padre = principal;
 		this.anio = anio;
 		this.grupo = grupo;
+		this.evaluacionModificar = evaluacion;
 		this.estudiante = estudiante;
 		e = filial.getEstudiante(anio, grupo, estudiante);
-		setTitle("Agregar Nota");
+		setTitle(evaluacionModificar == null ? "Agregar Nota" : "Modificar Nota");
 		setBounds(100, 100, 500, 338);
 		setLocationRelativeTo(padre);
 		setResizable(false);
@@ -80,7 +86,7 @@ public class AgregarNota extends JDialog {
 		panelTitulo.setLayout(new BorderLayout());
 
 
-		JLabel lblTitulo = new JLabel("AGREGAR NOTA", SwingConstants.CENTER);
+		JLabel lblTitulo = new JLabel(  evaluacionModificar == null ? "AGREGAR NOTA": "MODIFICAR NOTA", SwingConstants.CENTER);
 		lblTitulo.setBackground(SystemColor.text);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
@@ -141,8 +147,8 @@ public class AgregarNota extends JDialog {
 			public void itemStateChanged(ItemEvent arg0) {
 				if(arg0.getStateChange() == ItemEvent.SELECTED){
 					if (notaFinal.getSelectedItem() != null) {
-					notaF = Integer.parseInt(
-							(String) notaFinal.getSelectedItem());
+						notaF = Integer.parseInt(
+								(String) notaFinal.getSelectedItem());
 					}
 					if(notaF == 5){
 						revalorizacion.setSelectedIndex(-1);
@@ -170,8 +176,8 @@ public class AgregarNota extends JDialog {
 		revalorizacion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				if (revalorizacion.getSelectedItem() != null) {
-				notaR = Integer.parseInt(
-						(String) revalorizacion.getSelectedItem());
+					notaR = Integer.parseInt(
+							(String) revalorizacion.getSelectedItem());
 				}else
 					notaR = -1;
 			}
@@ -194,7 +200,7 @@ public class AgregarNota extends JDialog {
 		panelDatos.add(btnCancelar);
 
 		//agregar
-		JButton btnAgregar =new JButton("Agregar");
+		JButton btnAgregar =new JButton( evaluacionModificar == null ? "Agregar" : "Modificar");
 		btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -205,6 +211,22 @@ public class AgregarNota extends JDialog {
 		btnAgregar.setToolTipText("agregar");
 		btnAgregar.setBounds(219, 151, 118, 30);
 		panelDatos.add(btnAgregar);
+
+		if (evaluacionModificar != null) {
+			comboAsignatura.setSelectedItem( evaluacionModificar.getAsignatura());
+
+			if (evaluacionModificar.isAbonado()) {
+				Abonado.setSelected(true);
+			} else {	 
+				notaFinal.setSelectedItem(String.valueOf(evaluacionModificar.getNota1()));
+
+				if (evaluacionModificar.getNota2() != 0) {
+					revalorizacion.setSelectedItem(String.valueOf(evaluacionModificar.getNota2()));
+				} else {
+					revalorizacion.setSelectedIndex(-1);
+				}
+			}
+		}
 	}
 
 
@@ -214,37 +236,43 @@ public class AgregarNota extends JDialog {
 		boolean abon = Abonado.isSelected();
 
 		if (asig == null || asig.trim().isEmpty()){
-			  asignatura.setForeground(Color.RED);
-			  datoIncorrecto = true;
-			}
-			else
-			  asignatura.setForeground(Color.BLACK);
-		
-		if (notaF == -1){
-			  nFinal.setForeground(Color.RED);
-			  datoIncorrecto = true;
-			}
-			else
-			  nFinal.setForeground(Color.BLACK);
-	
-			if (datoIncorrecto)
-			  JOptionPane.showMessageDialog(AgregarNota.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
+			asignatura.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			asignatura.setForeground(Color.BLACK);
 
-	
-		
-		 if(!datoIncorrecto) {
+		if (notaF == -1){
+			nFinal.setForeground(Color.RED);
+			datoIncorrecto = true;
+		}
+		else
+			nFinal.setForeground(Color.BLACK);
+
+		if (datoIncorrecto)
+			JOptionPane.showMessageDialog(AgregarNota.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
+
+
+
+		if(!datoIncorrecto) {
 
 			try {
-				if(notaR != -1 && notaF != -1){
-					filial.agregarEvaluacion2daConvo(anio, grupo, estudiante, notaF, notaR, asig);
-				}else if(abon){
-					filial.agregarEvaluacionAbonada(anio, grupo, estudiante, asig);
-				}else
-					filial.agregarEvaluacion1raConvo(anio, grupo, estudiante, notaF, asig);
-				
-				JOptionPane.showMessageDialog(this, "Evaluación agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-				limpiarCampos();
 
+				if (evaluacionModificar == null) {
+					if(notaR != -1 && notaF != -1){
+						filial.agregarEvaluacion2daConvo(anio, grupo, estudiante, notaF, notaR, asig);
+					}else if(abon){
+						filial.agregarEvaluacionAbonada(anio, grupo, estudiante, asig);
+					}else
+						filial.agregarEvaluacion1raConvo(anio, grupo, estudiante, notaF, asig);
+
+					JOptionPane.showMessageDialog(this, "Evaluación agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					limpiarCampos();
+				} else {
+					filial.modificarEvaluacion(anio, grupo, estudiante, evaluacionModificar.getAsignatura(),asig, notaF,  notaR,  abon);
+					JOptionPane.showMessageDialog(this, "Evaluación modificada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					dispose();
+				}
 			} catch (IllegalArgumentException ex) {
 				JOptionPane.showMessageDialog(this, "Error al crear la evaluación: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 			}
@@ -266,23 +294,23 @@ public class AgregarNota extends JDialog {
 
 
 
-private void cargarAsignaturas(){
+	private void cargarAsignaturas(){
 
-	ArrayList<String> asignaturas = new ArrayList<String>();
+		ArrayList<String> asignaturas = new ArrayList<String>();
 
-	ArrayList<String> delAnio = plan.getAsignaturasAnio(anio);
-	ArrayList<String> deArrastre = e.getArrastres();
+		ArrayList<String> delAnio = plan.getAsignaturasAnio(anio);
+		ArrayList<String> deArrastre = e.getArrastres();
 
-	asignaturas.addAll(delAnio);
-	asignaturas.addAll(deArrastre);
+		asignaturas.addAll(delAnio);
+		asignaturas.addAll(deArrastre);
 
-	DefaultComboBoxModel<String> modelo = new DefaultComboBoxModel<String>();
+		DefaultComboBoxModel<String> modelo = new DefaultComboBoxModel<String>();
 
-	for (String a : asignaturas) {
-		modelo.addElement(a);
+		for (String a : asignaturas) {
+			modelo.addElement(a);
+		}
+
+		comboAsignatura.setModel(modelo);
 	}
-
-	comboAsignatura.setModel(modelo);
-}
 
 }

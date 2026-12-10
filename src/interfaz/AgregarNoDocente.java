@@ -23,6 +23,7 @@ import javax.swing.JComboBox;
 
 import enums.AreaLaboral;
 import logica.Filial;
+import logica.NoDocente;
 
 public class AgregarNoDocente extends JDialog {
 
@@ -32,6 +33,7 @@ public class AgregarNoDocente extends JDialog {
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
 	private Filial filial = Filial.getInstancia();
+	private NoDocente noDocenteModificar;
 	private JTextField textNombre;
 	private JTextField textDireccion;
 	private JTextField textId;
@@ -43,10 +45,14 @@ public class AgregarNoDocente extends JDialog {
 	private JLabel eSalario;
 	private JLabel eAreaLaboral;
 
-
 	public AgregarNoDocente(Principal principal, final CargarTabla panel) {
+		this(principal, panel, null);
+	}
+
+	public AgregarNoDocente(Principal principal, final CargarTabla panel, NoDocente noDocente) {
 		super(principal,true);
-		setTitle("Agregar No Docente");
+		noDocenteModificar = noDocente;
+		setTitle(noDocenteModificar == null ? "Agregar No Docente" : "Modificar No Docente");
 		setBounds(100, 100, 500, 500);
 		setLocationRelativeTo(null);
 		setResizable(false);
@@ -67,7 +73,7 @@ public class AgregarNoDocente extends JDialog {
 		panelTitulo.setLayout(new BorderLayout());
 
 
-		JLabel lblTitulo = new JLabel("AGREGAR NO DOCENTE", SwingConstants.CENTER);
+		JLabel lblTitulo = new JLabel( noDocenteModificar == null ? "AGREGAR NO DOCENTE" : "MODIFICAR NO DOCENTE", SwingConstants.CENTER);
 		lblTitulo.setBackground(SystemColor.text);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
@@ -155,7 +161,7 @@ public class AgregarNoDocente extends JDialog {
 		panelDatos.add(btnCancelar);
 
 		//agregar
-		JButton btnAgregar =new JButton("Agregar");
+		JButton btnAgregar =new JButton(noDocenteModificar == null ? "Agregar" : "Modificar");
 		btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -167,6 +173,20 @@ public class AgregarNoDocente extends JDialog {
 		btnAgregar.setBounds(221, 260, 115, 37);
 		panelDatos.add(btnAgregar);
 
+		if (noDocenteModificar != null) {
+
+			textId.setText(noDocenteModificar.getCarnetId());
+			textNombre.setText(noDocenteModificar.getNombre());
+			textDireccion.setText(noDocenteModificar.getDireccion());
+
+			textSalario.setText(
+					String.valueOf(noDocenteModificar.getSalarioBase())
+					);
+
+			comboBoxArea.setSelectedItem(noDocenteModificar.getAreaLaboral());
+
+
+		}
 
 	}
 
@@ -178,71 +198,77 @@ public class AgregarNoDocente extends JDialog {
 		String salarioTxt = textSalario.getText().trim();
 		double salario = 0;
 		AreaLaboral areaLaboral = (AreaLaboral) comboBoxArea.getSelectedItem();
-		
-		
+
+
 		if (idTexto == null || idTexto.isEmpty()){
-        	lblNumeroDeCi.setForeground(Color.RED);
+			lblNumeroDeCi.setForeground(Color.RED);
 			datoIncorrecto = true;
 		}
 		else
 			lblNumeroDeCi.setForeground(Color.BLACK);
-        
-        if (nombreTexto == null || nombreTexto.isEmpty()){
+
+		if (nombreTexto == null || nombreTexto.isEmpty()){
 			eNombre.setForeground(Color.RED);
 			datoIncorrecto = true;
 		}
 		else
 			eNombre.setForeground(Color.BLACK);
 
-        
-        if (direccion == null || direccion.isEmpty()){
+
+		if (direccion == null || direccion.isEmpty()){
 			eDireccion.setForeground(Color.RED);
 			datoIncorrecto = true;
 		}
 		else
 			eDireccion.setForeground(Color.BLACK);
-        
-        if (salarioTxt.isEmpty()) {
-		    eSalario.setForeground(Color.RED);
-		    datoIncorrecto = true;
-		} else 
-		    eSalario.setForeground(Color.BLACK);
 
-        if (areaLaboral == null ){
+		if (salarioTxt.isEmpty()) {
+			eSalario.setForeground(Color.RED);
+			datoIncorrecto = true;
+		} else 
+			eSalario.setForeground(Color.BLACK);
+
+		if (areaLaboral == null ){
 			eAreaLaboral.setForeground(Color.RED);
 			datoIncorrecto = true;
 		}
 		else
 			eAreaLaboral.setForeground(Color.BLACK);
-        
-       
+
+
 		if (datoIncorrecto)
 			JOptionPane.showMessageDialog(AgregarNoDocente.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
-		
+
 		if(!datoIncorrecto){
 			try {
-	            salario = Double.parseDouble(salarioTxt);
-	            if (salario <= 0) {
-	                throw new NumberFormatException();
-	            }
-	            eSalario.setForeground(Color.BLACK); 
-	        } catch (NumberFormatException ex) {
-	            JOptionPane.showMessageDialog(this,
-	                "El salario debe ser un número mayor a 0",
-	                "Error", JOptionPane.ERROR_MESSAGE);
-	            textSalario.requestFocusInWindow();
-	            eSalario.setForeground(Color.RED);
-	            datoIncorrecto = true;
-	        }
+				salario = Double.parseDouble(salarioTxt);
+				if (salario <= 0) {
+					throw new NumberFormatException();
+				}
+				eSalario.setForeground(Color.BLACK); 
+			} catch (NumberFormatException ex) {
+				JOptionPane.showMessageDialog(this,
+						"El salario debe ser un número mayor a 0",
+						"Error", JOptionPane.ERROR_MESSAGE);
+				textSalario.requestFocusInWindow();
+				eSalario.setForeground(Color.RED);
+				datoIncorrecto = true;
 			}
+		}
 
-		
+
 		if (!datoIncorrecto) {
 
 			try {
-				filial.addNoDocente(idTexto, nombreTexto, direccion, salario, areaLaboral);
-				JOptionPane.showMessageDialog(this, "Trabajador agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-				limpiarCampos();
+				if (noDocenteModificar == null) {
+					filial.addNoDocente(idTexto, nombreTexto, direccion, salario, areaLaboral);
+					JOptionPane.showMessageDialog(this, "Trabajador agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					limpiarCampos();
+				} else {
+					filial.modificarNoDocente(noDocenteModificar, idTexto, nombreTexto, direccion, salario, areaLaboral);
+					JOptionPane.showMessageDialog(this, "Trabajador modificado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					dispose();
+				}
 
 			} catch (IllegalArgumentException ex) {
 				JOptionPane.showMessageDialog(this, "Error al crear el trabajador: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);

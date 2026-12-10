@@ -22,6 +22,7 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
 import javax.swing.border.EmptyBorder;
+import logica.PlanificacionDocente;
 
 public class VerPlanificacion extends JPanel implements CargarTabla{
 
@@ -70,6 +71,18 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 		panel_1.add(btnAgregar);
 		
 		JButton btnModificar = new JButton("Modificar");
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				int planificacion = table.getSelectedRow();
+
+				if(planificacion != -1){
+					PlanificacionDocente p = filial.getPlanificacion(anio, planificacion);
+					CrearPlanificacionDocente dialogo = new CrearPlanificacionDocente(padre, VerPlanificacion.this, anio,p);
+					dialogo.setVisible(true);
+					
+				}
+			}
+		});
 		btnModificar.setPreferredSize(new Dimension(90, 40));
 		btnModificar.setMinimumSize(new Dimension(90, 40));
 		btnModificar.setMaximumSize(new Dimension(90, 40));

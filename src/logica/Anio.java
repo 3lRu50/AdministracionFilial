@@ -43,7 +43,7 @@ public class Anio {
 
 	public Grupo getGrupo(int grupo){
 		validacionGrupoEnRango(grupo);
-		
+
 		return grupos.get(grupo-1);
 	}
 
@@ -62,15 +62,15 @@ public class Anio {
 
 	public Estudiante getEstudiante(int grupo, int pEstudiante){
 		validacionGrupoEnRango(grupo);
-	
-		
+
+
 		return grupos.get(grupo-1).getEstudiante(pEstudiante);	
 	}
-	
+
 	public void agregarEstudiante(int grupo, String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2){
 		validacionGrupoEnRango(grupo);
-	
-		
+
+
 		if(!arrastre1.trim().isEmpty() || !arrastre2.trim().isEmpty()){
 			validarArrastre(arrastre1,arrastre2);
 		}
@@ -80,7 +80,7 @@ public class Anio {
 
 	}
 
-	
+
 	private void validarArrastre(String arr1,String arr2){
 
 		PlanEstudio plan = PlanEstudio.getInstancia(); 
@@ -162,11 +162,22 @@ public class Anio {
 		if(profesor == null || asignatura == null || grupo == null)
 			throw new IllegalArgumentException("Error. Debe ingresar todos los datos");
 
-		if(asignatura.getAnio() != anioAcademico)
+		if(asignatura.getAnio() != anioAcademico  && asignatura.getAnio() != anioAcademico - 1)
 			throw new IllegalArgumentException("Error. La asignatura no corresponde a este año");
 
-		if(grupo.getAnio() != anioAcademico)
+		if(grupo.getAnio() != anioAcademico && grupo.getAnio() != anioAcademico - 1)
 			throw new IllegalArgumentException("Error. El grupo no corresponde a este año");
+		if(asignatura.getAnio() == anioAcademico - 1){
+			if(!(grupo instanceof Arrastre)){
+				throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
+			}
+		}
+
+		if(grupo instanceof Arrastre){
+			if(!asignatura.getNombre().equals(((Arrastre)grupo).getAsignatura())){
+				throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
+			}
+		}
 
 		PlanificacionDocente plan = new PlanificacionDocente(profesor,asignatura,grupo);
 		existePlanificacion(plan);
@@ -203,6 +214,14 @@ public class Anio {
 	public ArrayList<PlanificacionDocente> getPlanificaciones(){
 		return planificaciones;
 	}
+	public PlanificacionDocente getPlanificacion(int posicion) {
+
+		if (posicion < 0 || posicion >= planificaciones.size())
+			throw new IllegalArgumentException(
+					"ERROR: la planificación no existe.");
+
+		return planificaciones.get(posicion);
+	}
 
 	public ArrayList<Grupo> getGrupos(){
 
@@ -217,19 +236,19 @@ public class Anio {
 
 	public ArrayList<Evaluacion> getEvaluacionesEstudiante(int grupo, int estudiante){
 		validacionGrupoEnRango(grupo);
-	
+
 		return grupos.get(grupo-1).getEvaluacionesEstudiante(estudiante);
 	}
 
 	public String getNombreEstudiante(int grupo, int estudiante) {
 		validacionGrupoEnRango(grupo);
-	
+
 		return grupos.get(grupo-1).getNombreEstudiante(estudiante);
 	}
 
 	public ArrayList<Estudiante> getEstudianesGrupo(int grupo) {
 		validacionGrupoEnRango(grupo);
-	
+
 		ArrayList<Estudiante> est = new ArrayList<>();
 
 		for(Estudiante e : grupos.get(grupo-1).getEstudiantes())  
@@ -240,7 +259,7 @@ public class Anio {
 
 	public void eliminarEstudiante(int grupo, int estudiante) {
 		validacionGrupoEnRango(grupo);
-		
+
 		String id = grupos.get(grupo-1).eliminarEstudiante(estudiante).getCarnetId();
 
 		for(Semestre s : semestres)
@@ -276,7 +295,7 @@ public class Anio {
 
 	public void agregarEvaluacion1raConvo(int grupo, int estudiante, int nota, String asignatura) {
 		validacionGrupoEnRango(grupo);
-	
+
 		grupos.get(grupo-1).agregarEvaluacion1raConvo(estudiante, nota, asignatura);
 	}
 
@@ -284,21 +303,21 @@ public class Anio {
 
 	public void agregarEvaluacion2daConvo(int grupo, int estudiante, int nota1, int nota2, String asignatura) {
 		validacionGrupoEnRango(grupo);
-	
+
 		grupos.get(grupo-1).agregarEvaluacion2daConvo(estudiante, nota1, nota2, asignatura);
 
 	}
 
 	public void agregarEvaluacionAbonada(int grupo, int estudiante, String asignatura) {
 		validacionGrupoEnRango(grupo);
-	
-		
+
+
 		grupos.get(grupo-1).agregarEvaluacionAbonada(estudiante, asignatura);
 	}
 
 	public void eliminarEvaluacion(int grupo, int estudiante, int evaluacion) {
 		validacionGrupoEnRango(grupo);
-	
+
 		grupos.get(grupo-1).eliminarEvaluacion(estudiante, evaluacion);
 	}
 
@@ -354,40 +373,40 @@ public class Anio {
 		semestres.get(i).cambiarAsignaturaArrastre(nombreV, nombre);
 
 	}
-		
+
 	public ArrayList<String> getNombreEstudiantes(int grupo) {
 		validacionGrupoEnRango(grupo);
-		
+
 		return grupos.get(grupo-1).getNombreEstudiantes();
 	}
 
 	public ArrayList<String> getAsignaturasAprobadas1raConvo(int grupo, int estudiante) {
 		validacionGrupoEnRango(grupo);
-		
+
 		return grupos.get(grupo-1).getAsignaturasAprobadas1raConvo(estudiante);
 	}
 
 	public ArrayList<String> getAsignaturasAprobadas2daConvo(int grupo, int estudiante) {
 		validacionGrupoEnRango(grupo);
-	
+
 		return grupos.get(grupo-1).getAsignaturasAprobadas2daConvo(estudiante);
 	}
 
 	public ArrayList<String> getAsignaturasAbonadas(int grupo, int estudiante) {
 		validacionGrupoEnRango(grupo);
-		
+
 		return grupos.get(grupo-1).getAsignaturasAbonadas(estudiante);
 	}
 
 	public ArrayList<String> getAsignaturasAEvaluar(int grupo, int estudiante, ArrayList<String> asignaturas) {
 		validacionGrupoEnRango(grupo);
-		
+
 		return grupos.get(grupo-1).getAsignaturasAEvaluar(estudiante, asignaturas);
 	}
 
 	public ArrayList<String> getAsignaturasAMundial(int grupo, int estudiante) {
 		validacionGrupoEnRango(grupo);
-		
+
 		return grupos.get(grupo-1).getAsignaturasAMundial(estudiante);
 	}
 
@@ -411,8 +430,48 @@ public class Anio {
 			throw new IllegalArgumentException("ERROR: el semestre debe ser un entero entre 1 y 2");
 	}
 
+	public void modificarPlanificacion(PlanificacionDocente planificacionModificar, Profesor profesor,Asignatura asignatura, Grupo grupo) {
+		if (planificacionModificar == null || profesor == null || asignatura == null || grupo == null) {
+			throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
+		}
 
+		if (asignatura.getAnio() != anioAcademico &&  asignatura.getAnio() != anioAcademico - 1) {
+			throw new IllegalArgumentException( "Error. La asignatura no corresponde a este año.");
+		}
 
+		if (grupo.getAnio() != anioAcademico && grupo.getAnio() != anioAcademico - 1) {
+			throw new IllegalArgumentException("Error. El grupo no corresponde a este año.");
+		}
+		if (!planificaciones.contains(planificacionModificar)) {
+			throw new IllegalArgumentException( "Error. La planificación no existe en este año.");
+		}
+
+		if(grupo instanceof Arrastre){
+			if(!asignatura.getNombre().equals(((Arrastre)grupo).getAsignatura()))
+				throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
+		}
+		if(asignatura.getAnio() == anioAcademico - 1){
+			if(!(grupo instanceof Arrastre)){
+				throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
+			}
+		}
+
+		for (PlanificacionDocente p : planificaciones) {
+			if (p != planificacionModificar && p.getAsignatura() == asignatura && p.getGrupo() == grupo && p.getProfesor() == profesor) {
+				throw new IllegalArgumentException("Error. Esta planificación ya existe.");
+			}
+		}
+
+		planificacionModificar.setProfesor(profesor);
+		planificacionModificar.setAsignatura(asignatura);
+		planificacionModificar.setGrupo(grupo);
+
+	}
+
+	public void modificarEvaluacion(int grupo, int estudiante,String asignatura, String asig, int notaF, int notaR, boolean abon) {
+		  grupos.get(grupo - 1).modificarEvaluacion( estudiante, asignatura,asig, notaF, notaR, abon);
+		
+	}
 
 }
 

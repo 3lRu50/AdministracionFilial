@@ -89,11 +89,11 @@ public class ColectivoTrabajadores {
 			CategoriaCientifica catCientifica, CategoriaDocente catDocente, String organismo, 
 			String centroLaboral, CargoConsejoDirectivo cargo){
 		if(cargoDisponible(cargo)){
-		trabajadores.add(new Profesor(id, nombre, direccion, salarioBase, catCientifica, catDocente, centroLaboral, organismo, cargo));
+			trabajadores.add(new Profesor(id, nombre, direccion, salarioBase, catCientifica, catDocente, centroLaboral, organismo, cargo));
 		}else{
 			throw new IllegalArgumentException("Error.Ese cargo ya esta ocupado en Consejo");
 		}
-			
+
 	}
 
 	public void addNoDocente(String id, String nombre, String direccion, double salarioBase, AreaLaboral areaLaboral){
@@ -147,6 +147,14 @@ public class ColectivoTrabajadores {
 
 		return pos;
 	}
+	public NoDocente getNoDocente(int enLista) {
+	    int pos = getPosNoDocente(enLista);
+
+	    if (pos == -1)
+	        throw new IllegalArgumentException("ERROR: el no docente no existe");
+
+	    return (NoDocente) trabajadores.get(pos);
+	}
 
 	public int getPosProfesor(int enLista){
 		int pos = -1;
@@ -171,6 +179,31 @@ public class ColectivoTrabajadores {
 			throw new IllegalArgumentException("ERROR: el no docente no existe");
 
 		trabajadores.remove(pos);
+	}
+
+	public void cambiarNoDocente(NoDocente noDocenteModificar, String idTexto,String nombreTexto, String direccion, double salario, AreaLaboral areaLaboral) {
+
+		int pos = -1;
+		boolean encontrado = false;
+		for(int i = 0; i < trabajadores.size() && !encontrado; i++){
+			if(noDocenteModificar.getCarnetId().equals(trabajadores.get(i).getCarnetId())){
+				 pos = i;
+				encontrado = true;
+			}
+		}
+		 new NoDocente(idTexto, nombreTexto, direccion,salario,areaLaboral);
+		
+		if(!encontrado)
+			  throw new IllegalArgumentException("El trabajador no existe.");
+		
+	NoDocente realN = (NoDocente)trabajadores.get(pos);
+		realN.setNombre(nombreTexto);
+		realN.setCarnetId(idTexto);
+		realN.setDireccion(direccion);
+		realN.setSalarioBase(salario);
+		realN.setAreaLaboral(areaLaboral);
+		
+
 	}
 
 	public String eliminarProfesor(int profe) {
@@ -245,97 +278,97 @@ public class ColectivoTrabajadores {
 
 	}
 
-	
+
 	public boolean hayDirector(){
 		boolean noHay = true;
-		
+
 		for(int i = 0; i < trabajadores.size() && noHay; i++){
 			Trabajador t = trabajadores.get(i);
-			
+
 			if(t instanceof Profesor && ((Profesor) t).isDirector())
 				noHay = false;
 		}
-		
+
 		return !noHay;
 	}
-	
+
 	public boolean haySubirectorDocente(){
 		boolean noHay = true;
-		
+
 		for(int i = 0; i < trabajadores.size() && noHay; i++){
 			Trabajador t = trabajadores.get(i);
-			
+
 			if(t instanceof Profesor && ((Profesor) t).isSubdirectorDocente())
 				noHay = false;
 		}
-		
+
 		return !noHay;
 	}
-	
+
 	public boolean haySubirectorExtensionUniv(){
 		boolean noHay = true;
-		
+
 		for(int i = 0; i < trabajadores.size() && noHay; i++){
 			Trabajador t = trabajadores.get(i);
-			
+
 			if(t instanceof Profesor && ((Profesor) t).isSubirectorExtensionUniv())
 				noHay = false;
 		}
-		
+
 		return !noHay;
 	}
-	
+
 	public boolean haySubirectorInvestigacionPosg(){
 		boolean noHay = true;
-		
+
 		for(int i = 0; i < trabajadores.size() && noHay; i++){
 			Trabajador t = trabajadores.get(i);
-			
+
 			if(t instanceof Profesor && ((Profesor) t).isSubirectorInvestigacionPosgrado())
 				noHay = false;
 		}
-		
+
 		return !noHay;
 	}
-	
+
 	public boolean hayJefeLaboratorio(){
 		boolean noHay = true;
-		
+
 		for(int i = 0; i < trabajadores.size() && noHay; i++){
 			Trabajador t = trabajadores.get(i);
-			
+
 			if(t instanceof Profesor && ((Profesor) t).isJefeLaboratorio())
 				noHay = false;
 		}
-		
+
 		return !noHay;
 	}
-	
+
 
 	public boolean cargoDisponible(CargoConsejoDirectivo cargo){
 		boolean cargoDisp = true;
-		
+
 		for(int i = 0; i < trabajadores.size() && cargoDisp; i++){
 			Trabajador t = trabajadores.get(i);
-			
+
 			if(t instanceof Profesor && ((Profesor) t).isCargo(cargo) && ((Profesor) t).getCargo() != CargoConsejoDirectivo.NINGUNO)
 				cargoDisp = false;
 		}
 		return cargoDisp;
 	}
-	
 
-	
-	
+
+
+
 	//reportes
 	public ArrayList<Trabajador> trabajadoresMayorSalario(){
 		ArrayList<Trabajador> mejorPagados = new ArrayList<>();
 		double mayorSalario = 0;
-		
+
 		for(Trabajador t : trabajadores){
 			double salario = t.calcularSalario();
-			
-			
+
+
 			if(mayorSalario == salario)
 				mejorPagados.add(t.clone());
 			else if(mayorSalario < salario){
@@ -344,9 +377,11 @@ public class ColectivoTrabajadores {
 				mejorPagados.add(t.clone());
 			}
 		}
-		
+
 		return mejorPagados;
 	}
+
+
 
 
 }
