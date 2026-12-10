@@ -68,39 +68,19 @@ public class Evaluacion {
 
 
 	public boolean isAprobadoPF() {
-		boolean si = false;
-
-		if(nota1 > 2)
-			si = true;
-
-		return si;
+		return nota1 > 2;
 	}
 
 	public boolean isAprobadoRe() {
-		boolean si = false;
-
-		if(nota2 > 2)
-			si = true;
-
-		return si;
+		return nota2 > 2;
 	}
 
 	public boolean fueSubirNotas() {
-		boolean si = false;
-
-		if(nota1 > 2 && nota2 != 0)
-			si = true;
-
-		return si;
+		return nota1 > 2 && nota2 != 0;
 	}
 
 	public boolean isMundialista() {
-		boolean si = false;
-
-		if(nota1 == 2 && nota2 == 2)
-			si = true;
-
-		return si;
+		return nota1 == 2 && nota2 == 2;
 	}
 
 	public boolean isAbonado() {
@@ -108,12 +88,7 @@ public class Evaluacion {
 	}
 
 	public boolean isAprobado() {
-		boolean si = false;
-
-		if(nota1 > 2 || nota2 > 2)
-			si = true;
-
-		return si;
+		return nota1 > 2 || nota2 > 2;
 	}
 
 
