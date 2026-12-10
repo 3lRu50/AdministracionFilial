@@ -11,9 +11,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 
-import logica.Asignatura;
 import logica.Estudiante;
-import logica.PlanEstudio;
 import util.EstudianteTableModel;
 import util.ManejadorColorSobreComponente;
 
@@ -22,7 +20,6 @@ import java.awt.GridLayout;
 
 import javax.swing.border.EmptyBorder;
 import logica.Filial;
-import logica.Estudiante;
 
 public class VerEstudiantes extends JPanel implements CargarTabla{
 
