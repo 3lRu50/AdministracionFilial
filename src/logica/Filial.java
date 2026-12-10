@@ -4,10 +4,8 @@ import java.util.ArrayList;
 
 
 
-<<<<<<< HEAD
 
-=======
->>>>>>> bb1ee2e383c89313c92087be2e806640115ab0f7
+
 import enums.AreaLaboral;
 import enums.CargoConsejoDirectivo;
 import enums.CategoriaCientifica;
@@ -192,13 +190,10 @@ public final class Filial {
 		anios.get(anio - 1).estadisicasAsignatura(e, nomAsignatura);
 
 		if(anio < 6)
-<<<<<<< HEAD
 			anios.get(anio).estadisicasAsignaturaArrastre(e,nomAsignatura,semestre - 1);
 
-=======
-			anios.get(anio).estadisicasAsignaturaArrastre(e,nomAsignatura,semestre);
 			
->>>>>>> bb1ee2e383c89313c92087be2e806640115ab0f7
+
 		return e;
 	}
 
@@ -208,7 +203,6 @@ public final class Filial {
 	        throw new IllegalArgumentException("No se ha seleccionado un estudiante.");
 
 	    validacionAnioEnRango(anio);
-	    validacionGrupoEnRango(grupo);
 
 	    String idActual = estudianteModificar.getCarnetId();
 

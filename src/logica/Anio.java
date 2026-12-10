@@ -280,15 +280,13 @@ public class Anio {
 		grupos.get(grupo-1).agregarEvaluacion1raConvo(estudiante, nota, asignatura);
 	}
 
-<<<<<<< HEAD
-	public void agregarEvaluacion2daConvo(int grupo, int estudiante, int nota1,int nota2, String asignatura) {
-		grupos.get(grupo).agregarEvaluacion2daConvo(estudiante, nota1, nota2, asignatura);
-=======
+
+
 	public void agregarEvaluacion2daConvo(int grupo, int estudiante, int nota1, int nota2, String asignatura) {
 		validacionGrupoEnRango(grupo);
 	
 		grupos.get(grupo-1).agregarEvaluacion2daConvo(estudiante, nota1, nota2, asignatura);
->>>>>>> bb1ee2e383c89313c92087be2e806640115ab0f7
+
 	}
 
 	public void agregarEvaluacionAbonada(int grupo, int estudiante, String asignatura) {
@@ -354,9 +352,7 @@ public class Anio {
 
 	public void cambiarAsignaturaArrastre(String nombreV, String nombre, int i) {
 		semestres.get(i).cambiarAsignaturaArrastre(nombreV, nombre);
-<<<<<<< HEAD
 
-=======
 	}
 		
 	public ArrayList<String> getNombreEstudiantes(int grupo) {
@@ -413,7 +409,6 @@ public class Anio {
 	public void validacionSemestreEnRango(int semestre){
 		if(!semestreEnRango(semestre))
 			throw new IllegalArgumentException("ERROR: el semestre debe ser un entero entre 1 y 2");
->>>>>>> bb1ee2e383c89313c92087be2e806640115ab0f7
 	}
 
 
