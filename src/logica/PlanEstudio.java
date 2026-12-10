@@ -70,6 +70,9 @@ public class PlanEstudio {
 	}
 
 	public Asignatura eliminarAsignatura(int asignatura) {
+		if(asignatura > asignaturas.size() || asignatura < 0)
+			throw new IllegalArgumentException("ERROR: las asignaturas deben estar entre 0 y "+ (asignaturas.size()-1));
+		
 		return asignaturas.remove(asignatura);
 	}
 	public Asignatura obtenerAsignatura(int asignatura) {

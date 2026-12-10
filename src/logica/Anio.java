@@ -267,8 +267,9 @@ public class Anio {
 	}
 
 	public void cambiarEstudiante(int grupo, String idActual, String idNuevo, String nombre, String direccion, String centro, String organismo, String arrastre1, String arrastre2) {
-
-		Grupo g = grupos.get(grupo);
+		validacionGrupoEnRango(grupo);
+		
+		Grupo g = grupos.get(grupo-1);
 		int pos = g.getPosEstudiante(idActual);
 
 		if(pos == -1)
