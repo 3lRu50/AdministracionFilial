@@ -25,12 +25,7 @@ public class Arrastre extends Grupo {
 		this.arrastre = arrastre;
 	}
 
-	public void eliminarEstudiante(String id){
-		int pos = getPosEstudiante(id);
 
-		if(pos != -1)
-			eliminarEstudiante(pos);
-	}
 	
 	
 	public void eliminarArrastreEstudiantes() {

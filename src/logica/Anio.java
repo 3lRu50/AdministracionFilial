@@ -27,9 +27,7 @@ public class Anio {
 
 	public void setAnio(int anio){
 
-		if(anio < 1 || anio > 6)
-			throw new IllegalArgumentException("Error.El año debe estar entre 1 y 6");
-
+		Filial.validacionAnioEnRango(anio);
 		this.anioAcademico = anio;
 	}
 
@@ -43,9 +41,10 @@ public class Anio {
 	}
 
 
-	public Grupo getGrupo(int i){
-
-		return grupos.get(i-1);
+	public Grupo getGrupo(int grupo){
+		validacionGrupoEnRango(grupo);
+		
+		return grupos.get(grupo-1);
 	}
 
 
@@ -62,23 +61,26 @@ public class Anio {
 	}
 
 	public Estudiante getEstudiante(int grupo, int pEstudiante){
-		return grupos.get(grupo).getEstudiante(pEstudiante);	
+		validacionGrupoEnRango(grupo);
+	
+		
+		return grupos.get(grupo-1).getEstudiante(pEstudiante);	
 	}
+	
 	public void agregarEstudiante(int grupo, String carnetId, String nombre, String direccion, String centroLaboral, String organismo, String arrastre1, String arrastre2){
-
+		validacionGrupoEnRango(grupo);
+	
+		
 		if(!arrastre1.trim().isEmpty() || !arrastre2.trim().isEmpty()){
 			validarArrastre(arrastre1,arrastre2);
 		}
 		Estudiante e = new Estudiante(carnetId,nombre,direccion,centroLaboral,organismo, arrastre1, arrastre2);
 		agregarEnArrastre(e,arrastre1,arrastre2);
-		agregarGrupo(e,grupo);
+		grupos.get(grupo-1).agregarEstudiante(e);
 
 	}
 
-	private void agregarGrupo(Estudiante e,int grupo){
-
-		grupos.get(grupo).agregarEstudiante(e);
-	}
+	
 	private void validarArrastre(String arr1,String arr2){
 
 		PlanEstudio plan = PlanEstudio.getInstancia(); 
@@ -161,8 +163,9 @@ public class Anio {
 
 	//reporte
 	public ArrayList<Arrastre> rankingArrastres(int semestre){
+		validacionSemestreEnRango(semestre);
 
-		return semestres.get(semestre).getRankingArrastres();
+		return semestres.get(semestre-1).getRankingArrastres();
 	}
 
 	private void existePlanificacion(PlanificacionDocente p){
@@ -180,8 +183,8 @@ public class Anio {
 		}
 	}
 	public void estadisicasAsignaturaArrastre(EstadisticasAsignatura e, String asignatura, int semestre){
-
-		semestres.get(semestre).estadisticasAsignaturaArrastre(e, asignatura);
+		validacionSemestreEnRango(semestre);
+		semestres.get(semestre-1).estadisticasAsignaturaArrastre(e, asignatura);
 	}
 
 	public ArrayList<PlanificacionDocente> getPlanificaciones(){
@@ -200,24 +203,32 @@ public class Anio {
 	}
 
 	public ArrayList<Evaluacion> getEvaluacionesEstudiante(int grupo, int estudiante){
-		return grupos.get(grupo).getEvaluacionesEstudiante(estudiante);
+		validacionGrupoEnRango(grupo);
+	
+		return grupos.get(grupo-1).getEvaluacionesEstudiante(estudiante);
 	}
 
 	public String getNombreEstudiante(int grupo, int estudiante) {
-		return grupos.get(grupo).getNombreEstudiante(estudiante);
+		validacionGrupoEnRango(grupo);
+	
+		return grupos.get(grupo-1).getNombreEstudiante(estudiante);
 	}
 
 	public ArrayList<Estudiante> getEstudianesGrupo(int grupo) {
+		validacionGrupoEnRango(grupo);
+	
 		ArrayList<Estudiante> est = new ArrayList<>();
 
-		for(Estudiante e : grupos.get(grupo).getEstudiantes())  
+		for(Estudiante e : grupos.get(grupo-1).getEstudiantes())  
 			est.add(e.clone());
 
 		return est;
 	}
 
 	public void eliminarEstudiante(int grupo, int estudiante) {
-		String id = grupos.get(grupo).eliminarEstudiante(estudiante).getCarnetId();
+		validacionGrupoEnRango(grupo);
+		
+		String id = grupos.get(grupo-1).eliminarEstudiante(estudiante).getCarnetId();
 
 		for(Semestre s : semestres)
 			s.eliminarEstudiante(id);
@@ -228,20 +239,28 @@ public class Anio {
 	}
 
 	public void agregarEvaluacion1raConvo(int grupo, int estudiante, int nota, String asignatura) {
-		grupos.get(grupo).agregarEvaluacion1raConvo(estudiante, nota, asignatura);
+		validacionGrupoEnRango(grupo);
+	
+		grupos.get(grupo-1).agregarEvaluacion1raConvo(estudiante, nota, asignatura);
 	}
 
-	public void agregarEvaluacion2daConvo(int grupo, int estudiante, int nota1,
-			int nota2, String asignatura) {
-		grupos.get(grupo).agregarEvaluacion2daConvo(estudiante, nota1, nota2, asignatura);
+	public void agregarEvaluacion2daConvo(int grupo, int estudiante, int nota1, int nota2, String asignatura) {
+		validacionGrupoEnRango(grupo);
+	
+		grupos.get(grupo-1).agregarEvaluacion2daConvo(estudiante, nota1, nota2, asignatura);
 	}
 
 	public void agregarEvaluacionAbonada(int grupo, int estudiante, String asignatura) {
-		grupos.get(grupo).agregarEvaluacionAbonada(estudiante, asignatura);
+		validacionGrupoEnRango(grupo);
+	
+		
+		grupos.get(grupo-1).agregarEvaluacionAbonada(estudiante, asignatura);
 	}
 
 	public void eliminarEvaluacion(int grupo, int estudiante, int evaluacion) {
-		grupos.get(grupo).eliminarEvaluacion(estudiante, evaluacion);
+		validacionGrupoEnRango(grupo);
+	
+		grupos.get(grupo-1).eliminarEvaluacion(estudiante, evaluacion);
 	}
 
 
@@ -254,7 +273,8 @@ public class Anio {
 	}
 
 	public void eliminarAsignaturaArrastre(String asignatura, int semestre){
-		semestres.get(semestre).eliminarAsignaturaArrastre(asignatura);
+		validacionSemestreEnRango(semestre);
+		semestres.get(semestre-1).eliminarAsignaturaArrastre(asignatura);
 	}
 
 	public void eliminarPlanificacionesAsignatura(String asignatura) {
@@ -267,7 +287,7 @@ public class Anio {
 	}
 
 	public void eliminarPlanificacionProfesor(String profe) {
-		for(int planificacion = 0; planificacion < planificaciones.size(); planificacion++){
+		for(int planificacion = planificaciones.size()-1; planificacion >= 0; planificacion--){
 			String profePlanificacion = planificaciones.get(planificacion).getProfesor().getNombre();
 
 			if(profePlanificacion.equalsIgnoreCase(profe))
@@ -293,7 +313,62 @@ public class Anio {
 
 	public void cambiarAsignaturaArrastre(String nombreV, String nombre, int i) {
 		semestres.get(i).cambiarAsignaturaArrastre(nombreV, nombre);
+	}
 		
+	public ArrayList<String> getNombreEstudiantes(int grupo) {
+		validacionGrupoEnRango(grupo);
+		
+		return grupos.get(grupo-1).getNombreEstudiantes();
+	}
+
+	public ArrayList<String> getAsignaturasAprobadas1raConvo(int grupo, int estudiante) {
+		validacionGrupoEnRango(grupo);
+		
+		return grupos.get(grupo-1).getAsignaturasAprobadas1raConvo(estudiante);
+	}
+
+	public ArrayList<String> getAsignaturasAprobadas2daConvo(int grupo, int estudiante) {
+		validacionGrupoEnRango(grupo);
+	
+		return grupos.get(grupo-1).getAsignaturasAprobadas2daConvo(estudiante);
+	}
+
+	public ArrayList<String> getAsignaturasAbonadas(int grupo, int estudiante) {
+		validacionGrupoEnRango(grupo);
+		
+		return grupos.get(grupo-1).getAsignaturasAbonadas(estudiante);
+	}
+
+	public ArrayList<String> getAsignaturasAEvaluar(int grupo, int estudiante, ArrayList<String> asignaturas) {
+		validacionGrupoEnRango(grupo);
+		
+		return grupos.get(grupo-1).getAsignaturasAEvaluar(estudiante, asignaturas);
+	}
+
+	public ArrayList<String> getAsignaturasAMundial(int grupo, int estudiante) {
+		validacionGrupoEnRango(grupo);
+		
+		return grupos.get(grupo-1).getAsignaturasAMundial(estudiante);
+	}
+
+
+	public static boolean grupoEnRango(int grupo){
+		return grupo >= 1 && grupo <= 4;
+	}
+
+	public void validacionGrupoEnRango(int grupo){
+		if(!grupoEnRango(grupo))
+			throw new IllegalArgumentException("ERROR: el grupo debe ser un entero entre 1 y 4");
+	}
+
+
+	public static boolean semestreEnRango(int semestre){
+		return semestre >= 1 && semestre <= 2;
+	}
+
+	public void validacionSemestreEnRango(int semestre){
+		if(!semestreEnRango(semestre))
+			throw new IllegalArgumentException("ERROR: el semestre debe ser un entero entre 1 y 2");
 	}
 
 }

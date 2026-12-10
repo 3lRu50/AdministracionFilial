@@ -28,8 +28,9 @@ public class Grupo {
 	public void agregarEstudiante(Estudiante e){
 		estudiantes.add(e);
 	}
-	public Estudiante getEstudiante(int posicion){
-		return estudiantes.get(posicion).clone();
+	public Estudiante getEstudiante(int estudiante){
+		validarPosEstudiante(estudiante);	
+		return estudiantes.get(estudiante).clone();
 	}
 	public int getAnio(){
 		return anio;
@@ -37,9 +38,7 @@ public class Grupo {
 
 	public void setAnio(int anio){
 
-		if(anio < 1 || anio > 6)
-			throw new IllegalArgumentException("Error.El año debe estar entre 1 y 6");
-
+		Filial.validacionAnioEnRango(anio);
 		this.anio = anio;
 	}
 
@@ -48,58 +47,73 @@ public class Grupo {
 	}
 
 	public ArrayList<Evaluacion> getEvaluacionesEstudiante(int estudiante) {
+		validarPosEstudiante(estudiante);
 		return estudiantes.get(estudiante).getEvaluaciones();
 	}
 
 	public String getNombreEstudiante(int estudiante) {
+		validarPosEstudiante(estudiante);
 		return estudiantes.get(estudiante).getNombre();
 	}
 
 	public void agregarEvaluacion1raConvo(int estudiante, int nota, String asignatura) {
+		validarPosEstudiante(estudiante);
+
 		estudiantes.get(estudiante).agregarEvaluacion1raConvo(asignatura, nota);
 	}
 
 	public void agregarEvaluacion2daConvo(int estudiante, int nota1, int nota2, String asignatura) {
+		validarPosEstudiante(estudiante);
+
 		estudiantes.get(estudiante).agregarEvaluacion2daConvo(asignatura, nota1, nota2);
 	}
 
 	public void agregarEvaluacionAbonada(int estudiante, String asignatura) {
+		validarPosEstudiante(estudiante);
 		estudiantes.get(estudiante).agregarEvaluacionAbonada(asignatura);
 	}
 
 	public Estudiante eliminarEstudiante(int estudiante) {
+		validarPosEstudiante(estudiante);
 		return estudiantes.remove(estudiante);
 	}
 	
+	public void eliminarEstudiante(String id){
+		int pos = getPosEstudiante(id);
+
+		if(pos != -1)
+			eliminarEstudiante(pos);
+	}
+
 	public int getPosEstudiante(String id){
 		int pos = -1;
-		
+
 		for(int i = 0; i < estudiantes.size() && pos == -1; i++)
 			if(estudiantes.get(i).carnetEs(id))
 				pos = i;
-		
+
 		return pos;
 	}
 
 	public ArrayList<Estudiante> getEstudiantes() {
 		ArrayList<Estudiante> est = new ArrayList<>();
-		
+
 		for(Estudiante e : estudiantes)
 			est.add(e.clone());
-				
+
 		return est;
 	}
-	
+
 	public void quitarArrastreEstudiantes(String asignatura) {
-		
-	    for (Estudiante e : estudiantes) {          
-	        if (asignatura.equalsIgnoreCase(e.getArrastre1()))
-	            e.setArrastre1("");
-	        if (asignatura.equalsIgnoreCase(e.getArrastre2()))
-	            e.setArrastre2("");
-	    }
+
+		for (Estudiante e : estudiantes) {          
+			if (asignatura.equalsIgnoreCase(e.getArrastre1()))
+				e.setArrastre1("");
+			if (asignatura.equalsIgnoreCase(e.getArrastre2()))
+				e.setArrastre2("");
+		}
 	}
-	
+
 	public boolean existeId(String id){
 
 		boolean encontrado = false;
@@ -112,6 +126,7 @@ public class Grupo {
 	}
 
 	public void eliminarEvaluacion(int estudiante, int evaluacion) {
+		validarPosEstudiante(estudiante);
 		estudiantes.get(estudiante).eliminarEvalucion(evaluacion);
 	}
 
@@ -119,9 +134,9 @@ public class Grupo {
 		for(Estudiante estudiante : estudiantes)
 			estudiante.eliminarEvalucion(asignatura);
 	}
-	
+
 	public void estadisticasAsignatura(EstadisticasAsignatura e, String asignatura){
-		
+
 		for(Estudiante est : estudiantes){
 			if(est.asignaturaEvaluada(asignatura)){
 				e.sumarCursaron(1);
@@ -134,7 +149,48 @@ public class Grupo {
 	public void cambiarEvaluacionesAsignatura(String nombreV, String nombre) {
 		for(Estudiante estudiante : estudiantes)
 			estudiante.cambiarEvalucion(nombreV,nombre);
+	}
+	
+	public ArrayList<String> getNombreEstudiantes() {
+		ArrayList<String> nombres = new ArrayList<>();
+
+		for(Estudiante e : estudiantes)
+			nombres.add(e.getNombre());
+
+		return nombres;
+	}
+
+	public ArrayList<String> getAsignaturasAprobadas1raConvo(int estudiante) {
+		validarPosEstudiante(estudiante);
+		return estudiantes.get(estudiante).getAsignaturasAprobadas1raConvo();
+	}
+
+	public ArrayList<String> getAsignaturasAprobadas2daConvo(int estudiante) {
+		validarPosEstudiante(estudiante);
+		return estudiantes.get(estudiante).getAsignaturasAprobadas2daConvo();
+	}
+
+	public ArrayList<String> getAsignaturasAbonadas(int estudiante) {
+		validarPosEstudiante(estudiante);
+		return estudiantes.get(estudiante).getAsignaturasAbonadas();
+	}
+
+	public ArrayList<String> getAsignaturasAEvaluar(int estudiante, ArrayList<String> asignaturas) {
+		validarPosEstudiante(estudiante);
+		return estudiantes.get(estudiante).getAsignaturasAEvaluar(asignaturas);
+	}
+
+	public ArrayList<String> getAsignaturasAMundial(int estudiante) {
+		validarPosEstudiante(estudiante);
+		return estudiantes.get(estudiante).getAsignaturasAMundial();
+	}
+
+	public void validarPosEstudiante(int estudiante){
+		if(estudiantes.size() == 0)
+			throw new IllegalArgumentException("ERROR: no hay estudiantes registrados");
 		
+		if(estudiante < 0 || estudiante >= estudiantes.size())
+			throw new IllegalArgumentException("ERROR: la posición debe estar entre 0 y " + (estudiantes.size() -1));
 	}
 
 }
