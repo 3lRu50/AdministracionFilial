@@ -197,7 +197,11 @@ public class Estudiante extends Persona {
 	}
 
 	public Estudiante clone(){
-		return  new Estudiante(getCarnetId(), getNombre(), getDireccion(), getCentroLaboral(), getOrganismo(), arrastre1, arrastre2);
+	    Estudiante copia = new Estudiante(getCarnetId(), getNombre(), getDireccion(),
+	                                      getCentroLaboral(), getOrganismo(), arrastre1, arrastre2);
+	    for(Evaluacion ev : notas)
+	        copia.notas.add(ev.clone());
+	    return copia;
 	}
 	
 	public Evaluacion getEvaluacion(int posicion) {
