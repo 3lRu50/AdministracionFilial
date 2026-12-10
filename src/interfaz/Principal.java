@@ -343,6 +343,16 @@ public class Principal extends JFrame {
 			}
 		});
 		mnEstadsticas.add(mntmSuspensosPorAsignatura);
+		
+		JMenuItem mntmRecorridoPorEstudiante = new JMenuItem("Recorrido por estudiante");
+		mntmRecorridoPorEstudiante.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				VerResultadosAcademicosEstudiante pantalla = new VerResultadosAcademicosEstudiante();
+				
+				cambiarPantalla(pantalla);
+			}
+		});
+		mnEstadsticas.add(mntmRecorridoPorEstudiante);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(0,0,0,0));
 		setContentPane(contentPane);

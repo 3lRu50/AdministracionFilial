@@ -201,9 +201,7 @@ public class Estudiante extends Persona {
 	}
 
 	public void eliminarEvalucion(int evaluacion) {
-		if(evaluacion < 0 || evaluacion > notas.size())
-			throw new IllegalArgumentException("ERROR: la evaluacion debe estar entre 0 y " + evaluacion);
-
+		validarPosEvaluacion(evaluacion);
 		notas.remove(evaluacion);
 	}
 
@@ -231,9 +229,68 @@ public class Estudiante extends Persona {
 				notas.get(nota).setAsignatura(nombre);
 				noCambiada = false;
 			}
-
 		}
 
+	}
+
+	public ArrayList<String> getAsignaturasAprobadas1raConvo() {
+		ArrayList<String> aprobadas = new ArrayList<>();
+
+		for(Evaluacion e : notas)
+			if(e.isAprobadoPF())
+				aprobadas.add(e.getAsignatura());
+
+		return aprobadas;
+	}
+
+	public ArrayList<String> getAsignaturasAprobadas2daConvo() {
+		ArrayList<String> aprobadas = new ArrayList<>();
+
+		for(Evaluacion e : notas)
+			if(e.isAprobadoRe())
+				aprobadas.add(e.getAsignatura());
+
+		return aprobadas;
+	}
+
+	public ArrayList<String> getAsignaturasAbonadas() {
+		ArrayList<String> abonadas = new ArrayList<>();
+
+		for(Evaluacion e : notas)
+			if(e.isAbonado())
+				abonadas.add(e.getAsignatura());
+
+		return abonadas;
+	}
+
+	public ArrayList<String> getAsignaturasAEvaluar(ArrayList<String> asignaturas) {
+
+		for(Evaluacion e : notas){
+			boolean borrada = false;
+
+			for(int i = 0; i < asignaturas.size() && !borrada; i++)
+				if( e.getAsignatura().equalsIgnoreCase(asignaturas.get(i)) ){
+					borrada = true;
+					asignaturas.remove(i);
+				}
+		}	
+
+		return asignaturas;
+	}
+
+	public ArrayList<String> getAsignaturasAMundial() {
+		ArrayList<String> desaprobadas = new ArrayList<>();
+
+		for(Evaluacion e : notas)
+			if(!e.isAprobado())
+				desaprobadas.add(e.getAsignatura());
+
+		return desaprobadas;
+	}
+
+	public void validarPosEvaluacion(int evaluacion){
+		if(evaluacion < 0 || evaluacion >= notas.size())
+			throw new IllegalArgumentException("ERROR: la evaluacion debe estar entre 0 y "+ (notas.size()-1));
 	}
 
 
