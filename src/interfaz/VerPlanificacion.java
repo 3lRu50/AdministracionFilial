@@ -22,7 +22,6 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
 import javax.swing.border.EmptyBorder;
-import logica.PlanificacionDocente;
 
 public class VerPlanificacion extends JPanel implements CargarTabla{
 

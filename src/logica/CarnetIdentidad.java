@@ -74,10 +74,7 @@ public final class CarnetIdentidad {
 	
 	//no sobreescribe a equals de Object
 	public boolean equals(String carnet){
-		if(carnet == null)
-			throw new IllegalArgumentException("ERROR: se trato de comparar el carnet con un objeto null");
-		
-		return carnet.equals(numero);
+		return carnet != null && carnet.equals(numero);
 	}
 	
 }
