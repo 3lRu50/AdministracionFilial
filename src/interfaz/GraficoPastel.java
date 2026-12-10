@@ -1,22 +1,20 @@
 package interfaz;
 
-import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.SystemColor;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import java.awt.BorderLayout;
-import java.util.Random;
-
 import javax.swing.SwingConstants;
+
 import java.awt.Font;
 
 public class GraficoPastel extends JPanel {
 	private static final long serialVersionUID = 1L;
 
 	private double porciento;
-	private static Random random = new Random();
 	private JLabel etiqueta;
 	
 	/**
@@ -37,14 +35,11 @@ public class GraficoPastel extends JPanel {
 	}
 	
 	@Override
-	public void paint(Graphics g) {
+	public void paintComponent(Graphics g) {
 		super.paint(g);
 		
-		int r = random.nextInt(256),
-			v = random.nextInt(256),
-			a = random.nextInt(256);
 			
-		g.setColor(new Color(r, v, a));
+		g.setColor(SystemColor.textHighlight);
 		g.fillArc(0, 0, getWidth(), getHeight(), 0, (int) (porciento * 3.6));
 	}
 
