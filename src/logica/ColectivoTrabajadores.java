@@ -86,8 +86,8 @@ public class ColectivoTrabajadores {
 
 
 	public void addProfesor(String id, String nombre, String direccion, double salarioBase, 
-			CategoriaCientifica catCientifica, CategoriaDocente catDocente, String organismo, 
-			String centroLaboral, CargoConsejoDirectivo cargo){
+			CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, 
+			String organismo, CargoConsejoDirectivo cargo){
 		if(cargoDisponible(cargo)){
 			trabajadores.add(new Profesor(id, nombre, direccion, salarioBase, catCientifica, catDocente, centroLaboral, organismo, cargo));
 		}else{
