@@ -121,6 +121,9 @@ public final class Filial {
 		return colectivoTrabajadores.getNoDocente(pos);
 	}
 
+	public Profesor getProfesor(int pos){
+		return colectivoTrabajadores.getProfesor(pos);
+	}
 
 
 
@@ -146,7 +149,7 @@ public final class Filial {
 		validacionAnioEnRango(anio);
 		return anios.get(anio-1).getPlanificaciones();
 	}
-	
+
 	public PlanificacionDocente getPlanificacion(int anio, int pos){
 		return anios.get(anio - 1).getPlanificacion(pos);
 	}
@@ -167,6 +170,7 @@ public final class Filial {
 	public ArrayList<NoDocente> getNoDocentes(){
 		return colectivoTrabajadores.getNoDocentes();
 	}
+
 
 	public ArrayList<Evaluacion> getEvaluaciones(int anio, int grupo, int estudiante){
 		validacionAnioEnRango(anio);
@@ -220,18 +224,29 @@ public final class Filial {
 
 		anios.get(anio - 1).cambiarEstudiante(grupo - 1, idActual, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
 	}
-	
+
 	public void modificarNoDocente(NoDocente noDocenteModificar,String idTexto, String nombreTexto, String direccion,double salario, AreaLaboral areaLaboral) {
 		if (noDocenteModificar == null)
 			throw new IllegalArgumentException("No se ha seleccionado un trabajador.");
-		
+
 		String idActual = noDocenteModificar.getCarnetId();
 
 		if(!idActual.equals(idTexto))
 			validacionCarnetYaRegistrado(idTexto);
-		
+
 		colectivoTrabajadores.cambiarNoDocente(noDocenteModificar,idTexto, nombreTexto,  direccion,salario, areaLaboral);
 
+	}
+	public void modificarProfesor(Profesor profesorModificar, String idTexto, String nombreTexto, String direccion, double salario, CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, String organismo, CargoConsejoDirectivo cargo) {
+		if (profesorModificar == null)
+			throw new IllegalArgumentException("No se ha seleccionado un profesor.");
+
+		String idActual = profesorModificar.getCarnetId();
+
+		if(!idActual.equals(idTexto))
+			validacionCarnetYaRegistrado(idTexto);
+
+		colectivoTrabajadores.cambiarProfesor(profesorModificar, idTexto, nombreTexto, direccion, salario, catCientifica, catDocente, centroLaboral, organismo, cargo);
 	}
 
 	public void eliminarEstudiante(int anio, int grupo, int estudiante) {
@@ -404,9 +419,9 @@ public final class Filial {
 	}
 
 	public void modificarEvaluacion(int anio, int grupo, int estudiante,String asignatura, String asig, int notaF, int notaR, boolean abon) {
-		  validacionAnioEnRango(anio);
+		validacionAnioEnRango(anio);
 
-		    anios.get(anio - 1).modificarEvaluacion( grupo, estudiante, asignatura,asig, notaF, notaR, abon);
+		anios.get(anio - 1).modificarEvaluacion( grupo, estudiante, asignatura,asig, notaF, notaR, abon);
 	}
 
 

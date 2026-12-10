@@ -170,6 +170,14 @@ public class ColectivoTrabajadores {
 
 		return pos;
 	}
+	public Profesor getProfesor(int enLista) {
+		int pos = getPosProfesor(enLista);
+
+		if (pos == -1)
+			throw new IllegalArgumentException("ERROR: el profesor no existe");
+
+		return (Profesor) trabajadores.get(pos);
+	}
 
 
 	public void eliminarNoDocente(int noDocente) {
@@ -204,6 +212,40 @@ public class ColectivoTrabajadores {
 		realN.setAreaLaboral(areaLaboral);
 		
 
+	}
+	
+	public void cambiarProfesor(Profesor profesorModificar, String idTexto, String nombreTexto, String direccion, double salario,CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, String organismo, CargoConsejoDirectivo cargo) {
+
+		int pos = -1;
+		boolean encontrado = false;
+		for(int i = 0; i < trabajadores.size() && !encontrado; i++){
+			if(trabajadores.get(i) instanceof Profesor && profesorModificar.getCarnetId().equals(trabajadores.get(i).getCarnetId())){
+				pos = i;
+				encontrado = true;
+			}
+		}
+
+		if(!encontrado)
+			throw new IllegalArgumentException("El profesor no existe.");
+
+		new Profesor(idTexto, nombreTexto, direccion, salario, catCientifica, catDocente, centroLaboral, organismo, cargo);
+		Profesor realP = (Profesor) trabajadores.get(pos);
+
+		if(cargo != CargoConsejoDirectivo.NINGUNO){
+			for(Trabajador t : trabajadores)
+				if(t != realP && t instanceof Profesor && ((Profesor) t).isCargo(cargo))
+					throw new IllegalArgumentException("Error.Ese cargo ya esta ocupado en Consejo");
+		}
+
+		realP.setNombre(nombreTexto);
+		realP.setCarnetId(idTexto);
+		realP.setDireccion(direccion);
+		realP.setSalarioBase(salario);
+		realP.setCatCientifica(catCientifica);
+		realP.setCatDocente(catDocente);
+		realP.setCentroLaboral(centroLaboral);
+		realP.setOrganismo(organismo);
+		realP.setCargo(cargo);
 	}
 
 	public String eliminarProfesor(int profe) {

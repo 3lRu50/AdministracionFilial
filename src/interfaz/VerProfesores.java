@@ -65,6 +65,17 @@ public class VerProfesores extends JPanel implements CargarTabla{
 		panel_1.add(btnAgregar);
 		
 		JButton btnModificar = new JButton("Modificar");
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				int profe = table.getSelectedRow();
+
+				if(profe != -1){
+					Profesor p = filial.getProfesor(profe);
+					AgregarProfesor dialog = new AgregarProfesor(padre, VerProfesores.this, p);
+					dialog.setVisible(true);
+				}
+			}
+		});
 		btnModificar.setPreferredSize(new Dimension(90, 40));
 		btnModificar.setMinimumSize(new Dimension(90, 40));
 		btnModificar.setMaximumSize(new Dimension(90, 40));

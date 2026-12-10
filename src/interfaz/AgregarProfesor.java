@@ -25,6 +25,7 @@ import logica.Filial;
 import enums.CargoConsejoDirectivo;
 import enums.CategoriaCientifica;
 import enums.CategoriaDocente;
+import logica.Profesor;
 
 public class AgregarProfesor extends JDialog {
 
@@ -34,6 +35,7 @@ public class AgregarProfesor extends JDialog {
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
 	private Filial filial = Filial.getInstancia();
+	private Profesor profesorModificar;
 	private JTextField textId;
 	private JTextField textNombre;
 	private JLabel eDireccion;
@@ -55,8 +57,12 @@ public class AgregarProfesor extends JDialog {
 
 
 	public AgregarProfesor(Principal principal, final CargarTabla panel) {
+		this(principal, panel, null);
+	}
+	public AgregarProfesor(Principal principal, final CargarTabla panel, Profesor profesor) {
 		super(principal,true);
-		setTitle("Agregar Profesor");
+		profesorModificar = profesor;
+		setTitle(profesorModificar == null ? "Agregar Profesor" : "Modificar Profesor");
 		setBounds(100, 100, 500, 535);
 		setLocationRelativeTo(null);
 		setResizable(false);
@@ -77,7 +83,7 @@ public class AgregarProfesor extends JDialog {
 		panelTitulo.setLayout(new BorderLayout());
 
 
-		JLabel lblTitulo = new JLabel("AGREGAR PROFESOR", SwingConstants.CENTER);
+		JLabel lblTitulo = new JLabel(profesorModificar == null ? "AGREGAR PROFESOR" : "MODIFICAR PROFESOR", SwingConstants.CENTER);
 		lblTitulo.setBackground(SystemColor.text);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
@@ -218,7 +224,7 @@ public class AgregarProfesor extends JDialog {
 		panelDatos.add(btnCancelar);
 
 		//agregar
-		JButton btnAgregar = new JButton("Agregar");
+		JButton btnAgregar = new JButton(profesorModificar == null ? "Agregar" : "Modificar");
 		btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -229,8 +235,18 @@ public class AgregarProfesor extends JDialog {
 		btnAgregar.setToolTipText("agregar");
 		btnAgregar.setBounds(215, 358, 115, 37);
 		panelDatos.add(btnAgregar);
-
-
+		
+		if (profesorModificar != null) {
+			textId.setText(profesorModificar.getCarnetId());
+			textNombre.setText(profesorModificar.getNombre());
+			textDireccion.setText(profesorModificar.getDireccion());
+			textSalario.setText(String.valueOf(profesorModificar.getSalarioBase()));
+			comboCientifica.setSelectedItem(profesorModificar.getCatCientifica());
+			comboDocente.setSelectedItem(profesorModificar.getCatDocente());
+			comboConsejo.setSelectedItem(profesorModificar.getCargo());
+			textCentro.setText(profesorModificar.getCentroLaboral());
+			textOrganismo.setText(profesorModificar.getOrganismo());
+		}
 
 	}
 
@@ -330,9 +346,15 @@ public class AgregarProfesor extends JDialog {
 		if (!datoIncorrecto) {
 
 			try {
+				if (profesorModificar == null) {
 				filial.addProfesor(idTexto, nombreTexto, direccion, salario, categoriaCientifica, categoriaDocente, centro, organismo,cargo);
 				JOptionPane.showMessageDialog(this, "Profesor agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
 				limpiarCampos();
+				} else {
+					filial.modificarProfesor(profesorModificar, idTexto, nombreTexto, direccion, salario, categoriaCientifica, categoriaDocente, centro, organismo, cargo);
+					JOptionPane.showMessageDialog(this, "Profesor modificado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					dispose();
+				}
 
 			} catch (IllegalArgumentException ex) {
 				JOptionPane.showMessageDialog(this, "Error al crear el profesor: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
