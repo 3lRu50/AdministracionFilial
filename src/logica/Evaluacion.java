@@ -134,7 +134,7 @@ public class Evaluacion {
 		        this.abonado = true;
 
 		    } else if (notaR == 0) {
-		        validacionNotaEnRango(nota1, "nota final", 3, MAX_NOTA);
+		        validacionNotaEnRango(notaF, "nota final", 3, MAX_NOTA);
 
 		        this.asignatura = asig;
 		        this.nota1 = notaF;
