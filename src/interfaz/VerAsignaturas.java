@@ -1,6 +1,7 @@
 package interfaz;
 
 import javax.swing.JPanel;
+
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.JScrollPane;
@@ -13,6 +14,7 @@ import javax.swing.JButton;
 import javax.swing.border.EmptyBorder;
 
 import logica.Asignatura;
+import logica.PlanEstudio;
 
 import java.awt.Font;
 import java.awt.event.ActionListener;
@@ -31,7 +33,7 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 	private JTable table;
 	private AsignaturaTableModel modelo;
 	private Font fuente;
-	
+
 
 	/**
 	 * Create the panel.
@@ -49,69 +51,82 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
 		modelo = new AsignaturaTableModel();
-		
+
 		JPanel panel = new JPanel();
 		add(panel, BorderLayout.CENTER);
 		panel.setLayout(new BorderLayout(0, 0));
-		
+
 		JPanel panel_1 = new JPanel();
 		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
 		panel.add(panel_1, BorderLayout.NORTH);
-				panel_1.setLayout(new GridLayout(0, 3, 150, 0));
-		
-				JButton btnAgregar = new JButton("Agregar");
-				panel_1.add(btnAgregar);
-				btnAgregar.setPreferredSize(new Dimension(90, 40));
-				btnAgregar.setMinimumSize(new Dimension(90, 40));
-				btnAgregar.setMaximumSize(new Dimension(90, 40));
-				btnAgregar.setFont(fuente);
-				
-				JButton btnModificar = new JButton("Modificar");
-				panel_1.add(btnModificar);
-				btnModificar.setFont(fuente);
-				
-				JButton btnEliminar = new JButton("Eliminar");
-				panel_1.add(btnEliminar);
-				btnEliminar.setFont(fuente);
-				btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
-				btnEliminar.addActionListener(new ActionListener() {
-					public void actionPerformed(ActionEvent e) {
-						int asignatura = table.getSelectedRow();
+		panel_1.setLayout(new GridLayout(0, 3, 150, 0));
 
-						if(asignatura != -1){
-							
-							filial.eliminarAsignatura(asignatura);
-							modelo.deleteAsignatura(asignatura);
-							
-						}
-					}
-				});
-				
-				//btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
-				
-				btnAgregar.addActionListener(new ActionListener() {
-					public void actionPerformed(ActionEvent e) {
-						AgregarAsignatura dialogo = new AgregarAsignatura(padre, VerAsignaturas.this);
-						dialogo.setVisible(true);
-					}
-				});
-		
+		JButton btnAgregar = new JButton("Agregar");
+		panel_1.add(btnAgregar);
+		btnAgregar.setPreferredSize(new Dimension(90, 40));
+		btnAgregar.setMinimumSize(new Dimension(90, 40));
+		btnAgregar.setMaximumSize(new Dimension(90, 40));
+		btnAgregar.setFont(fuente);
+
+		JButton btnModificar = new JButton("Modificar");
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				int index = table.getSelectedRow();
+				if(index != -1){
+					Asignatura a = PlanEstudio.getInstancia().obtenerAsignaturaIndex(index);
+					AgregarAsignatura dialog = new AgregarAsignatura(padre, VerAsignaturas.this, a);
+					dialog.setVisible(true);
+
+
+				}
+
+			}
+		});
+		panel_1.add(btnModificar);
+		btnModificar.setFont(fuente);
+
+		JButton btnEliminar = new JButton("Eliminar");
+		panel_1.add(btnEliminar);
+		btnEliminar.setFont(fuente);
+		btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
+		btnEliminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int asignatura = table.getSelectedRow();
+
+				if(asignatura != -1){
+
+					filial.eliminarAsignatura(asignatura);
+					modelo.deleteAsignatura(asignatura);
+
+				}
+			}
+		});
+
+		//btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
+
+		btnAgregar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				AgregarAsignatura dialogo = new AgregarAsignatura(padre, VerAsignaturas.this);
+				dialogo.setVisible(true);
+			}
+		});
+
 		JScrollPane scrollPane = new JScrollPane();
 		panel.add(scrollPane);
 		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
-		
+
 		table = new JTable();
 		table.setModel(modelo);
 		table.setBorder(new EmptyBorder(30, 30, 30, 30));
 		scrollPane.setViewportView(table);
-		
+
 		cargarTabla();
 	}
-	
+
 	@Override
 	public void cargarTabla(){
 		modelo.setRowCount(0);
-		
+
 		for(Asignatura asig : filial.getAsignaturas())
 			modelo.addAsignatura(asig.getNombre(), asig.getAnio() +"", asig.getSemestre()+"", asig.getHorasLect()+"");
 	}

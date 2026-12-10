@@ -41,4 +41,8 @@ public class PlanificacionDocente {
 		this.grupo = grupo;
 	}
 	
+	public void cambiarPlanificacionAsignatura(String nombre){
+		asignatura.setNombre(nombre);
+	}
+	
 }

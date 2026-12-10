@@ -27,14 +27,14 @@ public class PlanEstudio {
 	}
 	public ArrayList<Asignatura> getAsignaturas(){
 		ArrayList<Asignatura> asignaturas = new ArrayList<>();
-		
+
 		for(Asignatura a : this.asignaturas)
 			asignaturas.add(a.clone());
-		
+
 		return asignaturas;
 	}
-	
-	
+
+
 	public String getNombre(){
 
 		return nombre;
@@ -75,20 +75,44 @@ public class PlanEstudio {
 	public Asignatura obtenerAsignatura(int asignatura) {
 		return asignaturas.get(asignatura);
 	}
-	
+
 	public ArrayList<String> getAsignaturasAnio(int anio){
-		
-		 ArrayList<String> nombres = new  ArrayList<String> ();
-		 
-		 for(Asignatura a : asignaturas){
-			 if(a.getAnio() == anio)
-				 nombres.add(a.getNombre());
-		 }
-		 
-		 return nombres;
+
+		ArrayList<String> nombres = new  ArrayList<String> ();
+
+		for(Asignatura a : asignaturas){
+			if(a.getAnio() == anio)
+				nombres.add(a.getNombre());
+		}
+
+		return nombres;
 	}
 
 	public boolean hayAsignaturas() {
 		return asignaturas.size() > 0;
+	}
+
+	public void modificarAsignatura(Asignatura asignaturaModificar,String nombre2, int anio, int semestre, int horas) {
+
+		if (asignaturaModificar == null)
+			throw new IllegalArgumentException("No se ha seleccionado una asignatura.");
+
+		if (!asignaturas.contains(asignaturaModificar))
+			throw new IllegalArgumentException("La asignatura no existe en el plan.");
+
+		Asignatura nueva = new Asignatura(nombre2, anio, semestre, horas);
+		for (Asignatura a : asignaturas) {
+			if (a != asignaturaModificar && a.equals(nueva)) {
+				throw new IllegalArgumentException("Ya existe una asignatura con esos datos.");
+			}
+		}
+		asignaturaModificar.setNombre(nombre2);
+		asignaturaModificar.setAnio(anio);
+		asignaturaModificar.setSemestre(semestre);
+		asignaturaModificar.setHorasLect(horas);
+
+	}
+	public Asignatura obtenerAsignaturaIndex(int asignatura) {
+	    return asignaturas.get(asignatura);
 	}
 }

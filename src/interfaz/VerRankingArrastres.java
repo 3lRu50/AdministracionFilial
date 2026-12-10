@@ -77,7 +77,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		panel_1.add(panel_2);
 
 		// ComboBox de año
-		JLabel lblAnio = new JLabel("Año académico:");
+		JLabel lblAnio = new JLabel("A\u00F1o:");
 		lblAnio.setPreferredSize(new Dimension(90, 40));
 		lblAnio.setMinimumSize(new Dimension(90, 40));
 		lblAnio.setMaximumSize(new Dimension(90, 40));

@@ -37,6 +37,11 @@ public class Evaluacion {
 		abonado = true;
 		nota1 = 5;
 	}
+	
+	public void setAsignatura(String asignatura){
+		Persona.stringValido("asignatura", asignatura);
+		this.asignatura = asignatura;
+	}
 
 
 

@@ -223,6 +223,34 @@ public final class Filial {
 
 		anios.get(anio-1).eliminarEstudiante(grupo-1, estudiante);
 	}
+	
+	public void modificarAsignatura(Asignatura asignaturaModificar,String nombre,int anio,int semestre,int horas){
+		
+		String nombreV = asignaturaModificar.getNombre();
+		int anioV = asignaturaModificar.getAnio();
+		int semestreV = asignaturaModificar.getSemestre();
+		
+		planEstudio.modificarAsignatura(asignaturaModificar, nombre, anio, semestre, horas);
+		
+		if(!nombreV.equals(nombre)){
+			anios.get(anioV - 1).cambiarEvaluacionAsignatura(nombreV,nombre);
+			anios.get(anioV - 1).cambiarPlanificacionesAsignatura(nombreV, nombre);
+			
+			if(anioV < 6)
+				anios.get(anioV).cambiarAsignaturaArrastre(nombreV, nombre, semestreV - 1);
+		}
+		 if(anioV != anio){
+			anios.get(anioV-1).eliminarEvaluacionesAsignatura(nombreV);
+			anios.get(anioV-1).eliminarPlanificacionesAsignatura(nombreV);
+
+
+			if(anioV < 6)
+				anios.get(anioV).eliminarAsignaturaArrastre(nombreV, semestreV - 1);
+		}else if(semestreV != semestre){
+			if(anioV < 6)
+				anios.get(anioV).eliminarAsignaturaArrastre(nombreV, semestreV - 1);
+		}
+	}
 
 	public void eliminarAsignatura(int posAsignatura) {
 		Asignatura asignatura = planEstudio.eliminarAsignatura(posAsignatura);

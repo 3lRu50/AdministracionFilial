@@ -21,7 +21,9 @@ import java.awt.SystemColor;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 
+import logica.Filial;
 import logica.PlanEstudio;
+import logica.Asignatura;
 
 
 
@@ -39,6 +41,7 @@ public class AgregarAsignatura extends JDialog {
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
 	private PlanEstudio plan = PlanEstudio.getInstancia();
+	private Asignatura asignaturaModificar;
 	private JTextField textHoras;
 	private JComboBox<String> comboBoxSemestre;
 	private JComboBox<String> comboBoxAnios;
@@ -52,11 +55,16 @@ public class AgregarAsignatura extends JDialog {
 	private JLabel lblSemestre;
 	private JLabel lblHoras;
 
-	
+
 
 	public AgregarAsignatura(Principal principal, final CargarTabla panel) {
+		this(principal, panel, null);
+	}
+
+	public AgregarAsignatura(Principal principal, final CargarTabla panel, Asignatura asignatura) {
 		super(principal,true);
-		setTitle("Agregar Asignatura");
+		this.asignaturaModificar = asignatura;
+		setTitle(asignaturaModificar == null ? "Agregar Asignatura" : "Modificar Asignatura");
 		setBounds(100, 100, 500, 500);
 		setResizable(false);
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
@@ -77,7 +85,7 @@ public class AgregarAsignatura extends JDialog {
 		panelTitulo.setLayout(new BorderLayout());
 
 
-		JLabel lblTitulo = new JLabel("AGREGAR ASIGNATURA", SwingConstants.CENTER);
+		JLabel lblTitulo = new JLabel(asignaturaModificar == null ? "AGREGAR ASIGNATURA" : "MODIFICAR ASIGNATURA", SwingConstants.CENTER);
 		lblTitulo.setBackground(SystemColor.text);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
@@ -177,7 +185,7 @@ public class AgregarAsignatura extends JDialog {
 		panelDatos.add(btnCancelar);
 
 		//agregar
-		JButton btnAgregar = new JButton("Agregar");
+		JButton btnAgregar = new JButton(asignaturaModificar == null ? "Agregar" : "Modificar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarAsignatura();
@@ -188,6 +196,19 @@ public class AgregarAsignatura extends JDialog {
 		btnAgregar.setBounds(216, 213, 115, 37);
 		panelDatos.add(btnAgregar);
 
+		if (asignaturaModificar != null) {
+
+			textNombre.setText(asignaturaModificar.getNombre());
+
+			comboBoxAnios.setSelectedItem(
+					String.valueOf(asignaturaModificar.getAnio()));
+
+			comboBoxSemestre.setSelectedItem(
+					String.valueOf(asignaturaModificar.getSemestre()));
+
+			textHoras.setText(
+					String.valueOf(asignaturaModificar.getHorasLect()));
+		}
 
 	}
 
@@ -221,40 +242,46 @@ public class AgregarAsignatura extends JDialog {
 		}
 		else
 			lblSemestre.setForeground(Color.BLACK);
-		
+
 		if (horasTxt.isEmpty()) {
-		    lblHoras.setForeground(Color.RED);
-		    datoIncorrecto = true;
+			lblHoras.setForeground(Color.RED);
+			datoIncorrecto = true;
 		} else 
-		    lblHoras.setForeground(Color.BLACK);
-		
+			lblHoras.setForeground(Color.BLACK);
+
 		if (datoIncorrecto)
 			JOptionPane.showMessageDialog(AgregarAsignatura.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
 		if(!datoIncorrecto){
-		try {
-            horas = Integer.parseInt(horasTxt);
-            if (horas <= 0) {
-                throw new NumberFormatException();
-            }
-        } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this,
-                "Las horas deben ser un número mayor a 0",
-                "Error", JOptionPane.ERROR_MESSAGE);
-            textHoras.requestFocusInWindow();
-            lblHoras.setForeground(Color.RED);
-            datoIncorrecto = true;
-        }
+			try {
+				horas = Integer.parseInt(horasTxt);
+				if (horas <= 0) {
+					throw new NumberFormatException();
+				}
+			} catch (NumberFormatException ex) {
+				JOptionPane.showMessageDialog(this,
+						"Las horas deben ser un número mayor a 0",
+						"Error", JOptionPane.ERROR_MESSAGE);
+				textHoras.requestFocusInWindow();
+				lblHoras.setForeground(Color.RED);
+				datoIncorrecto = true;
+			}
 		}
-		
+
 
 
 		if(!datoIncorrecto){
 
 			try {
-				plan.agregarAsignatura(nombre, anio, semestre, horas);
-				JOptionPane.showMessageDialog(this, "Asignatura agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-				limpiarCampos();
-				
+
+				if (asignaturaModificar == null) {
+					plan.agregarAsignatura(nombre, anio, semestre, horas);
+					JOptionPane.showMessageDialog(this, "Asignatura agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					limpiarCampos();
+				} else {
+					Filial.getInstancia().modificarAsignatura(asignaturaModificar, nombre, anio, semestre, horas);
+					JOptionPane.showMessageDialog(this, "Asignatura modificada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					dispose();
+				}
 
 			} catch (IllegalArgumentException ex) {
 				JOptionPane.showMessageDialog(this, "Error al crear la Asignatura: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class Estudiante extends Persona {
 	private ArrayList<Evaluacion> notas = new ArrayList<>();
 	private CentroLaboral centro;
-	
+
 	private String arrastre1;
 	private String arrastre2;
 
@@ -34,12 +34,12 @@ public class Estudiante extends Persona {
 		return centro.getCentroLaboral(); 
 	}
 
-	
 
 
-	
 
-	
+
+
+
 	//agregarEvaluaciones
 	public final void agregarEvaluacion2daConvo(String asignatura, int pruebaFinal, int revalorizacion){
 		validacionExisteAsignatura(asignatura);
@@ -135,7 +135,7 @@ public class Estudiante extends Persona {
 
 		return mundiales;
 	}
-	
+
 	public final boolean asignaturaAprobada(String asignatura){
 		boolean detener = false;
 		boolean aprobada = false;
@@ -150,7 +150,7 @@ public class Estudiante extends Persona {
 		return aprobada;
 	}
 
-	
+
 
 	public final String getArrastre1() {
 		return arrastre1;
@@ -176,22 +176,22 @@ public class Estudiante extends Persona {
 
 
 	public ArrayList<String> getArrastres(){
-		
+
 		ArrayList<String> arrastres = new ArrayList<String>();
 		if(arrastre1 != null)
 			arrastres.add(arrastre1);
 		if(arrastre2 != null)
 			arrastres.add(arrastre2);
-		
+
 		return arrastres;
 	}
 
 	public ArrayList<Evaluacion> getEvaluaciones() {
 		ArrayList<Evaluacion> n = new ArrayList<>();
-		
+
 		for(Evaluacion e : notas)
 			n.add(e.clone());
-			
+
 		return n;
 
 	}
@@ -203,24 +203,39 @@ public class Estudiante extends Persona {
 	public void eliminarEvalucion(int evaluacion) {
 		if(evaluacion < 0 || evaluacion > notas.size())
 			throw new IllegalArgumentException("ERROR: la evaluacion debe estar entre 0 y " + evaluacion);
-		
+
 		notas.remove(evaluacion);
 	}
 
 	public void eliminarEvalucion(String asignatura) {
 		boolean noEliminada = true;
-		
+
 		for(int nota = 0; nota < notas.size() && noEliminada; nota++){
 			String asignaturaNota = notas.get(nota).getAsignatura();
-			
+
 			if(asignaturaNota.equalsIgnoreCase(asignatura)){
 				notas.remove(nota);
 				noEliminada = false;
 			}
-				
+
 		}
 	}
-	
+
+	public void cambiarEvalucion(String nombreV, String nombre) {
+		boolean noCambiada = true;
+
+		for(int nota = 0; nota < notas.size() && noCambiada; nota++){
+			String asignaturaNota = notas.get(nota).getAsignatura();
+
+			if(asignaturaNota.equalsIgnoreCase(nombreV)){
+				notas.get(nota).setAsignatura(nombre);
+				noCambiada = false;
+			}
+
+		}
+
+	}
+
 
 }
 

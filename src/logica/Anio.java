@@ -1,6 +1,7 @@
 package logica;
 
 import java.util.ArrayList;
+
 import logica.EstadisticasAsignatura;
 
 public class Anio {
@@ -273,7 +274,27 @@ public class Anio {
 				planificaciones.remove(planificacion);
 		}
 	}
+	//efectos colaterales de cambiar asignatura
+	public void cambiarEvaluacionAsignatura(String nombreV, String nombre) {
+		for(Grupo grupo : grupos)
+			grupo.cambiarEvaluacionesAsignatura(nombreV, nombre);
 
+	}
+
+	public void cambiarPlanificacionesAsignatura(String nombreV, String nombre) {
+		for (int planificacion = planificaciones.size() - 1; planificacion >= 0; planificacion--) {
+			String asigPlanificacion = planificaciones.get(planificacion).getAsignatura().getNombre();
+
+			if(asigPlanificacion.equalsIgnoreCase(nombreV))
+				planificaciones.get(planificacion).cambiarPlanificacionAsignatura(nombre);
+
+		}
+	}
+
+	public void cambiarAsignaturaArrastre(String nombreV, String nombre, int i) {
+		semestres.get(i).cambiarAsignaturaArrastre(nombreV, nombre);
+		
+	}
 
 }
 

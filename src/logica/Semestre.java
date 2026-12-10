@@ -148,4 +148,20 @@ public class Semestre {
 			}
 		}
 	}
+
+
+	public void cambiarAsignaturaArrastre(String nombreV, String nombre) {
+		
+		boolean noCambiado = true;
+
+		for(int grupo = 0; grupo < gruposArrastre.size() && noCambiado; grupo++){
+			String asignaturaGrupo = gruposArrastre.get(grupo).getAsignatura();
+
+			if(asignaturaGrupo.equalsIgnoreCase(nombreV)){
+				gruposArrastre.get(grupo).setAsignatura(nombre);
+				noCambiado = false;
+			}
+	}
+
+	}
 }
