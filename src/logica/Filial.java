@@ -277,10 +277,10 @@ public final class Filial {
 
 
 			if(anioV < 6)
-				anios.get(anioV).eliminarAsignaturaArrastre(nombreV, semestreV - 1);
+				anios.get(anioV).eliminarAsignaturaArrastre(nombreV, semestreV);
 		}else if(semestreV != semestre){
 			if(anioV < 6)
-				anios.get(anioV).eliminarAsignaturaArrastre(nombreV, semestreV - 1);
+				anios.get(anioV).eliminarAsignaturaArrastre(nombreV, semestreV);
 		}
 	}
 
