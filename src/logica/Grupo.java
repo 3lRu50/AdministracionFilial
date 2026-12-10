@@ -31,6 +31,9 @@ public class Grupo {
 	public Estudiante getEstudiante(int posicion){
 		return estudiantes.get(posicion).clone();
 	}
+	public Estudiante getEstudianteReal(int posicion){
+		return estudiantes.get(posicion);
+	}
 	public int getAnio(){
 		return anio;
 	}
@@ -136,5 +139,20 @@ public class Grupo {
 			estudiante.cambiarEvalucion(nombreV,nombre);
 		
 	}
+
+	public void modificarEstudiante(int posicion, String idTexto, String nombreTexto, String direccion, String centro, String organismo, String arrastre1, String arrastre2) {
+
+	    Estudiante e = estudiantes.get(posicion);
+
+	    e.setNombre(nombreTexto);
+	    e.setCarnetId(idTexto);
+	    e.setDireccion(direccion);
+	    e.setCentroLaboral(centro);
+	    e.setOrganismo(organismo);
+	    e.setArrastre1(arrastre1);
+	    e.setArrastre2(arrastre2);
+	}
+		
+	
 
 }

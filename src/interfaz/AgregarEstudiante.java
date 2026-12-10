@@ -20,16 +20,18 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 
 import logica.Filial;
+import logica.Estudiante;
 
 
 public class AgregarEstudiante extends JDialog {
-	
+
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
 	private Filial filial = Filial.getInstancia();
+	private Estudiante estudianteModificar;
 	private int anio;
 	private int grupo;
 	private JTextField textId;
@@ -45,234 +47,259 @@ public class AgregarEstudiante extends JDialog {
 	private JLabel eCentro;
 	private JLabel eOrganismo;
 	private JLabel eArrastres;
-	
 
-	
 
-	public AgregarEstudiante(Principal principal, final CargarTabla panel, int a, int grp) {
+	public AgregarEstudiante(Principal principal, final CargarTabla panel,int a, int grp) {
+
+		this(principal, panel, a, grp, null);
+	}
+
+	public AgregarEstudiante(Principal principal, final CargarTabla panel, int a, int grp, Estudiante estudiante) {
 
 		super(principal, true);
 		anio = a;
 		grupo = grp;
-		setTitle("Agregar Estudiante");
-        setBounds(100, 100, 500, 500);
-        setLocationRelativeTo(null);
-        setResizable(false);
-        getContentPane().setBackground(UIManager.getColor("textHighlightText"));
-        
-        
-     // Configuración del panel principal
-        contentPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
-        getContentPane().add(contentPanel, BorderLayout.CENTER);
-        contentPanel.setBackground(SystemColor.menu);
-        contentPanel.setLayout(null);
-        
-        
-     // Panel de título
-        JPanel panelTitulo = new JPanel();
-        panelTitulo.setBounds(0, 0, 500, 50);
-        panelTitulo.setBackground(SystemColor.textHighlight);
-        panelTitulo.setLayout(new BorderLayout());
-       
+		estudianteModificar = estudiante;
+		setTitle(estudianteModificar == null ? "Agregar Estudiante" : "Modificar Estudiante");
+		setBounds(100, 100, 500, 500);
+		setLocationRelativeTo(null);
+		setResizable(false);
+		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
 
-        JLabel lblTitulo = new JLabel("AGREGAR ESTUDIANTE", SwingConstants.CENTER);
-        lblTitulo.setBackground(SystemColor.text);
-        lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
-        panelTitulo.add(lblTitulo, BorderLayout.CENTER);
-        contentPanel.add(panelTitulo);
-        
-     // Panel de Estudiante
-        JPanel panelDatos = new JPanel();
-        panelDatos.setBounds(34, 72, 420, 375);
-        panelDatos.setBackground(SystemColor.text);
-        panelDatos.setBorder(BorderFactory.createTitledBorder(
-                null, "Estudiante", TitledBorder.LEFT, TitledBorder.TOP,
-                new Font("Arial", Font.BOLD, 14)));
-        panelDatos.setLayout(null);
-        contentPanel.add(panelDatos);
-        
-        // Campo CI
-        lblNumeroDeCi = new JLabel("Carnet de identidad:");
-        lblNumeroDeCi.setFont(new Font("Arial", Font.PLAIN, 18));
-        lblNumeroDeCi.setBounds(20, 30, 167, 20);
-        panelDatos.add(lblNumeroDeCi);
 
-        textId = new JTextField();
-        textId.setBounds(197, 29, 199, 25);
-        textId.setFont(new Font("Arial", Font.PLAIN, 12));
-        panelDatos.add(textId);
-        
-        //nombre
-        eNombre = new JLabel("Nombre:");
-        eNombre.setFont(new Font("Arial", Font.PLAIN, 18));
-        eNombre.setBounds(20, 82, 73, 20);
-        panelDatos.add(eNombre);
+		// Configuración del panel principal
+		contentPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
+		getContentPane().add(contentPanel, BorderLayout.CENTER);
+		contentPanel.setBackground(SystemColor.menu);
+		contentPanel.setLayout(null);
 
-        textNombre = new JTextField();
-        textNombre.setBounds(103, 81, 293, 25);
-        textNombre.setFont(new Font("Arial", Font.PLAIN, 12));
-        panelDatos.add(textNombre);
-        
-        //direccion
-        eDireccion = new JLabel("Dirección:");
-        eDireccion.setFont(new Font("Arial", Font.PLAIN, 18));
-        eDireccion.setBounds(20, 128, 102, 20);
-        panelDatos.add(eDireccion);
 
-        textDireccion = new JTextField();
-        textDireccion .setBounds(103, 127, 293, 25);
-        textDireccion .setFont(new Font("Arial", Font.PLAIN, 12));
-        panelDatos.add(textDireccion );
-        
-        //centro laboral
-        eCentro = new JLabel("Centro Laboral:");
-        eCentro.setFont(new Font("Arial", Font.PLAIN, 18));
-        eCentro.setBounds(20, 173, 132, 20);
-        panelDatos.add(eCentro);
-        
-        textCentro = new JTextField();
-        textCentro .setBounds(20, 204, 167, 25);
-        textCentro .setFont(new Font("Arial", Font.PLAIN, 12));
-        panelDatos.add(textCentro);
-        
-        //organismo
-        eOrganismo = new JLabel("Organismo:");
-        eOrganismo.setFont(new Font("Arial", Font.PLAIN, 18));
-        eOrganismo.setBounds(213, 173, 132, 20);
-        panelDatos.add(eOrganismo);
-        
-        textOrganismo = new JTextField();
-        textOrganismo .setBounds(213, 206, 167, 25);
-        textOrganismo .setFont(new Font("Arial", Font.PLAIN, 12));
-        panelDatos.add(textOrganismo);
-        
-       
-        //Arrastres
-        eArrastres = new JLabel("Arrastres:");
-        eArrastres.setFont(new Font("Arial", Font.PLAIN, 18));
-        eArrastres.setBounds(20, 252, 132, 20);
-        panelDatos.add(eArrastres);
-        
-        textSemestre1 = new JTextField();
-        textSemestre1.setToolTipText("asignatura arrastre");
-        textSemestre1.setFont(new Font("Arial", Font.PLAIN, 12));
-        textSemestre1.setBounds(20, 279, 167, 25);
-        panelDatos.add(textSemestre1);
-        
-        textSemestre2 = new JTextField();
-        textSemestre2.setToolTipText("asignatura arrastre");
-        textSemestre2.setFont(new Font("Arial", Font.PLAIN, 12));
-        textSemestre2.setBounds(213, 279, 167, 25);
-        panelDatos.add(textSemestre2);
-        
-        //cancelar
-        JButton btnCancelar = new JButton("Cancelar");
-        btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
-        btnCancelar.addActionListener(new ActionListener() {
-        	public void actionPerformed(ActionEvent arg0) {
-        		dispose();
-        	}
-        });
-        btnCancelar.setToolTipText("cancelar");
-        btnCancelar.setBounds(72, 315, 115, 37);
-        panelDatos.add(btnCancelar);
-        
-        //agregar
-        JButton btnAgregar = new JButton("Agregar");
-        btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
-        btnAgregar.addActionListener(new ActionListener() {
-        	public void actionPerformed(ActionEvent arg0) {
-        		agregarEstudiante();
-        		panel.cargarTabla();
-        	}
-        });
-        btnAgregar.setToolTipText("agregar");
-        btnAgregar.setBounds(213, 315, 115, 37);
-        panelDatos.add(btnAgregar);
+		// Panel de título
+		JPanel panelTitulo = new JPanel();
+		panelTitulo.setBounds(0, 0, 500, 50);
+		panelTitulo.setBackground(SystemColor.textHighlight);
+		panelTitulo.setLayout(new BorderLayout());
 
-        
+
+		JLabel lblTitulo = new JLabel( estudianteModificar == null ? "AGREGAR ESTUDIANTE" : "MODIFICAR ESTUDIANTE", SwingConstants.CENTER);
+		lblTitulo.setBackground(SystemColor.text);
+		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
+		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
+		contentPanel.add(panelTitulo);
+
+		// Panel de Estudiante
+		JPanel panelDatos = new JPanel();
+		panelDatos.setBounds(34, 72, 420, 375);
+		panelDatos.setBackground(SystemColor.text);
+		panelDatos.setBorder(BorderFactory.createTitledBorder(
+				null, "Estudiante", TitledBorder.LEFT, TitledBorder.TOP,
+				new Font("Arial", Font.BOLD, 14)));
+		panelDatos.setLayout(null);
+		contentPanel.add(panelDatos);
+
+		// Campo CI
+		lblNumeroDeCi = new JLabel("Carnet de identidad:");
+		lblNumeroDeCi.setFont(new Font("Arial", Font.PLAIN, 18));
+		lblNumeroDeCi.setBounds(20, 30, 167, 20);
+		panelDatos.add(lblNumeroDeCi);
+
+		textId = new JTextField();
+		textId.setBounds(197, 29, 199, 25);
+		textId.setFont(new Font("Arial", Font.PLAIN, 12));
+		panelDatos.add(textId);
+
+		//nombre
+		eNombre = new JLabel("Nombre:");
+		eNombre.setFont(new Font("Arial", Font.PLAIN, 18));
+		eNombre.setBounds(20, 82, 73, 20);
+		panelDatos.add(eNombre);
+
+		textNombre = new JTextField();
+		textNombre.setBounds(103, 81, 293, 25);
+		textNombre.setFont(new Font("Arial", Font.PLAIN, 12));
+		panelDatos.add(textNombre);
+
+		//direccion
+		eDireccion = new JLabel("Dirección:");
+		eDireccion.setFont(new Font("Arial", Font.PLAIN, 18));
+		eDireccion.setBounds(20, 128, 102, 20);
+		panelDatos.add(eDireccion);
+
+		textDireccion = new JTextField();
+		textDireccion .setBounds(103, 127, 293, 25);
+		textDireccion .setFont(new Font("Arial", Font.PLAIN, 12));
+		panelDatos.add(textDireccion );
+
+		//centro laboral
+		eCentro = new JLabel("Centro Laboral:");
+		eCentro.setFont(new Font("Arial", Font.PLAIN, 18));
+		eCentro.setBounds(20, 173, 132, 20);
+		panelDatos.add(eCentro);
+
+		textCentro = new JTextField();
+		textCentro .setBounds(20, 204, 167, 25);
+		textCentro .setFont(new Font("Arial", Font.PLAIN, 12));
+		panelDatos.add(textCentro);
+
+		//organismo
+		eOrganismo = new JLabel("Organismo:");
+		eOrganismo.setFont(new Font("Arial", Font.PLAIN, 18));
+		eOrganismo.setBounds(213, 173, 132, 20);
+		panelDatos.add(eOrganismo);
+
+		textOrganismo = new JTextField();
+		textOrganismo .setBounds(213, 206, 167, 25);
+		textOrganismo .setFont(new Font("Arial", Font.PLAIN, 12));
+		panelDatos.add(textOrganismo);
+
+
+		//Arrastres
+		eArrastres = new JLabel("Arrastres:");
+		eArrastres.setFont(new Font("Arial", Font.PLAIN, 18));
+		eArrastres.setBounds(20, 252, 132, 20);
+		panelDatos.add(eArrastres);
+
+		textSemestre1 = new JTextField();
+		textSemestre1.setToolTipText("asignatura arrastre");
+		textSemestre1.setFont(new Font("Arial", Font.PLAIN, 12));
+		textSemestre1.setBounds(20, 279, 167, 25);
+		panelDatos.add(textSemestre1);
+
+		textSemestre2 = new JTextField();
+		textSemestre2.setToolTipText("asignatura arrastre");
+		textSemestre2.setFont(new Font("Arial", Font.PLAIN, 12));
+		textSemestre2.setBounds(213, 279, 167, 25);
+		panelDatos.add(textSemestre2);
+
+		//cancelar
+		JButton btnCancelar = new JButton("Cancelar");
+		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				dispose();
+			}
+		});
+		btnCancelar.setToolTipText("cancelar");
+		btnCancelar.setBounds(72, 315, 115, 37);
+		panelDatos.add(btnCancelar);
+
+		//agregar
+		JButton btnAgregar = new JButton(  estudianteModificar == null ? "Agregar" : "Modificar");
+		btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnAgregar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				agregarEstudiante();
+				panel.cargarTabla();
+			}
+		});
+		btnAgregar.setToolTipText("agregar");
+		btnAgregar.setBounds(213, 315, 115, 37);
+		panelDatos.add(btnAgregar);
+
+
+		if (estudianteModificar != null) {
+		    textId.setText(estudianteModificar.getCarnetId());
+		    textNombre.setText(estudianteModificar.getNombre());
+		    textDireccion.setText(estudianteModificar.getDireccion());
+		    textCentro.setText(estudianteModificar.getCentroLaboral());
+		    textOrganismo.setText(estudianteModificar.getOrganismo());
+
+		    if(estudianteModificar.getArrastre1() != null || !estudianteModificar.getArrastre1().trim().isEmpty()){
+		    	textSemestre1.setText(estudianteModificar.getArrastre1());
+		    }
+		    if(estudianteModificar.getArrastre2() != null || !estudianteModificar.getArrastre2().trim().isEmpty()){
+		    	textSemestre2.setText(estudianteModificar.getArrastre2());
+		    }
+		}
 		
-	}
-	
 
-    private void agregarEstudiante() {
-        boolean datoIncorrecto = false;
-        String idTexto = textId.getText().trim();
-        String nombreTexto = textNombre.getText().trim();
-        String direccion = textDireccion.getText().trim();
-        String centro = textCentro.getText().trim();
-        String organismo = textOrganismo.getText().trim();
-        String arrastre1 = textSemestre1.getText().trim();
-        String arrastre2 = textSemestre2.getText().trim();
-        
-        if (idTexto == null || idTexto.isEmpty()){
-        	lblNumeroDeCi.setForeground(Color.RED);
+	}
+
+
+	private void agregarEstudiante() {
+		boolean datoIncorrecto = false;
+		String idTexto = textId.getText().trim();
+		String nombreTexto = textNombre.getText().trim();
+		String direccion = textDireccion.getText().trim();
+		String centro = textCentro.getText().trim();
+		String organismo = textOrganismo.getText().trim();
+		String arrastre1 = textSemestre1.getText().trim();
+		String arrastre2 = textSemestre2.getText().trim();
+
+		if (idTexto == null || idTexto.isEmpty()){
+			lblNumeroDeCi.setForeground(Color.RED);
 			datoIncorrecto = true;
 		}
 		else
 			lblNumeroDeCi.setForeground(Color.BLACK);
-        
-        if (nombreTexto == null || nombreTexto.isEmpty()){
+
+		if (nombreTexto == null || nombreTexto.isEmpty()){
 			eNombre.setForeground(Color.RED);
 			datoIncorrecto = true;
 		}
 		else
 			eNombre.setForeground(Color.BLACK);
 
-        
-        if (direccion == null || direccion.isEmpty()){
+
+		if (direccion == null || direccion.isEmpty()){
 			eDireccion.setForeground(Color.RED);
 			datoIncorrecto = true;
 		}
 		else
 			eDireccion.setForeground(Color.BLACK);
 
-        
-        if (centro == null || centro.isEmpty()){
+
+		if (centro == null || centro.isEmpty()){
 			eCentro.setForeground(Color.RED);
 			datoIncorrecto = true;
 		}
 		else
 			eCentro.setForeground(Color.BLACK);
-        
-        
-        if (organismo == null || organismo.isEmpty()){
+
+
+		if (organismo == null || organismo.isEmpty()){
 			eOrganismo.setForeground(Color.RED);
 			datoIncorrecto = true;
 		}
 		else
 			eOrganismo.setForeground(Color.BLACK);
-        
-        
+
+
 		if (datoIncorrecto)
 			JOptionPane.showMessageDialog(AgregarEstudiante.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
-		
-		
 
-       
-        if (!datoIncorrecto) {
 
-            try {
-              filial.addEstudiante(anio,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
-              JOptionPane.showMessageDialog(this, "Estudiante agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-              limpiarCampos();
 
-            } catch (IllegalArgumentException ex) {
-                JOptionPane.showMessageDialog(this, "Error al crear el estudiante: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            }
-        }
-    }
-        
 
-    private void limpiarCampos() {
-        textId.setText("");
-        textNombre.setText("");
-       textDireccion.setText("");
-       textCentro.setText("");
-       textOrganismo.setText("");
-       textSemestre1.setText("");
-       textSemestre2.setText("");
-       
-    }
+		if (!datoIncorrecto) {
+
+			try {
+				 if (estudianteModificar == null) {
+				filial.addEstudiante(anio,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
+				JOptionPane.showMessageDialog(this, "Estudiante agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+				limpiarCampos();
+				 }else{
+					 filial.modificarEstudiante(estudianteModificar,anio ,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
+			            JOptionPane.showMessageDialog(this,"Estudiante modificado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+			            dispose();
+				 }
+
+			} catch (IllegalArgumentException ex) {
+				JOptionPane.showMessageDialog(this, "Error al crear el estudiante: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+			}
+		}
+	}
+
+
+	private void limpiarCampos() {
+		textId.setText("");
+		textNombre.setText("");
+		textDireccion.setText("");
+		textCentro.setText("");
+		textOrganismo.setText("");
+		textSemestre1.setText("");
+		textSemestre2.setText("");
+
+	}
 }
 

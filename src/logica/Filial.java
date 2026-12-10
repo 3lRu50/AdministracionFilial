@@ -3,6 +3,8 @@ package logica;
 import java.util.ArrayList;
 
 
+
+
 import enums.AreaLaboral;
 import enums.CargoConsejoDirectivo;
 import enums.CategoriaCientifica;
@@ -203,19 +205,36 @@ public final class Filial {
 	}
 
 	public EstadisticasAsignatura estadisticaAsignatura(int posAsig){
-		
+
 		EstadisticasAsignatura e = new EstadisticasAsignatura();
 		Asignatura asignatura = planEstudio.obtenerAsignatura(posAsig);
 		String nomAsignatura = asignatura.getNombre();
 		int semestre = asignatura.getSemestre();
 		int anio = asignatura.getAnio();
 		anios.get(anio - 1).estadisicasAsignatura(e, nomAsignatura);
-		
+
 		if(anio < 6)
 			anios.get(anio).estadisicasAsignaturaArrastre(e,nomAsignatura,semestre - 1);
-			
+
 		return e;
 	}
+
+	public void modificarEstudiante(Estudiante estudianteModificar, int anio, int grupo, String idTexto,String nombreTexto, String direccion, String centro, String organismo, String arrastre1, String arrastre2) {
+
+	    if (estudianteModificar == null)
+	        throw new IllegalArgumentException("No se ha seleccionado un estudiante.");
+
+	    validacionAnioEnRango(anio);
+	    validacionGrupoEnRango(grupo);
+
+	    String idActual = estudianteModificar.getCarnetId();
+
+	    if(!idActual.equals(idTexto))
+	        validacionCarnetYaRegistrado(idTexto);
+
+	    anios.get(anio - 1).cambiarEstudiante(grupo - 1, idActual, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
+	}
+
 
 	public void eliminarEstudiante(int anio, int grupo, int estudiante) {
 		validacionAnioEnRango(anio);
@@ -223,23 +242,23 @@ public final class Filial {
 
 		anios.get(anio-1).eliminarEstudiante(grupo-1, estudiante);
 	}
-	
+
 	public void modificarAsignatura(Asignatura asignaturaModificar,String nombre,int anio,int semestre,int horas){
-		
+
 		String nombreV = asignaturaModificar.getNombre();
 		int anioV = asignaturaModificar.getAnio();
 		int semestreV = asignaturaModificar.getSemestre();
-		
+
 		planEstudio.modificarAsignatura(asignaturaModificar, nombre, anio, semestre, horas);
-		
+
 		if(!nombreV.equals(nombre)){
 			anios.get(anioV - 1).cambiarEvaluacionAsignatura(nombreV,nombre);
 			anios.get(anioV - 1).cambiarPlanificacionesAsignatura(nombreV, nombre);
-			
+
 			if(anioV < 6)
 				anios.get(anioV).cambiarAsignaturaArrastre(nombreV, nombre, semestreV - 1);
 		}
-		 if(anioV != anio){
+		if(anioV != anio){
 			anios.get(anioV-1).eliminarEvaluacionesAsignatura(nombreV);
 			anios.get(anioV-1).eliminarPlanificacionesAsignatura(nombreV);
 
@@ -340,5 +359,6 @@ public final class Filial {
 
 		anios.get(anio-1).eliminarEvaluacion(grupo-1, estudiante, evaluacion);
 	}
+
 
 }

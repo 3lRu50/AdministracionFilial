@@ -10,7 +10,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+
+import logica.Asignatura;
 import logica.Estudiante;
+import logica.PlanEstudio;
 import util.EstudianteTableModel;
 import util.ManejadorColorSobreComponente;
 
@@ -18,6 +21,8 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
 import javax.swing.border.EmptyBorder;
+import logica.Filial;
+import logica.Estudiante;
 
 public class VerEstudiantes extends JPanel implements CargarTabla{
 
@@ -115,6 +120,13 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 		});
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				int index = table.getSelectedRow();
+				if(index != -1){
+					Estudiante est = Filial.getInstancia().getEstudiante(anio, grupo, index);
+					AgregarEstudiante dialog = new AgregarEstudiante(padre, VerEstudiantes.this, anio, grupo,est);
+					dialog.setVisible(true);
+				}
+
 			}
 		});
 		btnAgregar.addActionListener(new ActionListener() {

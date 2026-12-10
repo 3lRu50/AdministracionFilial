@@ -126,10 +126,23 @@ public class Anio {
 		if(!arr2.trim().isEmpty()){
 			semestres.get(plan.getSemestre(arr2) - 1).agregarEstudianteArrastres(e, arr2);
 		}
-	}		
+	}	
 
 
 
+	private void eliminarDeArrastre(String arr1, String arr2, String id) {
+
+		PlanEstudio plan = PlanEstudio.getInstancia();
+
+		if (!arr1.trim().isEmpty()) {
+			semestres.get(plan.getSemestre(arr1) - 1).eliminarEstudiante(id);
+		}
+
+		if (!arr2.trim().isEmpty()) {
+			semestres.get(plan.getSemestre(arr2) - 1).eliminarEstudiante(id);
+		}
+
+	}
 
 	public boolean existeId(String id){
 
@@ -223,6 +236,29 @@ public class Anio {
 			s.eliminarEstudiante(id);
 	}
 
+	public void cambiarEstudiante(int grupo, String idActual, String idNuevo, String nombre, String direccion, String centro, String organismo, String arrastre1, String arrastre2) {
+
+		Grupo g = grupos.get(grupo);
+		int pos = g.getPosEstudiante(idActual);
+
+		if(pos == -1)
+			throw new IllegalArgumentException("ERROR: el estudiante no existe en este grupo");
+
+		if(anioAcademico == 1 && (!arrastre1.trim().isEmpty() || !arrastre2.trim().isEmpty()))
+			throw new IllegalArgumentException("Primer año no tiene arrastres");
+
+		validarArrastre(arrastre1, arrastre2);
+		new Estudiante(idNuevo, nombre, direccion, centro, organismo, arrastre1, arrastre2); 
+
+		Estudiante real = g.getEstudianteReal(pos);
+
+		eliminarDeArrastre(real.getArrastre1(), real.getArrastre2(), idActual);
+
+		g.modificarEstudiante(pos, idNuevo, nombre, direccion, centro, organismo, arrastre1, arrastre2);
+
+		agregarEnArrastre(real, arrastre1, arrastre2);
+	}
+
 	public void eliminarPlanificacion(int planificacion) {
 		planificaciones.remove(planificacion);
 	}
@@ -231,8 +267,7 @@ public class Anio {
 		grupos.get(grupo).agregarEvaluacion1raConvo(estudiante, nota, asignatura);
 	}
 
-	public void agregarEvaluacion2daConvo(int grupo, int estudiante, int nota1,
-			int nota2, String asignatura) {
+	public void agregarEvaluacion2daConvo(int grupo, int estudiante, int nota1,int nota2, String asignatura) {
 		grupos.get(grupo).agregarEvaluacion2daConvo(estudiante, nota1, nota2, asignatura);
 	}
 
@@ -293,8 +328,11 @@ public class Anio {
 
 	public void cambiarAsignaturaArrastre(String nombreV, String nombre, int i) {
 		semestres.get(i).cambiarAsignaturaArrastre(nombreV, nombre);
-		
+
 	}
+
+
+
 
 }
 
