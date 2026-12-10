@@ -190,7 +190,7 @@ public final class Filial {
 		anios.get(anio - 1).estadisicasAsignatura(e, nomAsignatura);
 
 		if(anio < 6)
-			anios.get(anio).estadisicasAsignaturaArrastre(e,nomAsignatura,semestre - 1);
+			anios.get(anio).estadisicasAsignaturaArrastre(e,nomAsignatura,semestre);
 
 			
 
