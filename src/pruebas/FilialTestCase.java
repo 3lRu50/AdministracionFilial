@@ -31,7 +31,6 @@ public class FilialTestCase {
     @Before
     public void setUp() throws Exception {
         resetearFilial();
-        resetearInicializar();
 
         plan = PlanEstudio.getInstancia();
         limpiarPlan();
@@ -46,7 +45,6 @@ public class FilialTestCase {
     public void tearDown() throws Exception {
         limpiarPlan();
         resetearFilial();
-        resetearInicializar();
     }
 
     private void resetearFilial() throws Exception {
@@ -55,11 +53,6 @@ public class FilialTestCase {
         f.set(null, null);
     }
 
-    private void resetearInicializar() throws Exception {
-        Field f = logica.Inicializar.class.getDeclaredField("datosPruebaCargados");
-        f.setAccessible(true);
-        f.set(null, false);
-    }
 
     private void limpiarPlan() {
         while (plan.hayAsignaturas())
