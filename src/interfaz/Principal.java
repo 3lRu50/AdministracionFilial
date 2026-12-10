@@ -54,15 +54,6 @@ public class Principal extends JFrame {
 		});
 		mnSistema.add(mntmPrincipio);
 
-		JMenuItem mntmInicializar = new JMenuItem("Inicializar");
-		mntmInicializar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				Inicializar.inicializar();
-				actualizar();
-			}
-		});
-		mnSistema.add(mntmInicializar);
-
 		JMenuItem mntmSalir = new JMenuItem("Salir");
 		mntmSalir.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
