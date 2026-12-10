@@ -178,9 +178,9 @@ public class Estudiante extends Persona {
 	public ArrayList<String> getArrastres(){
 
 		ArrayList<String> arrastres = new ArrayList<String>();
-		if(arrastre1 != null)
+		if(arrastre1 != null && !arrastre1.isEmpty())
 			arrastres.add(arrastre1);
-		if(arrastre2 != null)
+		if(arrastre2 != null && !arrastre2.isEmpty())
 			arrastres.add(arrastre2);
 
 		return arrastres;

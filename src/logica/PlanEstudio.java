@@ -62,7 +62,7 @@ public class PlanEstudio {
 		int i;
 		if(nombre != null){
 			for(i = 0; i < asignaturas.size() && a == null; i++){
-				if(nombre.equals(asignaturas.get(i).getNombre()))
+				if(nombre.equalsIgnoreCase(asignaturas.get(i).getNombre()))
 					a = asignaturas.get(i);
 			}
 		}

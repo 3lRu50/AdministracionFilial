@@ -8,7 +8,6 @@ public abstract class Trabajador extends Persona {
 		setSalarioBase(salarioBase);
 	}
 
-	//deberia usar BigDecimal como dice el deitel?
 	public final void setSalarioBase(double salarioBase) {
 		if(salarioBase <= 0)
 			throw new IllegalArgumentException("ERROR: el salario de un trabajador debe ser positivo ("+ salarioBase +")");

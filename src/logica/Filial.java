@@ -49,7 +49,7 @@ public final class Filial {
 	public void addProfesor(String carnetId, String nombre, String direccion, double salarioBase, CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, String organismo, CargoConsejoDirectivo cargo){
 		validacionCarnetYaRegistrado(carnetId);
 
-		colectivoTrabajadores.addProfesor(carnetId, nombre, direccion, salarioBase, catCientifica, catDocente, organismo, centroLaboral, cargo);
+		colectivoTrabajadores.addProfesor(carnetId, nombre, direccion, salarioBase, catCientifica, catDocente, centroLaboral, organismo, cargo);
 	}
 
 	public void addNoDocente(String carnetId, String nombre, String direccion, double salarioBase, AreaLaboral areaLaboral){
