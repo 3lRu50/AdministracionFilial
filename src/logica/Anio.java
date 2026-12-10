@@ -469,7 +469,9 @@ public class Anio {
 	}
 
 	public void modificarEvaluacion(int grupo, int estudiante,String asignatura, String asig, int notaF, int notaR, boolean abon) {
-		  grupos.get(grupo - 1).modificarEvaluacion( estudiante, asignatura,asig, notaF, notaR, abon);
+		validacionGrupoEnRango(grupo);  
+		
+		grupos.get(grupo - 1).modificarEvaluacion( estudiante, asignatura,asig, notaF, notaR, abon);
 		
 	}
 
