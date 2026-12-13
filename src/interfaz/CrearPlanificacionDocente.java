@@ -126,32 +126,7 @@ public class CrearPlanificacionDocente extends JDialog {
 		comboProfesores.setSelectedIndex(-1);
 		panelDatos.add(comboProfesores);
 
-		comboProfesores.setRenderer(new DefaultListCellRenderer() {
-
-
-
-			/**
-			 * 
-			 */
-			private static final long serialVersionUID = 1L;
-
-			@Override
-			public Component getListCellRendererComponent(
-					JList<?> list, Object value, int index,
-					boolean isSelected, boolean cellHasFocus) {
-
-				super.getListCellRendererComponent(
-						list, value, index, isSelected, cellHasFocus);
-
-				if (value instanceof Profesor) {
-					Profesor p = (Profesor) value;
-					setText(p.getNombre());
-				}
-
-				return this;
-			}
-		});
-
+		
 
 		comboGrupo = new JComboBox<>();
 		comboGrupo.setBounds(20, 121, 218, 20);
@@ -159,31 +134,6 @@ public class CrearPlanificacionDocente extends JDialog {
 		comboGrupo.setSelectedIndex(-1);
 		panelDatos.add(comboGrupo);
 
-		comboGrupo.setRenderer(new DefaultListCellRenderer() {
-
-
-
-			/**
-			 * 
-			 */
-			private static final long serialVersionUID = 1L;
-
-			@Override
-			public Component getListCellRendererComponent(
-					JList<?> list, Object value, int index,
-					boolean isSelected, boolean cellHasFocus) {
-
-				super.getListCellRendererComponent(
-						list, value, index, isSelected, cellHasFocus);
-
-				if (value instanceof Grupo) {
-					Grupo g = (Grupo) value;
-					setText(g.getId());
-				}
-
-				return this;
-			}
-		});
 
 
 		comboAsignatura = new JComboBox<>();
@@ -192,31 +142,6 @@ public class CrearPlanificacionDocente extends JDialog {
 		comboAsignatura.setSelectedIndex(-1);
 		panelDatos.add(comboAsignatura);
 
-		comboAsignatura.setRenderer(new DefaultListCellRenderer() {
-
-
-
-			/**
-			 * 
-			 */
-			private static final long serialVersionUID = 1L;
-
-			@Override
-			public Component getListCellRendererComponent(
-					JList<?> list, Object value, int index,
-					boolean isSelected, boolean cellHasFocus) {
-
-				super.getListCellRendererComponent(
-						list, value, index, isSelected, cellHasFocus);
-
-				if (value instanceof Asignatura) {
-					Asignatura a = (Asignatura) value;
-					setText(a.getNombre());
-				}
-
-				return this;
-			}
-		});
 
 
 		//cancelar
@@ -244,14 +169,11 @@ public class CrearPlanificacionDocente extends JDialog {
 
 		if (planificacionModificar != null) {
 
-			comboProfesores.setSelectedItem(
-					planificacionModificar.getProfesor());
+			comboProfesores.setSelectedItem(planificacionModificar.getProfesor());
 
-			comboGrupo.setSelectedItem(
-					planificacionModificar.getGrupo());
+			comboGrupo.setSelectedItem(planificacionModificar.getGrupo());
 
-			comboAsignatura.setSelectedItem(
-					planificacionModificar.getAsignatura());
+			comboAsignatura.setSelectedItem(planificacionModificar.getAsignatura());
 		}
 	} 
 

@@ -168,6 +168,7 @@ public class IniciarSesion extends JFrame {
 			JOptionPane.showMessageDialog(null, 
 					"Bienvenido al sistema de gestión de la Filial de Ciencias Técnicas", 
 					"Ingreso Exitoso", JOptionPane.INFORMATION_MESSAGE);
+			dispose();
 			abrirAplicacion();
 
 		} 
