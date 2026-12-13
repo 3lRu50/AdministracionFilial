@@ -45,6 +45,9 @@ public class AgregarNoDocente extends JDialog {
 	private JLabel eSalario;
 	private JLabel eAreaLaboral;
 
+	/**
+	 * @wbp.parser.constructor
+	 */
 	public AgregarNoDocente(Principal principal, final CargarTabla panel) {
 		this(principal, panel, null);
 	}

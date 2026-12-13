@@ -214,6 +214,9 @@ public class Grupo {
 		estudiantes.get(estudiante).modificarEvaluacion(asignatura, asig,notaF, notaR, abon);
 	}
 		
-	
+	@Override
+	public String toString(){
+		return this.id;
+	}	
 
 }

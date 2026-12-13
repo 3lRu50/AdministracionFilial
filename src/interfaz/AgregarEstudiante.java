@@ -9,6 +9,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -19,8 +20,10 @@ import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 
+import logica.Asignatura;
 import logica.Filial;
 import logica.Estudiante;
+import logica.PlanEstudio;
 
 
 public class AgregarEstudiante extends JDialog {
@@ -39,8 +42,8 @@ public class AgregarEstudiante extends JDialog {
 	private JTextField textDireccion;
 	private JTextField textOrganismo;
 	private JTextField textCentro;
-	private JTextField textSemestre1;
-	private JTextField textSemestre2;
+	private JComboBox<String> comboArrastre1;
+	private JComboBox<String> comboArrastre2;
 	private JLabel lblNumeroDeCi;
 	private JLabel eNombre;
 	private JLabel eDireccion;
@@ -49,6 +52,9 @@ public class AgregarEstudiante extends JDialog {
 	private JLabel eArrastres;
 
 
+	/**
+	 * @wbp.parser.constructor
+	 */
 	public AgregarEstudiante(Principal principal, final CargarTabla panel,int a, int grp) {
 
 		this(principal, panel, a, grp, null);
@@ -159,18 +165,21 @@ public class AgregarEstudiante extends JDialog {
 		eArrastres.setBounds(20, 252, 132, 20);
 		panelDatos.add(eArrastres);
 
-		textSemestre1 = new JTextField();
-		textSemestre1.setToolTipText("asignatura arrastre");
-		textSemestre1.setFont(new Font("Arial", Font.PLAIN, 12));
-		textSemestre1.setBounds(20, 279, 167, 25);
-		panelDatos.add(textSemestre1);
+		comboArrastre1 = new JComboBox<>();
+		comboArrastre1.setToolTipText("Semestre 1");
+		comboArrastre1.setBounds(20, 279, 158, 25);
+		panelDatos.add(comboArrastre1);
 
-		textSemestre2 = new JTextField();
-		textSemestre2.setToolTipText("asignatura arrastre");
-		textSemestre2.setFont(new Font("Arial", Font.PLAIN, 12));
-		textSemestre2.setBounds(213, 279, 167, 25);
-		panelDatos.add(textSemestre2);
+		comboArrastre2 = new JComboBox<>();
+		comboArrastre2.setToolTipText("Semestre 2");
+		comboArrastre2.setBounds(213, 279, 158, 25);
+		panelDatos.add(comboArrastre2);
 
+
+
+		llenarComboArrastre();
+		comboArrastre1.setSelectedIndex(-1);
+		comboArrastre2.setSelectedIndex(-1);
 		//cancelar
 		JButton btnCancelar = new JButton("Cancelar");
 		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -198,20 +207,21 @@ public class AgregarEstudiante extends JDialog {
 
 
 		if (estudianteModificar != null) {
-		    textId.setText(estudianteModificar.getCarnetId());
-		    textNombre.setText(estudianteModificar.getNombre());
-		    textDireccion.setText(estudianteModificar.getDireccion());
-		    textCentro.setText(estudianteModificar.getCentroLaboral());
-		    textOrganismo.setText(estudianteModificar.getOrganismo());
+			textId.setText(estudianteModificar.getCarnetId());
+			textNombre.setText(estudianteModificar.getNombre());
+			textDireccion.setText(estudianteModificar.getDireccion());
+			textCentro.setText(estudianteModificar.getCentroLaboral());
+			textOrganismo.setText(estudianteModificar.getOrganismo());
 
-		    if(estudianteModificar.getArrastre1() != null || !estudianteModificar.getArrastre1().trim().isEmpty()){
-		    	textSemestre1.setText(estudianteModificar.getArrastre1());
-		    }
-		    if(estudianteModificar.getArrastre2() != null || !estudianteModificar.getArrastre2().trim().isEmpty()){
-		    	textSemestre2.setText(estudianteModificar.getArrastre2());
-		    }
+			if(estudianteModificar.getArrastre1() != null && !estudianteModificar.getArrastre1().trim().isEmpty()){
+				comboArrastre1.setSelectedItem(estudianteModificar.getArrastre1());
+
+			}
+			if(estudianteModificar.getArrastre2() != null && !estudianteModificar.getArrastre2().trim().isEmpty()){
+				comboArrastre2.setSelectedItem(estudianteModificar.getArrastre2());
+			}
 		}
-		
+
 
 	}
 
@@ -223,8 +233,8 @@ public class AgregarEstudiante extends JDialog {
 		String direccion = textDireccion.getText().trim();
 		String centro = textCentro.getText().trim();
 		String organismo = textOrganismo.getText().trim();
-		String arrastre1 = textSemestre1.getText().trim();
-		String arrastre2 = textSemestre2.getText().trim();
+		String arrastre1 =(String) comboArrastre1.getSelectedItem();
+		String arrastre2 = (String) comboArrastre2.getSelectedItem();
 
 		if (idTexto == null || idTexto.isEmpty()){
 			lblNumeroDeCi.setForeground(Color.RED);
@@ -274,15 +284,15 @@ public class AgregarEstudiante extends JDialog {
 		if (!datoIncorrecto) {
 
 			try {
-				 if (estudianteModificar == null) {
-				filial.addEstudiante(anio,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
-				JOptionPane.showMessageDialog(this, "Estudiante agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-				limpiarCampos();
-				 }else{
-					 filial.modificarEstudiante(estudianteModificar,anio ,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
-			            JOptionPane.showMessageDialog(this,"Estudiante modificado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-			            dispose();
-				 }
+				if (estudianteModificar == null) {
+					filial.addEstudiante(anio,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
+					JOptionPane.showMessageDialog(this, "Estudiante agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					limpiarCampos();
+				}else{
+					filial.modificarEstudiante(estudianteModificar,anio ,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
+					JOptionPane.showMessageDialog(this,"Estudiante modificado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					dispose();
+				}
 
 			} catch (IllegalArgumentException ex) {
 				JOptionPane.showMessageDialog(this, "Error al crear el estudiante: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -297,9 +307,29 @@ public class AgregarEstudiante extends JDialog {
 		textDireccion.setText("");
 		textCentro.setText("");
 		textOrganismo.setText("");
-		textSemestre1.setText("");
-		textSemestre2.setText("");
+		comboArrastre1.setSelectedIndex(-1);
+		comboArrastre2.setSelectedIndex(-1);
 
+	}
+
+	private void llenarComboArrastre(){
+
+		if(anio != 1){
+			PlanEstudio plan = PlanEstudio.getInstancia();
+
+			int anioAnterior = anio - 1;
+
+			for (Asignatura a : plan.getAsignaturas()) {
+
+				if(a.getAnio() == anioAnterior){
+					if (a.getSemestre() == 1) {
+						comboArrastre1.addItem(a.getNombre());
+					}else if(a.getSemestre() == 2){
+						comboArrastre2.addItem(a.getNombre());
+					}
+				}
+			}
+		}
 	}
 }
 

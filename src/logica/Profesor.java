@@ -145,5 +145,9 @@ public class Profesor extends Trabajador {
 	public Profesor clone(){
 		return new Profesor(getCarnetId(), getNombre(), getDireccion(), getSalarioBase(), catCientifica, catDocente, getCentroLaboral(), getOrganismo(), cargo);
 	}
+	@Override
+	public String toString(){
+		return getNombre();
+	}	
 	
 }
