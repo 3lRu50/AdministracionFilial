@@ -20,12 +20,8 @@ import javax.swing.JComboBox;
 
 import logica.*;
 
-import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
-import javax.swing.DefaultListCellRenderer;
-import javax.swing.JList;
 
 public class CrearPlanificacionDocente extends JDialog {
 

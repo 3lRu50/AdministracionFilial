@@ -281,15 +281,15 @@ public class Principal extends JFrame {
 		JMenu mnClaustro = new JMenu("Claustro");
 		mnColectivoDeTrabajadores.add(mnClaustro);
 
-		JMenuItem mntmConsejoDeDirecin = new JMenuItem("Consejo de direci\u00F3n");
-		mntmConsejoDeDirecin.addActionListener(new ActionListener() {
+		JMenuItem mntmConsejoDeDireccin = new JMenuItem("Consejo de direcci\u00F3n");
+		mntmConsejoDeDireccin.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				ConsejoDireccion pantalla = new ConsejoDireccion();
 
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnClaustro.add(mntmConsejoDeDirecin);
+		mnClaustro.add(mntmConsejoDeDireccin);
 
 		JMenuItem mntmProfesores = new JMenuItem("Profesores");
 		mntmProfesores.addActionListener(new ActionListener() {
