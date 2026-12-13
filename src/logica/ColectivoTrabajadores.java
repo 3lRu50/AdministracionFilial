@@ -24,7 +24,7 @@ public class ColectivoTrabajadores {
 
 		for(Trabajador trabajador : trabajadores)
 			if(trabajador instanceof Profesor)
-				total += ((Profesor) trabajador).calcularSalario();
+				total += trabajador.calcularSalario();
 
 		return total;
 	}
@@ -34,7 +34,7 @@ public class ColectivoTrabajadores {
 
 		for(Trabajador trabajador : trabajadores)
 			if(trabajador instanceof NoDocente)
-				total += ((NoDocente) trabajador).calcularSalario();
+				total += trabajador.calcularSalario();
 
 		return total;
 	}
@@ -45,7 +45,7 @@ public class ColectivoTrabajadores {
 
 		for(Trabajador trabajador : trabajadores)
 			if(trabajador instanceof Profesor){
-				double pagoProfe = ((Profesor) trabajador).calcularSalario();
+				double pagoProfe = trabajador.calcularSalario();
 
 				if(mejorPago == pagoProfe){
 					mejoresPagados.add(trabajador.getNombre());
@@ -67,7 +67,7 @@ public class ColectivoTrabajadores {
 
 		for(Trabajador trabajador : trabajadores)
 			if(trabajador instanceof NoDocente){
-				double pagoNoDocente = ((NoDocente) trabajador).calcularSalario();
+				double pagoNoDocente = trabajador.calcularSalario();
 
 				if(mejorPago == pagoNoDocente){
 					mejoresPagados.add(trabajador.getNombre());
@@ -88,12 +88,10 @@ public class ColectivoTrabajadores {
 	public void addProfesor(String id, String nombre, String direccion, double salarioBase, 
 			CategoriaCientifica catCientifica, CategoriaDocente catDocente, String centroLaboral, 
 			String organismo, CargoConsejoDirectivo cargo){
-		if(cargoDisponible(cargo)){
-			trabajadores.add(new Profesor(id, nombre, direccion, salarioBase, catCientifica, catDocente, centroLaboral, organismo, cargo));
-		}else{
+		if(!cargoDisponible(cargo))
 			throw new IllegalArgumentException("Error.Ese cargo ya esta ocupado en Consejo");
-		}
 
+		trabajadores.add(new Profesor(id, nombre, direccion, salarioBase, catCientifica, catDocente, centroLaboral, organismo, cargo));
 	}
 
 	public void addNoDocente(String id, String nombre, String direccion, double salarioBase, AreaLaboral areaLaboral){
@@ -117,7 +115,7 @@ public class ColectivoTrabajadores {
 
 		for(Trabajador profe : trabajadores)
 			if(profe instanceof Profesor)
-				profes.add((Profesor) profe);
+				profes.add( ((Profesor) profe).clone());
 
 		return profes;
 	}
@@ -128,7 +126,7 @@ public class ColectivoTrabajadores {
 
 		for(Trabajador n : trabajadores)
 			if(n instanceof NoDocente)
-				noDocentes.add((NoDocente) n);
+				noDocentes.add( ((NoDocente) n).clone() );
 
 		return noDocentes;
 	}
@@ -153,10 +151,12 @@ public class ColectivoTrabajadores {
 	    if (pos == -1)
 	        throw new IllegalArgumentException("ERROR: el no docente no existe");
 
-	    return (NoDocente) trabajadores.get(pos);
+	    return ((NoDocente) trabajadores.get(pos)).clone();
 	}
 
 	public int getPosProfesor(int enLista){
+		validarPosicion(enLista);
+		
 		int pos = -1;
 		int cantNoDocentes = 0;
 
@@ -170,13 +170,28 @@ public class ColectivoTrabajadores {
 
 		return pos;
 	}
+	
+	public boolean posicionEnRango(int pos){
+		boolean posicionValida = true;
+		
+		if(pos < 0 || pos > trabajadores.size())
+			posicionValida = false;
+		
+		return posicionValida;
+	}
+
+	public void validarPosicion(int pos){
+		if(!posicionEnRango(pos))
+			throw new IllegalArgumentException("ERROR: los trabajadores deben estar entre 0 y "+ (trabajadores.size() -1) );
+	}
+	
 	public Profesor getProfesor(int enLista) {
 		int pos = getPosProfesor(enLista);
 
 		if (pos == -1)
 			throw new IllegalArgumentException("ERROR: el profesor no existe");
 
-		return (Profesor) trabajadores.get(pos);
+		return ((Profesor) trabajadores.get(pos)).clone();
 	}
 
 
@@ -412,11 +427,11 @@ public class ColectivoTrabajadores {
 
 
 			if(mayorSalario == salario)
-				mejorPagados.add(t.clone());
+				mejorPagados.add( t.clone() );
 			else if(mayorSalario < salario){
 				mayorSalario = salario;
 				mejorPagados.clear();
-				mejorPagados.add(t.clone());
+				mejorPagados.add( t.clone() );
 			}
 		}
 
