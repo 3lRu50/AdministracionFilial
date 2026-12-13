@@ -133,9 +133,11 @@ public class ColectivoTrabajadores {
 		Profesor p = null;
 		int i;
 		if(nombre != null){
-			for(i = 0; i < getProfesores().size() && p == null; i++){
-				if(nombre.equalsIgnoreCase(getProfesores().get(i).getNombre()))
-					p = getProfesores().get(i);
+			for(i = 0; i < trabajadores.size() && p == null; i++){
+				if(trabajadores.get(i) instanceof Profesor){
+				if(nombre.equalsIgnoreCase(trabajadores.get(i).getNombre()))
+					p = (Profesor)trabajadores.get(i);
+				}
 			}
 		}
 		return p;

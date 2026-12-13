@@ -53,9 +53,6 @@ public class AgregarNota extends JDialog {
 	private JLabel nRe;
 
 
-	/**
-	 * @wbp.parser.constructor
-	 */
 	public AgregarNota(Principal principal, final CargarTabla panel,int anio, int grupo, int estudiante) {
 
 		this(principal, panel, anio, grupo, estudiante, null);
