@@ -179,6 +179,8 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 				if(e.getStateChange() == ItemEvent.SELECTED){
 					comboBox_2.setSelectedIndex(0);
 					
+					actualizarComboBoxEstudiantes();
+					
 					if(comboBox_1.getItemCount() > 0)
 						comboBox_1.setSelectedIndex(0);
 					
