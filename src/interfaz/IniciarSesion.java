@@ -56,6 +56,7 @@ public class IniciarSesion extends JFrame {
 
 
 		JPanel panel = new JPanel();
+		panel.setForeground(new Color(0, 0, 0));
 		panel.setName("");
 		panel.setBackground(UIManager.getColor("textHighlight"));
 		panel.setBorder(null);
