@@ -200,14 +200,11 @@ public class AgregarAsignatura extends JDialog {
 
 			textNombre.setText(asignaturaModificar.getNombre());
 
-			comboBoxAnios.setSelectedItem(
-					String.valueOf(asignaturaModificar.getAnio()));
+			comboBoxAnios.setSelectedItem(String.valueOf(asignaturaModificar.getAnio()));
 
-			comboBoxSemestre.setSelectedItem(
-					String.valueOf(asignaturaModificar.getSemestre()));
+			comboBoxSemestre.setSelectedItem(String.valueOf(asignaturaModificar.getSemestre()));
 
-			textHoras.setText(
-					String.valueOf(asignaturaModificar.getHorasLect()));
+			textHoras.setText(String.valueOf(asignaturaModificar.getHorasLect()));
 		}
 
 	}

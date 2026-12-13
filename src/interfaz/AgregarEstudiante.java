@@ -236,7 +236,11 @@ public class AgregarEstudiante extends JDialog {
 		String organismo = textOrganismo.getText().trim();
 		String arrastre1 =(String) comboArrastre1.getSelectedItem();
 		String arrastre2 = (String) comboArrastre2.getSelectedItem();
-
+		if(arrastre1 == null)
+			arrastre1 = "";
+		if(arrastre2 == null)
+			arrastre2 = "";
+		
 		if (idTexto == null || idTexto.isEmpty()){
 			lblNumeroDeCi.setForeground(Color.RED);
 			datoIncorrecto = true;

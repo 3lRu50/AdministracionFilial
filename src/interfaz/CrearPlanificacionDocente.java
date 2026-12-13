@@ -169,11 +169,11 @@ public class CrearPlanificacionDocente extends JDialog {
 
 		if (planificacionModificar != null) {
 
-			comboProfesores.setSelectedItem(planificacionModificar.getProfesor());
+			comboProfesores.setSelectedItem(planificacionModificar.getProfesor().getNombre());
 
-			comboGrupo.setSelectedItem(planificacionModificar.getGrupo());
+			comboGrupo.setSelectedItem(planificacionModificar.getGrupo().getId());
 
-			comboAsignatura.setSelectedItem(planificacionModificar.getAsignatura());
+			comboAsignatura.setSelectedItem(planificacionModificar.getAsignatura().getNombre());
 		}
 	} 
 

@@ -406,7 +406,8 @@ public class Anio {
 	}
 
 	public void cambiarAsignaturaArrastre(String nombreV, String nombre, int i) {
-		semestres.get(i).cambiarAsignaturaArrastre(nombreV, nombre);
+		validacionSemestreEnRango(i);
+		semestres.get(i-1).cambiarAsignaturaArrastre(nombreV, nombre);
 
 	}
 
