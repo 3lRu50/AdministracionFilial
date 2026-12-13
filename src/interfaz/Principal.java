@@ -16,6 +16,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 
 import logica.Inicializadora;
+import java.awt.Toolkit;
 
 
 public class Principal extends JFrame {
@@ -34,6 +35,7 @@ public class Principal extends JFrame {
 	 * Create the frame.
 	 */
 	public Principal() {
+		setIconImage(Toolkit.getDefaultToolkit().getImage(Principal.class.getResource("/imagenes/icon.png")));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setMinimumSize(new Dimension(1280, 720));
 		setTitle("Filia Ciencias T\u00E9cnicas");
