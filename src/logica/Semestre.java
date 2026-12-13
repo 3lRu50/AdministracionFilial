@@ -42,8 +42,12 @@ public class Semestre {
 	}
 
 	public ArrayList<Arrastre> getGruposArrastre(){
-
-		return gruposArrastre;
+		ArrayList<Arrastre> arrastres = new ArrayList<>();
+		
+		for(Arrastre a : gruposArrastre)
+			arrastres.add( a.clone() );
+		
+		return arrastres;
 	}
 
 	public ArrayList<String> getGruposArrastreId(){

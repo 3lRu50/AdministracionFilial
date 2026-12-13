@@ -12,6 +12,10 @@ import java.awt.Font;
 import logica.Filial;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import javax.swing.border.TitledBorder;
+import javax.swing.border.EmptyBorder;
+import java.awt.Color;
+import javax.swing.UIManager;
 
 public class ConsejoDireccion extends JPanel {
 
@@ -34,8 +38,16 @@ public class ConsejoDireccion extends JPanel {
 		lblNewLabel.setBackground(SystemColor.textHighlight);
 		add(lblNewLabel, BorderLayout.NORTH);
 		
+		JPanel panel_1 = new JPanel();
+		panel_1.setBackground(UIManager.getColor("Panel.background"));
+		panel_1.setBorder(new EmptyBorder(40, 40, 40, 40));
+		add(panel_1, BorderLayout.CENTER);
+		panel_1.setLayout(new BorderLayout(0, 0));
+		
 		JPanel panel = new JPanel();
-		add(panel, BorderLayout.CENTER);
+		panel.setBackground(Color.WHITE);
+		panel_1.add(panel);
+		panel.setBorder(new TitledBorder(null, "Consejo de direcci\u00F3n", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		panel.setLayout(new GridLayout(5, 1, 0, 0));
 		
 		JLabel lblDirector = new JLabel("Director: " + Filial.getInstancia().getDirector());

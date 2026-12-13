@@ -8,10 +8,14 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 
 
+
+
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+
+import logica.Inicializadora;
 
 
 public class Principal extends JFrame {
@@ -59,6 +63,15 @@ public class Principal extends JFrame {
 				System.exit(0);
 			}
 		});
+		
+		JMenuItem mntmInicializar = new JMenuItem("Inicializar");
+		mntmInicializar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				Inicializadora.inicializar();
+				actualizar();
+			}
+		});
+		mnSistema.add(mntmInicializar);
 		mnSistema.add(mntmSalir);
 
 		final JMenu mnAos = new JMenu("A\u00F1os");
@@ -268,15 +281,15 @@ public class Principal extends JFrame {
 		JMenu mnClaustro = new JMenu("Claustro");
 		mnColectivoDeTrabajadores.add(mnClaustro);
 
-		JMenuItem mntmConsejoDeDirecin = new JMenuItem("Consejo de direci\u00F3n");
-		mntmConsejoDeDirecin.addActionListener(new ActionListener() {
+		JMenuItem mntmConsejoDeDireccin = new JMenuItem("Consejo de direcci\u00F3n");
+		mntmConsejoDeDireccin.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				ConsejoDireccion pantalla = new ConsejoDireccion();
 
 				cambiarPantalla(pantalla);
 			}
 		});
-		mnClaustro.add(mntmConsejoDeDirecin);
+		mnClaustro.add(mntmConsejoDeDireccin);
 
 		JMenuItem mntmProfesores = new JMenuItem("Profesores");
 		mntmProfesores.addActionListener(new ActionListener() {

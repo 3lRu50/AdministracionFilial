@@ -1,0 +1,184 @@
+package logica;
+
+import enums.AreaLaboral;
+import enums.CargoConsejoDirectivo;
+import enums.CategoriaCientifica;
+import enums.CategoriaDocente;
+
+public final class Inicializadora {
+	private static boolean inicializado = false;
+	
+	private Inicializadora(){}
+
+	public static void inicializar(){
+		if(!inicializado){
+			inicializarDatos();
+			inicializado = true;
+		}
+	}
+	
+    public static void inicializarDatos() {
+
+        Filial filial = Filial.getInstancia();
+        PlanEstudio plan = PlanEstudio.getInstancia();
+
+        // ==================== ASIGNATURAS ====================
+        plan.agregarAsignatura("Matematica Basica", 1, 1, 64);
+        plan.agregarAsignatura("Programacion I", 1, 1, 80);
+        plan.agregarAsignatura("Fisica General", 1, 2, 72);
+        plan.agregarAsignatura("Programacion II", 1, 2, 80);
+        plan.agregarAsignatura("Estructura de Datos", 2, 1, 80);
+        plan.agregarAsignatura("Base de Datos", 2, 1, 72);
+        plan.agregarAsignatura("Algoritmos", 2, 2, 80);
+        plan.agregarAsignatura("Redes", 2, 2, 64);
+        plan.agregarAsignatura("Ingenieria de Software", 3, 1, 80);
+        plan.agregarAsignatura("Sistemas Operativos", 3, 1, 72);
+        plan.agregarAsignatura("Compiladores", 3, 2, 64);
+        plan.agregarAsignatura("Inteligencia Artificial", 3, 2, 80);
+        plan.agregarAsignatura("Arquitectura de Computadoras", 4, 1, 72);
+        plan.agregarAsignatura("Gestion de Proyectos", 4, 1, 64);
+        plan.agregarAsignatura("Seguridad Informatica", 4, 2, 72);
+        plan.agregarAsignatura("Computacion Grafica", 4, 2, 64);
+        plan.agregarAsignatura("Investigacion Operativa", 5, 1, 64);
+        plan.agregarAsignatura("Big Data", 5, 1, 72);
+        plan.agregarAsignatura("Machine Learning", 5, 2, 80);
+        plan.agregarAsignatura("Auditoria Informatica", 5, 2, 64);
+        plan.agregarAsignatura("Tesis I", 6, 1, 48);
+        plan.agregarAsignatura("Tesis II", 6, 2, 48);
+
+        // ==================== PROFESORES ====================
+        filial.addProfesor("85010112345", "Juan Perez", "Calle 1 #123", 1500.0,
+                CategoriaCientifica.DOCTOR, CategoriaDocente.PROFESOR_TITULAR, "FCT", "MES", CargoConsejoDirectivo.DIRECTOR);
+        filial.addProfesor("85020223456", "Maria Lopez", "Calle 2 #456", 1400.0,
+                CategoriaCientifica.MASTER, CategoriaDocente.PROFESOR_AUXILIAR, "FCT", "MES", CargoConsejoDirectivo.SUBDIRECTOR_DOCENTE);
+        filial.addProfesor("85030334567", "Carlos Ruiz", "Calle 3 #789", 1300.0,
+                CategoriaCientifica.MASTER, CategoriaDocente.ASISTENTE, "FCT", "MES", CargoConsejoDirectivo.SUBDIRECTOR_INVESTIGACION_POSGRADO);
+        filial.addProfesor("85040445678", "Ana Torres", "Calle 4 #012", 1200.0,
+                CategoriaCientifica.NINGUNA, CategoriaDocente.INSTRUCTOR, "FCT", "MES", CargoConsejoDirectivo.SUBDIRECTOR_EXTENSION_UNIVERSITARIA);
+        filial.addProfesor("85050556789", "Pedro Gomez", "Calle 5 #345", 1100.0,
+                CategoriaCientifica.NINGUNA, CategoriaDocente.PROFESOR_AUXILIAR, "FCT", "MES", CargoConsejoDirectivo.JEFE_LABORATORIO);
+        filial.addProfesor("85060657890", "Luisa Fernandez", "Calle 6 #678", 1000.0,
+                CategoriaCientifica.MASTER, CategoriaDocente.ASISTENTE, "FCT", "MES", CargoConsejoDirectivo.NINGUNO);
+        filial.addProfesor("85070758901", "Roberto Diaz", "Calle 7 #901", 900.0,
+                CategoriaCientifica.NINGUNA, CategoriaDocente.INSTRUCTOR, "FCT", "MES", CargoConsejoDirectivo.NINGUNO);
+
+        // ==================== NO DOCENTES ====================
+        filial.addNoDocente("90010112345", "Elena Castro", "Av 1 #111", 500.0, AreaLaboral.SECRETARIA);
+        filial.addNoDocente("90020223456", "Miguel Ramos", "Av 2 #222", 450.0, AreaLaboral.BIBLIOTECA);
+        filial.addNoDocente("90030334567", "Sofia Herrera", "Av 3 #333", 550.0, AreaLaboral.LABORATORIO);
+
+        // ==================== ESTUDIANTES 1er AÑO ====================
+        filial.addEstudiante(1, 1, "05010112345", "Luis Garcia", "Calle 10 #100", "FCT", "MES", "", "");
+        filial.addEstudiante(1, 1, "05020223456", "Marta Sanchez", "Calle 11 #101", "FCT", "MES", "", "");
+        filial.addEstudiante(1, 1, "05030334567", "Jorge Ramirez", "Calle 12 #102", "FCT", "MES", "", "");
+        filial.addEstudiante(1, 2, "05040445678", "Carmen Diaz", "Calle 13 #103", "FCT", "MES", "", "");
+        filial.addEstudiante(1, 2, "05050556789", "Raul Torres", "Calle 14 #104", "FCT", "MES", "", "");
+        filial.addEstudiante(1, 3, "05060667890", "Isabel Ruiz", "Calle 15 #105", "FCT", "MES", "", "");
+        filial.addEstudiante(1, 3, "05070778901", "Oscar Gomez", "Calle 16 #106", "FCT", "MES", "", "");
+        filial.addEstudiante(1, 4, "05080889012", "Patricia Lopez", "Calle 17 #107", "FCT", "MES", "", "");
+
+        // ==================== ESTUDIANTES 2do AÑO ====================
+        filial.addEstudiante(2, 1, "04010112345", "Fernando Perez", "Calle 20 #200", "FCT", "MES", "Matematica Basica", "");
+        filial.addEstudiante(2, 1, "04020223456", "Laura Castro", "Calle 21 #201", "FCT", "MES", "Programacion I", "Fisica General");
+        filial.addEstudiante(2, 1, "04030334567", "Diego Herrera", "Calle 22 #202", "FCT", "MES", "", "");
+        filial.addEstudiante(2, 2, "04040445678", "Valeria Ramos", "Calle 23 #203", "FCT", "MES", "Matematica Basica", "Programacion II");
+        filial.addEstudiante(2, 2, "04050556789", "Andres Diaz", "Calle 24 #204", "FCT", "MES", "", "");
+        filial.addEstudiante(2, 3, "04060667890", "Camila Torres", "Calle 25 #205", "FCT", "MES", "Programacion I", "");
+        filial.addEstudiante(2, 3, "04070778901", "Ricardo Ruiz", "Calle 26 #206", "FCT", "MES", "", "");
+        filial.addEstudiante(2, 4, "04080889012", "Natalia Gomez", "Calle 27 #207", "FCT", "MES", "Fisica General", "");
+
+        // ==================== ESTUDIANTES 3er AÑO ====================
+        filial.addEstudiante(3, 1, "03010112345", "Gabriel Morales", "Calle 30 #300", "FCT", "MES", "Estructura de Datos", "");
+        filial.addEstudiante(3, 1, "03020223456", "Daniela Ortiz", "Calle 31 #301", "FCT", "MES", "Base de Datos", "Algoritmos");
+        filial.addEstudiante(3, 2, "03030334567", "Hector Silva", "Calle 32 #302", "FCT", "MES", "", "");
+        filial.addEstudiante(3, 2, "03040445678", "Lucia Vega", "Calle 33 #303", "FCT", "MES", "Redes", "");
+        filial.addEstudiante(3, 3, "03050556789", "Manuel Rojas", "Calle 34 #304", "FCT", "MES", "", "");
+        filial.addEstudiante(3, 4, "03060667890", "Elena Paredes", "Calle 35 #305", "FCT", "MES", "Estructura de Datos", "Redes");
+
+        // ==================== ESTUDIANTES 4to AÑO ====================
+        filial.addEstudiante(4, 1, "02010112345", "Sergio Campos", "Calle 40 #400", "FCT", "MES", "Ingenieria de Software", "");
+        filial.addEstudiante(4, 2, "02020223456", "Monica Flores", "Calle 41 #401", "FCT", "MES", "Sistemas Operativos", "Compiladores");
+        filial.addEstudiante(4, 3, "02030334567", "Pablo Mendoza", "Calle 42 #402", "FCT", "MES", "", "");
+        filial.addEstudiante(4, 4, "02040445678", "Rosa Guzman", "Calle 43 #403", "FCT", "MES", "Inteligencia Artificial", "");
+
+        // ==================== ESTUDIANTES 5to AÑO ====================
+        filial.addEstudiante(5, 1, "01010112345", "Alberto Navarro", "Calle 50 #500", "FCT", "MES", "Arquitectura de Computadoras", "");
+        filial.addEstudiante(5, 2, "01020223456", "Silvia Reyes", "Calle 51 #501", "FCT", "MES", "Gestion de Proyectos", "Seguridad Informatica");
+        filial.addEstudiante(5, 3, "01030334567", "Victor Cabrera", "Calle 52 #502", "FCT", "MES", "", "");
+
+        // ==================== ESTUDIANTES 6to AÑO ====================
+        filial.addEstudiante(6, 1, "00010112345", "Cristina Aguilar", "Calle 60 #600", "FCT", "MES", "Investigacion Operativa", "");
+        filial.addEstudiante(6, 2, "00020223456", "Emilio Vargas", "Calle 61 #601", "FCT", "MES", "Big Data", "Machine Learning");
+
+        // ==================== NOTAS 1er AÑO GRUPO 1 ====================
+        filial.agregarEvaluacion1raConvo(1, 1, 0, 5, "Matematica Basica");
+        filial.agregarEvaluacion1raConvo(1, 1, 0, 4, "Programacion I");
+        filial.agregarEvaluacion1raConvo(1, 1, 1, 3, "Matematica Basica");
+        filial.agregarEvaluacion2daConvo(1, 1, 1, 2, 4, "Programacion I");
+        filial.agregarEvaluacion1raConvo(1, 1, 2, 3, "Matematica Basica");
+        filial.agregarEvaluacion2daConvo(1, 1, 2, 2, 2, "Programacion I");
+
+        // ==================== NOTAS 1er AÑO GRUPO 2 ====================
+        filial.agregarEvaluacion1raConvo(1, 2, 0, 5, "Matematica Basica");
+        filial.agregarEvaluacion1raConvo(1, 2, 0, 5, "Programacion I");
+        filial.agregarEvaluacionAbonada(1, 2, 1, "Matematica Basica");
+        filial.agregarEvaluacion1raConvo(1, 2, 1, 4, "Programacion I");
+
+        // ==================== NOTAS 2do AÑO GRUPO 1 ====================
+        filial.agregarEvaluacion1raConvo(2, 1, 0, 5, "Estructura de Datos");
+        filial.agregarEvaluacion1raConvo(2, 1, 0, 4, "Base de Datos");
+        filial.agregarEvaluacion1raConvo(2, 1, 1, 3, "Estructura de Datos");
+        filial.agregarEvaluacion2daConvo(2, 1, 1, 2, 5, "Base de Datos");
+        filial.agregarEvaluacion1raConvo(2, 1, 2, 3, "Estructura de Datos");
+        filial.agregarEvaluacion2daConvo(2, 1, 2, 2, 2, "Base de Datos");
+
+        // ==================== NOTAS 2do AÑO GRUPO 2 ====================
+        filial.agregarEvaluacion1raConvo(2, 2, 0, 5, "Estructura de Datos");
+        filial.agregarEvaluacion1raConvo(2, 2, 0, 3, "Base de Datos");
+        filial.agregarEvaluacionAbonada(2, 2, 1, "Base de Datos");
+
+        // ==================== NOTAS 3er AÑO GRUPO 1 ====================
+        filial.agregarEvaluacion1raConvo(3, 1, 0, 4, "Ingenieria de Software");
+        filial.agregarEvaluacion1raConvo(3, 1, 0, 5, "Sistemas Operativos");
+        filial.agregarEvaluacion1raConvo(3, 1, 1, 3, "Ingenieria de Software");
+        filial.agregarEvaluacion2daConvo(3, 1, 1, 2, 4, "Sistemas Operativos");
+
+        // ==================== NOTAS 4to AÑO GRUPO 1 ====================
+        filial.agregarEvaluacion1raConvo(4, 1, 0, 5, "Arquitectura de Computadoras");
+        filial.agregarEvaluacion1raConvo(4, 1, 0, 4, "Gestion de Proyectos");
+
+        // ==================== NOTAS 5to AÑO GRUPO 1 ====================
+        filial.agregarEvaluacion1raConvo(5, 1, 0, 5, "Investigacion Operativa");
+        filial.agregarEvaluacion1raConvo(5, 1, 0, 5, "Big Data");
+
+        // ==================== NOTAS 6to AÑO GRUPO 1 ====================
+        filial.agregarEvaluacion1raConvo(6, 1, 0, 5, "Tesis I");
+
+        // ==================== NOTAS ARRASTRE (2do año) ====================
+        filial.agregarEvaluacion1raConvo(2, 1, 0, 4, "Matematica Basica");
+        filial.agregarEvaluacion1raConvo(2, 1, 1, 3, "Programacion I");
+        filial.agregarEvaluacion1raConvo(2, 1, 1, 5, "Fisica General");
+        filial.agregarEvaluacion2daConvo(2, 2, 0, 2, 3, "Programacion II");
+
+        // ==================== NOTAS ARRASTRE (3er año) ====================
+        filial.agregarEvaluacion1raConvo(3, 1, 0, 5, "Estructura de Datos");
+        filial.agregarEvaluacion1raConvo(3, 1, 1, 4, "Base de Datos");
+        filial.agregarEvaluacion1raConvo(3, 1, 1, 5, "Algoritmos");
+        filial.agregarEvaluacion1raConvo(3, 2, 1, 3, "Redes");
+
+        // ==================== NOTAS ARRASTRE (4to año) ====================
+        filial.agregarEvaluacion1raConvo(4, 1, 0, 4, "Ingenieria de Software");
+        filial.agregarEvaluacion1raConvo(4, 2, 0, 5, "Sistemas Operativos");
+        filial.agregarEvaluacion1raConvo(4, 2, 0, 3, "Compiladores");
+
+        // ==================== NOTAS ARRASTRE (5to año) ====================
+        filial.agregarEvaluacion1raConvo(5, 1, 0, 5, "Arquitectura de Computadoras");
+        filial.agregarEvaluacion1raConvo(5, 2, 0, 4, "Gestion de Proyectos");
+        filial.agregarEvaluacion1raConvo(5, 2, 0, 3, "Seguridad Informatica");
+
+        // ==================== NOTAS ARRASTRE (6to año) ====================
+        filial.agregarEvaluacion1raConvo(6, 1, 0, 4, "Investigacion Operativa");
+        filial.agregarEvaluacion1raConvo(6, 2, 0, 5, "Big Data");
+        filial.agregarEvaluacion1raConvo(6, 2, 0, 4, "Machine Learning");
+    }
+}

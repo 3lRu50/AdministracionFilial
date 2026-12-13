@@ -46,4 +46,13 @@ public class Arrastre extends Grupo {
 		}
 	}
 
+	
+	public Arrastre clone(){
+		Arrastre grupo = new Arrastre(getAnio(), arrastre);
+		
+			for(Estudiante e : getEstudiantes())
+				grupo.agregarEstudiante(e);
+		
+		return grupo;
+	}
 }

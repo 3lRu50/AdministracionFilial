@@ -3,7 +3,6 @@ package interfaz;
 import javax.swing.JPanel;
 
 import java.awt.BorderLayout;
-
 import javax.swing.JLabel;
 
 import java.awt.SystemColor;
@@ -20,8 +19,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JList;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
+
 import java.awt.event.ItemListener;
 import java.awt.event.ItemEvent;
+
 import javax.swing.ListSelectionModel;
 
 public class VerResultadosAcademicosEstudiante extends JPanel implements CargarTabla{
@@ -146,15 +147,17 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 		scrollPane_4.setViewportView(pendientes);
 		
 		JPanel panel_7 = new JPanel();
-		panel_7.setBorder(new EmptyBorder(5, 5, 5, 5));
+		panel_7.setBorder(new EmptyBorder(15, 5, 15, 5));
 		panel.add(panel_7, BorderLayout.NORTH);
 		panel_7.setLayout(new GridLayout(1, 0, 0, 0));
 		
 		lblCantidadDeAprobadas = new JLabel("Asignaturas de aprobadas: ");
+		lblCantidadDeAprobadas.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblCantidadDeAprobadas.setHorizontalAlignment(SwingConstants.CENTER);
 		panel_7.add(lblCantidadDeAprobadas);
 		
 		lblAsignaturasNoSuperadas = new JLabel("Asignaturas no superadas: ");
+		lblAsignaturasNoSuperadas.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblAsignaturasNoSuperadas.setHorizontalAlignment(SwingConstants.CENTER);
 		panel_7.add(lblAsignaturasNoSuperadas);
 		
@@ -178,6 +181,8 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 			public void itemStateChanged(ItemEvent e) {
 				if(e.getStateChange() == ItemEvent.SELECTED){
 					comboBox_2.setSelectedIndex(0);
+					
+					actualizarComboBoxEstudiantes();
 					
 					if(comboBox_1.getItemCount() > 0)
 						comboBox_1.setSelectedIndex(0);

@@ -79,8 +79,6 @@ public final class Filial {
 	public void agregarEvaluacionAbonada(int anio, int grupo, int estudiante, String asignatura){
 		validacionAnioEnRango(anio);
 
-
-
 		anios.get(anio-1).agregarEvaluacionAbonada(grupo, estudiante, asignatura);
 
 	}
@@ -117,6 +115,7 @@ public final class Filial {
 		if(!anioEnRango(anio))
 			throw new IllegalArgumentException("ERROR: el año debe ser un entero entre 1 y 6");
 	}
+	
 	public NoDocente getNoDocente(int pos){
 		return colectivoTrabajadores.getNoDocente(pos);
 	}
