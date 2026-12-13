@@ -1,4 +1,5 @@
 package pruebas;
+
 import static org.junit.Assert.*;
 
 import java.util.List;
@@ -63,15 +64,20 @@ public class PlanEstudioTestCase {
 	}
 
 	@Test
-	public void getAsignaturasAnioFiltraPorAnio() {
+	public void getAsignaturasAnioFiltraPorAnioYSemestre() {
 		plan.agregarAsignatura("Matemática I", 1, 1, 64);
+		plan.agregarAsignatura("Física I", 1, 1, 64);
 		plan.agregarAsignatura("Programación I", 1, 2, 80);
 		plan.agregarAsignatura("Redes", 5, 1, 64);
 
-		List<String> primero = plan.getAsignaturasAnio(1);
-		assertEquals(2, primero.size());
-		assertTrue(primero.contains("Matemática I"));
-		assertTrue(primero.contains("Programación I"));
+		List<String> primeroSem1 = plan.getAsignaturasAnio(1, 1);
+		assertEquals(2, primeroSem1.size());
+		assertTrue(primeroSem1.contains("Matemática I"));
+		assertTrue(primeroSem1.contains("Física I"));
+
+		List<String> primeroSem2 = plan.getAsignaturasAnio(1, 2);
+		assertEquals(1, primeroSem2.size());
+		assertTrue(primeroSem2.contains("Programación I"));
 	}
 
 	@Test
