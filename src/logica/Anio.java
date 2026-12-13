@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import logica.EstadisticasAsignatura;
 
+
 public class Anio {
 
 	private int anioAcademico;
@@ -157,10 +158,25 @@ public class Anio {
 		return encontrado;
 	}
 
-	public void crearPlanificacion(Profesor profesor, Asignatura asignatura, Grupo grupo){
+	public void crearPlanificacion(String profesorS, String asignaturaS, String grupoS){
 
-		if(profesor == null || asignatura == null || grupo == null)
-			throw new IllegalArgumentException("Error. Debe ingresar todos los datos");
+		if(asignaturaS == null || asignaturaS.trim().isEmpty()){
+			throw new IllegalArgumentException("Error. Debe ingresar una signatura");
+		}
+		if(profesorS == null || profesorS.trim().isEmpty()){
+			throw new IllegalArgumentException("Error. Debe ingresar un profesor");
+		}
+		if(grupoS == null || grupoS.trim().isEmpty()){
+			throw new IllegalArgumentException("Error. Debe ingresar un grupo");
+		}
+		
+
+		Asignatura asignatura = PlanEstudio.getInstancia().buscarAsignatura(asignaturaS);
+		Profesor profesor = Filial.getInstancia().buscarProfesor(profesorS);
+		Grupo grupo = buscarGrupo(grupoS);
+		if ( profesor == null || asignatura == null || grupo == null) {
+			throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
+		}
 
 		if(asignatura.getAnio() != anioAcademico  && asignatura.getAnio() != anioAcademico - 1)
 			throw new IllegalArgumentException("Error. La asignatura no corresponde a este año");
@@ -183,6 +199,23 @@ public class Anio {
 		existePlanificacion(plan);
 		planificaciones.add(plan);
 
+	}
+
+	public Grupo buscarGrupo(String nombre){
+		Grupo g = null;
+		int i;
+		if(nombre != null){
+			for(i = 0; i < grupos.size() && g == null; i++){
+				if(nombre.equalsIgnoreCase(grupos.get(i).getId()))
+					g = grupos.get(i);
+			}
+			if(g == null){
+				for(i=0; i < semestres.size() && g == null; i++){
+					g = semestres.get(i).buscarGrupo(nombre);
+				}
+			}
+		}
+		return g;
 	}
 
 	//reporte
@@ -223,13 +256,15 @@ public class Anio {
 		return planificaciones.get(posicion);
 	}
 
-	public ArrayList<Grupo> getGrupos(){
+	public ArrayList<String> getGrupos(){
 
-		ArrayList<Grupo> nuevo = new ArrayList<Grupo>();
+		ArrayList<String> nuevo = new ArrayList<String>();
 
-		nuevo.addAll(grupos);
+		for(Grupo g : grupos)
+			nuevo.add(g.getId());
+
 		for(Semestre s : semestres){
-			nuevo.addAll(s.getGruposArrastre());
+			nuevo.addAll(s.getGruposArrastreId());
 		}
 		return nuevo;
 	}
@@ -268,7 +303,7 @@ public class Anio {
 
 	public void cambiarEstudiante(int grupo, String idActual, String idNuevo, String nombre, String direccion, String centro, String organismo, String arrastre1, String arrastre2) {
 		validacionGrupoEnRango(grupo);
-		
+
 		Grupo g = grupos.get(grupo-1);
 		int pos = g.getPosEstudiante(idActual);
 
@@ -431,68 +466,85 @@ public class Anio {
 			throw new IllegalArgumentException("ERROR: el semestre debe ser un entero entre 1 y 2");
 	}
 
-	public void modificarPlanificacion(PlanificacionDocente planificacionModificar, Profesor profesor,Asignatura asignatura, Grupo grupo) {
-		if (planificacionModificar == null || profesor == null || asignatura == null || grupo == null) {
-			throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
-		}
+	public void modificarPlanificacion(PlanificacionDocente planificacionModificar, String profesorS,String asignaturaS, String grupoS) {
 
-		if (asignatura.getAnio() != anioAcademico &&  asignatura.getAnio() != anioAcademico - 1) {
-			throw new IllegalArgumentException( "Error. La asignatura no corresponde a este año.");
+		if(asignaturaS == null || asignaturaS.trim().isEmpty()){
+			throw new IllegalArgumentException("Error. Debe ingresar una signatura");
 		}
-
-		if (grupo.getAnio() != anioAcademico && grupo.getAnio() != anioAcademico - 1) {
-			throw new IllegalArgumentException("Error. El grupo no corresponde a este año.");
-		}
-		if (!planificaciones.contains(planificacionModificar)) {
-			throw new IllegalArgumentException( "Error. La planificación no existe en este año.");
-		}
-
-		if(grupo instanceof Arrastre){
-			if(!asignatura.getNombre().equals(((Arrastre)grupo).getAsignatura()))
-				throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
-		}
-		if(asignatura.getAnio() == anioAcademico - 1){
-			if(!(grupo instanceof Arrastre)){
-				throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
-			}
-		}
-
-		for (PlanificacionDocente p : planificaciones) {
-			if (p != planificacionModificar && p.getAsignatura() == asignatura && p.getGrupo() == grupo && p.getProfesor() == profesor) {
-				throw new IllegalArgumentException("Error. Esta planificación ya existe.");
-			}
-		}
-
-		planificacionModificar.setProfesor(profesor);
-		planificacionModificar.setAsignatura(asignatura);
-		planificacionModificar.setGrupo(grupo);
-
+	if(profesorS == null || profesorS.trim().isEmpty()){
+		throw new IllegalArgumentException("Error. Debe ingresar un profesor");
+	}
+	if(grupoS == null || grupoS.trim().isEmpty()){
+		throw new IllegalArgumentException("Error. Debe ingresar un grupo");
 	}
 
-	public void modificarEvaluacion(int grupo, int estudiante,String asignatura, String asig, int notaF, int notaR, boolean abon) {
-		validacionGrupoEnRango(grupo);  
+	Asignatura asignatura = PlanEstudio.getInstancia().buscarAsignatura(asignaturaS);
+	Profesor profesor = Filial.getInstancia().buscarProfesor(profesorS);
+	Grupo grupo = buscarGrupo(grupoS);
 
-		Grupo g = grupos.get(grupo - 1);
-		g.validarPosEstudiante(estudiante);
 
-		Estudiante e = g.getEstudianteReal(estudiante);
 
-		Asignatura nueva = PlanEstudio.getInstancia().buscarAsignatura(asig);
-		if (nueva == null)
-			throw new IllegalArgumentException("La asignatura no existe en el plan de estudio.");
-
-		boolean corresponde = nueva.getAnio() == anioAcademico;
-
-		if (!corresponde) {
-			corresponde = asig.equalsIgnoreCase(e.getArrastre1()) || asig.equalsIgnoreCase(e.getArrastre2());
-		}
-
-		if (!corresponde)
-			throw new IllegalArgumentException( "La asignatura no corresponde al año del estudiante " + "ni a sus arrastres.");
-
-		g.modificarEvaluacion( estudiante, asignatura,asig, notaF, notaR, abon);
-
+	if (planificacionModificar == null || profesor == null || asignatura == null || grupo == null) {
+		throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
 	}
+
+	if (asignatura.getAnio() != anioAcademico &&  asignatura.getAnio() != anioAcademico - 1) {
+		throw new IllegalArgumentException( "Error. La asignatura no corresponde a este año.");
+	}
+
+	if (grupo.getAnio() != anioAcademico && grupo.getAnio() != anioAcademico - 1) {
+		throw new IllegalArgumentException("Error. El grupo no corresponde a este año.");
+	}
+	if (!planificaciones.contains(planificacionModificar)) {
+		throw new IllegalArgumentException( "Error. La planificación no existe en este año.");
+	}
+
+	if(grupo instanceof Arrastre){
+		if(!asignatura.getNombre().equals(((Arrastre)grupo).getAsignatura()))
+			throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
+	}
+	if(asignatura.getAnio() == anioAcademico - 1){
+		if(!(grupo instanceof Arrastre)){
+			throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
+		}
+	}
+
+	for (PlanificacionDocente p : planificaciones) {
+		if (p != planificacionModificar && p.getAsignatura() == asignatura && p.getGrupo() == grupo && p.getProfesor() == profesor) {
+			throw new IllegalArgumentException("Error. Esta planificación ya existe.");
+		}
+	}
+
+	planificacionModificar.setProfesor(profesor);
+	planificacionModificar.setAsignatura(asignatura);
+	planificacionModificar.setGrupo(grupo);
+
+}
+
+public void modificarEvaluacion(int grupo, int estudiante,String asignatura, String asig, int notaF, int notaR, boolean abon) {
+	validacionGrupoEnRango(grupo);  
+
+	Grupo g = grupos.get(grupo - 1);
+	g.validarPosEstudiante(estudiante);
+
+	Estudiante e = g.getEstudianteReal(estudiante);
+
+	Asignatura nueva = PlanEstudio.getInstancia().buscarAsignatura(asig);
+	if (nueva == null)
+		throw new IllegalArgumentException("La asignatura no existe en el plan de estudio.");
+
+	boolean corresponde = nueva.getAnio() == anioAcademico;
+
+	if (!corresponde) {
+		corresponde = asig.equalsIgnoreCase(e.getArrastre1()) || asig.equalsIgnoreCase(e.getArrastre2());
+	}
+
+	if (!corresponde)
+		throw new IllegalArgumentException( "La asignatura no corresponde al año del estudiante " + "ni a sus arrastres.");
+
+	g.modificarEvaluacion( estudiante, asignatura,asig, notaF, notaR, abon);
+
+}
 
 }
 

@@ -79,12 +79,12 @@ public class PlanEstudio {
 		return asignaturas.get(asignatura);
 	}
 
-	public ArrayList<String> getAsignaturasAnio(int anio){
+	public ArrayList<String> getAsignaturasAnio(int anio, int semestre){
 
 		ArrayList<String> nombres = new  ArrayList<String> ();
 
 		for(Asignatura a : asignaturas){
-			if(a.getAnio() == anio)
+			if(a.getAnio() == anio && a.getSemestre() == semestre)
 				nombres.add(a.getNombre());
 		}
 

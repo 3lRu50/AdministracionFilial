@@ -302,7 +302,8 @@ public class AgregarNota extends JDialog {
 
 		ArrayList<String> asignaturas = new ArrayList<String>();
 
-		ArrayList<String> delAnio = plan.getAsignaturasAnio(anio);
+		ArrayList<String> delAnio = plan.getAsignaturasAnio(anio,1);
+		delAnio.addAll(plan.getAsignaturasAnio(anio-1,2));
 		ArrayList<String> deArrastre = e.getArrastres();
 
 		asignaturas.addAll(delAnio);

@@ -134,7 +134,15 @@ public final class Filial {
 		return anios.get(anio-1).getEstudiante(grupo, pEstudiante);
 
 	}
-
+	//obtener nombre profesores
+	public ArrayList<String> getNombreProfesores(){
+		return colectivoTrabajadores.getNombreProfesores();
+	}
+	
+	public Profesor buscarProfesor(String nombre){
+		return colectivoTrabajadores.buscarProfesor(nombre);
+	}
+	
 
 	///metodos para listas
 	public ArrayList<Profesor> getProfesores(){
@@ -406,7 +414,8 @@ public final class Filial {
 
 	public ArrayList<String> getAsignaturasAEvaluar(int anio, int grupo, int estudiante) {
 		validacionAnioEnRango(anio);
-		ArrayList<String> asignaturas = planEstudio.getAsignaturasAnio(anio-1);
+		ArrayList<String> asignaturas = planEstudio.getAsignaturasAnio(anio-1,1);
+		asignaturas.addAll(planEstudio.getAsignaturasAnio(anio-1,2));
 
 		return anios.get(anio-1).getAsignaturasAEvaluar(grupo, estudiante, asignaturas);
 	}

@@ -46,6 +46,16 @@ public class Semestre {
 		return gruposArrastre;
 	}
 
+	public ArrayList<String> getGruposArrastreId(){
+
+		ArrayList<String> ids = new ArrayList<String>();
+
+		for(Arrastre a : gruposArrastre)
+			ids.add(a.getId());
+
+		return ids;
+	}
+
 
 	public void agregarEstudianteArrastres(Estudiante e,String a){
 
@@ -149,7 +159,7 @@ public class Semestre {
 
 
 	public void cambiarAsignaturaArrastre(String nombreV, String nombre) {
-		
+
 		boolean noCambiado = true;
 
 		for(int grupo = 0; grupo < gruposArrastre.size() && noCambiado; grupo++){
@@ -159,8 +169,19 @@ public class Semestre {
 				gruposArrastre.get(grupo).setAsignatura(nombre);
 				noCambiado = false;
 			}
+		}
+
 	}
 
+
+	public Grupo buscarGrupo(String nombre) {
+		int i;
+		Grupo g = null;
+		for(i=0; i < gruposArrastre.size() && g == null;i++){
+			if(gruposArrastre.get(i).getId() == nombre)
+				g = gruposArrastre.get(i);
+		}
+		return g;
 	}
 
 }

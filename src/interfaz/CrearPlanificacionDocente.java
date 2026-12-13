@@ -23,6 +23,7 @@ import logica.*;
 import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JList;
@@ -36,17 +37,18 @@ public class CrearPlanificacionDocente extends JDialog {
 	private Filial filial = Filial.getInstancia();
 	private PlanEstudio plan = PlanEstudio.getInstancia();
 	private Anio anio;
+	private int anioI;
 	private final JPanel contentPanel = new JPanel();
 	private PlanificacionDocente planificacionModificar = null;
 	private JLabel eProfesor;
 	private JLabel Grupo;
 	private JLabel eAsignatura;
-	private JComboBox<Profesor> comboProfesores;
-	private JComboBox<Asignatura> comboAsignatura;
-	private JComboBox<Grupo> comboGrupo;
-	private Profesor profesor = null;
-	private Grupo grupo = null;
-	private Asignatura asignatura = null;
+	private JComboBox<String> comboProfesores;
+	private JComboBox<String> comboAsignatura;
+	private JComboBox<String> comboGrupo;
+	private String profesor = null;
+	private String grupo = null;
+	private String asignatura = null;
 
 
 
@@ -61,6 +63,8 @@ public class CrearPlanificacionDocente extends JDialog {
 		super(principal,true);
 		planificacionModificar = p;
 		anio = filial.getAnio(a);
+		anioI = a;
+		
 		setTitle(planificacionModificar == null? "Crear Planificación Docente" : "Modificar Planificación Docente");
 		setBounds(100, 100, 500, 500);
 		setLocationRelativeTo(null);
@@ -181,9 +185,9 @@ public class CrearPlanificacionDocente extends JDialog {
 	private void agregarPlanificacion(){
 
 		boolean datoIncorrecto = false;
-		profesor = (Profesor) comboProfesores.getSelectedItem();
-		grupo = (Grupo) comboGrupo.getSelectedItem();
-		asignatura = (Asignatura) comboAsignatura.getSelectedItem();
+		profesor = (String) comboProfesores.getSelectedItem();
+		grupo = (String) comboGrupo.getSelectedItem();
+		asignatura = (String) comboAsignatura.getSelectedItem();
 
 		if (profesor == null ){
 			eProfesor.setForeground(Color.RED);
@@ -233,8 +237,8 @@ public class CrearPlanificacionDocente extends JDialog {
 
 	private void llenarComboProfesores(){
 
-		if (filial.getProfesores() != null) {
-			for (Profesor p : filial.getProfesores()) {
+		if (filial.getNombreProfesores() != null) {
+			for (String p : filial.getNombreProfesores()) {
 
 				comboProfesores.addItem(p);
 
@@ -250,7 +254,7 @@ public class CrearPlanificacionDocente extends JDialog {
 	private void llenarComboGrupo(){
 
 		if (anio.getGrupos() != null) {
-			for (Grupo g : anio.getGrupos()) {
+			for (String g : anio.getGrupos()) {
 
 				comboGrupo.addItem(g);
 
@@ -266,11 +270,18 @@ public class CrearPlanificacionDocente extends JDialog {
 	private void llenarComboAsignatura(){
 
 		if (plan.getAsignaturas() != null) {
-			for (Asignatura a : plan.getAsignaturas()) {
+			
+			ArrayList<String> asignaturas = new ArrayList<String>();
+			asignaturas.addAll(plan.getAsignaturasAnio(anioI, 1));
+			asignaturas.addAll(plan.getAsignaturasAnio(anioI, 2));
+			if(anioI != 1){
+			asignaturas.addAll(plan.getAsignaturasAnio(anioI-1, 1));
+			asignaturas.addAll(plan.getAsignaturasAnio(anioI-1, 2));
+			}
+			for (String a : asignaturas) {
 
-				if (anio.getAnio() == a.getAnio() || anio.getAnio() == a.getAnio() + 1) {
 					comboAsignatura.addItem(a);
-				}
+			
 			}
 		} else {
 			JOptionPane.showMessageDialog(this,

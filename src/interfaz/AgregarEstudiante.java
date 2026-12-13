@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.SystemColor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -318,15 +319,17 @@ public class AgregarEstudiante extends JDialog {
 			PlanEstudio plan = PlanEstudio.getInstancia();
 
 			int anioAnterior = anio - 1;
+			ArrayList<String> arr1s = plan.getAsignaturasAnio(anioAnterior, 1);
+			ArrayList<String> arr2s = plan.getAsignaturasAnio(anioAnterior, 2);
 
-			for (Asignatura a : plan.getAsignaturas()) {
-
-				if(a.getAnio() == anioAnterior){
-					if (a.getSemestre() == 1) {
-						comboArrastre1.addItem(a.getNombre());
-					}else if(a.getSemestre() == 2){
-						comboArrastre2.addItem(a.getNombre());
-					}
+			if(arr1s != null){
+				for (String a : arr1s) {
+					comboArrastre1.addItem(a);
+				}
+			}
+			if(arr2s != null){
+				for (String a : arr2s) {
+					comboArrastre2.addItem(a);
 				}
 			}
 		}

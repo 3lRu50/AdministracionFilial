@@ -122,6 +122,26 @@ public class ColectivoTrabajadores {
 		return profes;
 	}
 
+	public ArrayList<String> getNombreProfesores(){
+		ArrayList<String> profes = new ArrayList<>();
+
+		for(Trabajador profe : trabajadores)
+			if(profe instanceof Profesor)
+				profes.add(((Profesor) profe).getNombre());
+
+		return profes;
+	}
+	public Profesor buscarProfesor(String nombre){
+		Profesor p = null;
+		int i;
+		if(nombre != null){
+			for(i = 0; i < getProfesores().size() && p == null; i++){
+				if(nombre.equalsIgnoreCase(getProfesores().get(i).getNombre()))
+					p = getProfesores().get(i);
+			}
+		}
+		return p;
+	}
 
 	public ArrayList<NoDocente> getNoDocentes(){
 		ArrayList<NoDocente> noDocentes = new ArrayList<>();
