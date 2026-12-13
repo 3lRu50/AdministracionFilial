@@ -8,10 +8,14 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 
 
+
+
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+
+import logica.Inicializadora;
 
 
 public class Principal extends JFrame {
@@ -59,6 +63,15 @@ public class Principal extends JFrame {
 				System.exit(0);
 			}
 		});
+		
+		JMenuItem mntmInicializar = new JMenuItem("Inicializar");
+		mntmInicializar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				Inicializadora.inicializar();
+				actualizar();
+			}
+		});
+		mnSistema.add(mntmInicializar);
 		mnSistema.add(mntmSalir);
 
 		final JMenu mnAos = new JMenu("A\u00F1os");
