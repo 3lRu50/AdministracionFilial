@@ -68,7 +68,7 @@ public class Evaluacion {
 
 
 	public boolean isAprobadoPF() {
-		return nota1 > 2;
+		return !abonado && nota1 > 2;
 	}
 
 	public boolean isAprobadoRe() {
