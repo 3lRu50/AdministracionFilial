@@ -1,5 +1,6 @@
 package logica;
 
+import static logica.Anio.validacionSemestreEnRango;
 import java.util.ArrayList;
 
 public class PlanEstudio {
@@ -80,13 +81,13 @@ public class PlanEstudio {
 	}
 
 	public ArrayList<String> getAsignaturasAnio(int anio, int semestre){
+		validacionSemestreEnRango(semestre);
+		
+		ArrayList<String> nombres = new  ArrayList<String>();
 
-		ArrayList<String> nombres = new  ArrayList<String> ();
-
-		for(Asignatura a : asignaturas){
+		for(Asignatura a : asignaturas)
 			if(a.getAnio() == anio && a.getSemestre() == semestre)
-				nombres.add(a.getNombre());
-		}
+				nombres.add( a.getNombre() );
 
 		return nombres;
 	}

@@ -273,7 +273,12 @@ public class Estudiante extends Persona {
 	}
 
 	public ArrayList<String> getAsignaturasAEvaluar(ArrayList<String> asignaturas) {
-
+		if(!arrastre1.equals(""))
+			asignaturas.add(arrastre1);
+		
+		if(!arrastre2.equals(""))
+			asignaturas.add(arrastre2);
+			
 		for(Evaluacion e : notas){
 			boolean borrada = false;
 
