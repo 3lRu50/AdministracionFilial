@@ -72,7 +72,8 @@ public class Evaluacion {
 	}
 
 	public boolean isAprobadoRe() {
-		return nota2 > 2;
+		return nota2 > 2 && nota1 == 2;
+		
 	}
 
 	public boolean fueSubirNotas() {
