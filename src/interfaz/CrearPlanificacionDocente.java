@@ -60,7 +60,7 @@ public class CrearPlanificacionDocente extends JDialog {
 		planificacionModificar = p;
 		anio = filial.getAnio(a);
 		anioI = a;
-		
+
 		setTitle(planificacionModificar == null? "Crear Planificación Docente" : "Modificar Planificación Docente");
 		setBounds(100, 100, 500, 500);
 		setLocationRelativeTo(null);
@@ -126,7 +126,7 @@ public class CrearPlanificacionDocente extends JDialog {
 		comboProfesores.setSelectedIndex(-1);
 		panelDatos.add(comboProfesores);
 
-		
+
 
 		comboGrupo = new JComboBox<>();
 		comboGrupo.setBounds(20, 121, 218, 20);
@@ -166,6 +166,7 @@ public class CrearPlanificacionDocente extends JDialog {
 		btnAgregar.setToolTipText("agregar");
 		btnAgregar.setBounds(222, 244, 115, 37);
 		panelDatos.add(btnAgregar);
+		getRootPane().setDefaultButton(btnAgregar);
 
 		if (planificacionModificar != null) {
 
@@ -205,6 +206,10 @@ public class CrearPlanificacionDocente extends JDialog {
 		}
 		else
 			eAsignatura.setForeground(Color.BLACK);
+		
+		if (datoIncorrecto)
+			JOptionPane.showMessageDialog(CrearPlanificacionDocente.this, "No pueden estar vacíos los campos marcados en rojo.","Error", JOptionPane.ERROR_MESSAGE);
+
 
 		if(!datoIncorrecto){
 			try {
@@ -233,7 +238,7 @@ public class CrearPlanificacionDocente extends JDialog {
 
 	private void llenarComboProfesores(){
 
-		if (filial.getNombreProfesores() != null) {
+		if (filial.getNombreProfesores().size() > 0) {
 			for (String p : filial.getNombreProfesores()) {
 
 				comboProfesores.addItem(p);
@@ -264,28 +269,30 @@ public class CrearPlanificacionDocente extends JDialog {
 	}
 
 	private void llenarComboAsignatura(){
+		boolean hayAsig = true;
 
-		if (plan.getAsignaturas() != null) {
-			
+		if (plan.hayAsignaturas()) {
+
 			ArrayList<String> asignaturas = new ArrayList<String>();
 			asignaturas.addAll(plan.getAsignaturasAnio(anioI, 1));
 			asignaturas.addAll(plan.getAsignaturasAnio(anioI, 2));
 			if(anioI != 1){
-			asignaturas.addAll(plan.getAsignaturasAnio(anioI-1, 1));
-			asignaturas.addAll(plan.getAsignaturasAnio(anioI-1, 2));
+				asignaturas.addAll(plan.getAsignaturasAnio(anioI-1, 1));
+				asignaturas.addAll(plan.getAsignaturasAnio(anioI-1, 2));
 			}
 			for (String a : asignaturas) {
 
-					comboAsignatura.addItem(a);
-			
+				comboAsignatura.addItem(a);
+
 			}
 		} else {
 			JOptionPane.showMessageDialog(this,
 					"No hay asignaturas.",
 					"Advertencia",
 					JOptionPane.WARNING_MESSAGE);
-		}
-		if (comboAsignatura.getItemCount() == 0) {
+			hayAsig = false;
+		} 
+		if (comboAsignatura.getItemCount() == 0 && hayAsig) {
 			JOptionPane.showMessageDialog(this,
 					"No hay asignaturas para este año.",
 					"Advertencia",
