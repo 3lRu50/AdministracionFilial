@@ -137,6 +137,7 @@ public class IniciarSesion extends JFrame {
 		});
 		botonIngresar.setBounds(104, 361, 140, 40);
 		loginPanel.add(botonIngresar);
+		getRootPane().setDefaultButton(botonIngresar);
 
 
 	}

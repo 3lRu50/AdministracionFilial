@@ -205,6 +205,7 @@ public class AgregarEstudiante extends JDialog {
 		btnAgregar.setToolTipText("agregar");
 		btnAgregar.setBounds(213, 315, 115, 37);
 		panelDatos.add(btnAgregar);
+		getRootPane().setDefaultButton(btnAgregar);
 
 
 		if (estudianteModificar != null) {

@@ -212,6 +212,7 @@ public class AgregarNota extends JDialog {
 		btnAgregar.setToolTipText("agregar");
 		btnAgregar.setBounds(219, 151, 118, 30);
 		panelDatos.add(btnAgregar);
+		getRootPane().setDefaultButton(btnAgregar);
 
 		if (evaluacionModificar != null) {
 			comboAsignatura.setSelectedItem( evaluacionModificar.getAsignatura());
@@ -300,7 +301,7 @@ public class AgregarNota extends JDialog {
 		ArrayList<String> asignaturas = new ArrayList<String>();
 
 		ArrayList<String> delAnio = plan.getAsignaturasAnio(anio,1);
-		delAnio.addAll(plan.getAsignaturasAnio(anio-1,2));
+		delAnio.addAll(plan.getAsignaturasAnio(anio,2));
 		ArrayList<String> deArrastre = e.getArrastres();
 
 		asignaturas.addAll(delAnio);

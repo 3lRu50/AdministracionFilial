@@ -195,6 +195,7 @@ public class AgregarAsignatura extends JDialog {
 		btnAgregar.setToolTipText("agregar");
 		btnAgregar.setBounds(216, 213, 115, 37);
 		panelDatos.add(btnAgregar);
+		getRootPane().setDefaultButton(btnAgregar);
 
 		if (asignaturaModificar != null) {
 

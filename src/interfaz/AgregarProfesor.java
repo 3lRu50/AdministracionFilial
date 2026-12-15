@@ -235,6 +235,7 @@ public class AgregarProfesor extends JDialog {
 		btnAgregar.setToolTipText("agregar");
 		btnAgregar.setBounds(215, 358, 115, 37);
 		panelDatos.add(btnAgregar);
+		getRootPane().setDefaultButton(btnAgregar);
 		
 		if (profesorModificar != null) {
 			textId.setText(profesorModificar.getCarnetId());

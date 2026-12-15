@@ -11,22 +11,16 @@ public class Asignatura {
 
 
 	public Asignatura(String nombre, int anio, int semestre, int horasLectivas){
-
-
-
 		setNombre(nombre);
 		setAnio(anio);
 		setSemestre(semestre);
 		setHorasLect(horasLectivas);
-
 	}
-
-
 
 	public String getNombre(){
 		return nombre;
 	}
-
+	
 	public void setNombre(String nombre){
 
 		stringValido("nombre", nombre);
@@ -34,7 +28,6 @@ public class Asignatura {
 			throw new IllegalArgumentException("ERROR: el nombre debe tener solo letras o números("+ nombre + ")");
 
 		this.nombre = nombre;
-
 	}
 
 	public int getAnio(){
@@ -95,7 +88,7 @@ public class Asignatura {
 
 				Asignatura otra = (Asignatura) obj;
 
-				if (!nombre.equalsIgnoreCase(otra.nombre) || anio != otra.anio || semestre != otra.semestre) {
+				if (!nombre.equalsIgnoreCase(otra.nombre)) {
 					iguales = false;
 				}
 			}
@@ -108,9 +101,5 @@ public class Asignatura {
 	public Asignatura clone(){
 		return new Asignatura(nombre, anio, semestre, horasLectivas);
 	}
-	@Override
-	public String toString(){
-		return this.nombre;
-	}	
 
 }

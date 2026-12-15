@@ -68,17 +68,11 @@ public class PlanEstudio {
 		}
 		return a;
 	}
-
-	public Asignatura eliminarAsignatura(int asignatura) {
-		if(asignatura > asignaturas.size() || asignatura < 0)
-			throw new IllegalArgumentException("ERROR: las asignaturas deben estar entre 0 y "+ (asignaturas.size()-1));
-		
-		return asignaturas.remove(asignatura);
-	}
+	
 	public Asignatura obtenerAsignatura(int asignatura) {
 		return asignaturas.get(asignatura);
 	}
-
+	
 	public ArrayList<String> getAsignaturasAnio(int anio, int semestre){
 
 		ArrayList<String> nombres = new  ArrayList<String> ();
@@ -90,6 +84,14 @@ public class PlanEstudio {
 
 		return nombres;
 	}
+
+	public Asignatura eliminarAsignatura(int asignatura) {
+		if(asignatura > asignaturas.size() || asignatura < 0)
+			throw new IllegalArgumentException("ERROR: las asignaturas deben estar entre 0 y "+ (asignaturas.size()-1));
+
+		return asignaturas.remove(asignatura);
+	}
+	
 
 	public boolean hayAsignaturas() {
 		return asignaturas.size() > 0;
@@ -116,6 +118,6 @@ public class PlanEstudio {
 
 	}
 	public Asignatura obtenerAsignaturaIndex(int asignatura) {
-	    return asignaturas.get(asignatura);
+		return asignaturas.get(asignatura);
 	}
 }
