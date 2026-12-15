@@ -53,27 +53,27 @@ public class ConsejoDireccion extends JPanel {
 		JLabel lblDirector = new JLabel("Director: " + Filial.getInstancia().getDirector());
 		panel.add(lblDirector);
 		lblDirector.setHorizontalAlignment(SwingConstants.CENTER);
-		lblDirector.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblDirector.setFont(new Font("Tahoma", Font.BOLD, 15));
 		
 		JLabel lblSubirector = new JLabel("SubDi. Docente\r\n: " + Filial.getInstancia().getSubdirectorDocente());
 		panel.add(lblSubirector);
 		lblSubirector.setHorizontalAlignment(SwingConstants.CENTER);
-		lblSubirector.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblSubirector.setFont(new Font("Tahoma", Font.BOLD, 15));
 		
 		JLabel lblSubirectorDeInvestigaciones = new JLabel("SubDi. de Investigaciones y Posgrados: " + Filial.getInstancia().getSubdirInvestigacionPosgrado());
 		panel.add(lblSubirectorDeInvestigaciones);
 		lblSubirectorDeInvestigaciones.setHorizontalAlignment(SwingConstants.CENTER);
-		lblSubirectorDeInvestigaciones.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblSubirectorDeInvestigaciones.setFont(new Font("Tahoma", Font.BOLD, 15));
 		
 		JLabel lblSubdiExtensinUniversitaria = new JLabel("SubDi. Extensi\u00F3n Universitaria: " + Filial.getInstancia().getSubdirExtensionUniv());
 		panel.add(lblSubdiExtensinUniversitaria);
 		lblSubdiExtensinUniversitaria.setHorizontalAlignment(SwingConstants.CENTER);
-		lblSubdiExtensinUniversitaria.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblSubdiExtensinUniversitaria.setFont(new Font("Tahoma", Font.BOLD, 15));
 		
 		JLabel lblJefeDeLaboratorio = new JLabel("Jefe de Laboratorio: " + Filial.getInstancia().getJefeLaboratorios());
 		panel.add(lblJefeDeLaboratorio);
 		lblJefeDeLaboratorio.setHorizontalAlignment(SwingConstants.CENTER);
-		lblJefeDeLaboratorio.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblJefeDeLaboratorio.setFont(new Font("Tahoma", Font.BOLD, 15));
 
 	}
 	

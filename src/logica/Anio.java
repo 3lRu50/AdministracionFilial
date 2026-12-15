@@ -462,7 +462,7 @@ public class Anio {
 		return semestre >= 1 && semestre <= 2;
 	}
 
-	public void validacionSemestreEnRango(int semestre){
+	public static void validacionSemestreEnRango(int semestre){
 		if(!semestreEnRango(semestre))
 			throw new IllegalArgumentException("ERROR: el semestre debe ser un entero entre 1 y 2");
 	}

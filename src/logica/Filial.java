@@ -57,6 +57,7 @@ public final class Filial {
 
 		colectivoTrabajadores.addNoDocente(carnetId, nombre, direccion, salarioBase, areaLaboral);
 	}
+	
 
 
 
@@ -413,8 +414,9 @@ public final class Filial {
 
 	public ArrayList<String> getAsignaturasAEvaluar(int anio, int grupo, int estudiante) {
 		validacionAnioEnRango(anio);
-		ArrayList<String> asignaturas = planEstudio.getAsignaturasAnio(anio-1,1);
-		asignaturas.addAll(planEstudio.getAsignaturasAnio(anio-1,2));
+		ArrayList<String> asignaturas = planEstudio.getAsignaturasAnio(anio, 1);
+		
+		asignaturas.addAll( planEstudio.getAsignaturasAnio(anio, 2) );
 
 		return anios.get(anio-1).getAsignaturasAEvaluar(grupo, estudiante, asignaturas);
 	}
