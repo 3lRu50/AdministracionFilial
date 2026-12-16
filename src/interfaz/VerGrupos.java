@@ -28,7 +28,7 @@ public class VerGrupos extends JPanel implements CargarTabla{
 		setLayout(new BorderLayout(0, 0));
 		grupo = 1;
 
-		label = new JLabel("Ver estudiantes | a\u00F1o "+ anio +", grupo IF-"+ anio + grupo);
+		label = new JLabel("Ver estudiantes | a\u00F1o "+ anio +", grupo IF-"+ ((anio-1)*4 + grupo));
 		label.setOpaque(true);
 		label.setHorizontalTextPosition(SwingConstants.CENTER);
 		label.setHorizontalAlignment(SwingConstants.CENTER);
@@ -41,7 +41,7 @@ public class VerGrupos extends JPanel implements CargarTabla{
 		tabbedPane.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				int grupoNuevo = tabbedPane.getSelectedIndex() + 1;
-				label.setText( label.getText().replace(  "IF-"+ anio+grupo,    "IF-"+anio+grupoNuevo  ));
+				label.setText( label.getText().replace(  "IF-"+ ((anio-1)*4 + grupo),    "IF-"+ ((anio-1)*4 + grupoNuevo)  ));
 				
 				
 				grupo = grupoNuevo;
@@ -52,7 +52,7 @@ public class VerGrupos extends JPanel implements CargarTabla{
 
 		for(int grupo = 1; grupo <= 4; grupo++){
 			VerEstudiantes verEstudiantes = new VerEstudiantes(padre, anio, grupo);
-			tabbedPane.addTab("IF" + anio + grupo, verEstudiantes);
+			tabbedPane.addTab("IF-" + ((anio-1)*4 + grupo), verEstudiantes);
 		}
 	}
 	
