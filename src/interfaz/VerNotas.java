@@ -119,7 +119,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 		});
 		btnAgregarNota.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				AgregarNota dialogo = new AgregarNota(padre, VerNotas.this, anio, grupo, estudiante);
+				AgregarNota dialogo = new AgregarNota(VerNotas.this, anio, grupo, estudiante);
 
 				dialogo.setVisible(true);
 			}

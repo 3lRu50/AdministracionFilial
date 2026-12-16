@@ -38,7 +38,7 @@ public class AgregarNota extends JDialog {
 	private int grupo;
 	private int estudiante;
 	private Evaluacion evaluacionModificar;
-	private Principal padre;
+	private VerNotas padre;
 	private Estudiante e;
 	private Filial filial = Filial.getInstancia();
 	private PlanEstudio plan = PlanEstudio.getInstancia();
@@ -53,13 +53,13 @@ public class AgregarNota extends JDialog {
 	private JLabel nRe;
 
 
-	public AgregarNota(Principal principal, final CargarTabla panel,int anio, int grupo, int estudiante) {
+	public AgregarNota(VerNotas verNotas,int anio, int grupo, int estudiante) {
 
-		this(principal, panel, anio, grupo, estudiante, null);
+		this(verNotas, anio, grupo, estudiante, null);
 	}
-	public AgregarNota(Principal principal, final CargarTabla panel, int anio, int grupo, int estudiante,Evaluacion evaluacion) {
-		super(principal,true);
-		padre = principal;
+	public AgregarNota(VerNotas verNotas, int anio, int grupo, int estudiante,Evaluacion evaluacion) {
+		super(verNotas,true);
+		padre = verNotas;
 		this.anio = anio;
 		this.grupo = grupo;
 		this.evaluacionModificar = evaluacion;
@@ -206,7 +206,7 @@ public class AgregarNota extends JDialog {
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarNota();
-				panel.cargarTabla();
+				padre.cargarTabla();
 			}
 		});
 		btnAgregar.setToolTipText("agregar");
