@@ -158,21 +158,9 @@ public class Anio {
 		return encontrado;
 	}
 
-	public void crearPlanificacion(String profesorS, String asignaturaS, String grupoS){
+	public void crearPlanificacion(Profesor profesor, Asignatura asignatura, String grupoS){
 
-		if(asignaturaS == null || asignaturaS.trim().isEmpty()){
-			throw new IllegalArgumentException("Error. Debe ingresar una signatura");
-		}
-		if(profesorS == null || profesorS.trim().isEmpty()){
-			throw new IllegalArgumentException("Error. Debe ingresar un profesor");
-		}
-		if(grupoS == null || grupoS.trim().isEmpty()){
-			throw new IllegalArgumentException("Error. Debe ingresar un grupo");
-		}
-		
 
-		Asignatura asignatura = PlanEstudio.getInstancia().buscarAsignatura(asignaturaS);
-		Profesor profesor = Filial.getInstancia().buscarProfesor(profesorS);
 		Grupo grupo = buscarGrupo(grupoS);
 		if ( profesor == null || asignatura == null || grupo == null) {
 			throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
@@ -473,22 +461,10 @@ public class Anio {
 			throw new IllegalArgumentException("ERROR: el semestre debe ser un entero entre 1 y 2");
 	}
 
-	public void modificarPlanificacion(PlanificacionDocente planificacionModificar, String profesorS,String asignaturaS, String grupoS) {
+	public void modificarPlanificacion(PlanificacionDocente planificacionModificar,Profesor profesor,Asignatura asignatura, String grupoS) {
 
-		if(asignaturaS == null || asignaturaS.trim().isEmpty()){
-			throw new IllegalArgumentException("Error. Debe ingresar una signatura");
-		}
-	if(profesorS == null || profesorS.trim().isEmpty()){
-		throw new IllegalArgumentException("Error. Debe ingresar un profesor");
-	}
-	if(grupoS == null || grupoS.trim().isEmpty()){
-		throw new IllegalArgumentException("Error. Debe ingresar un grupo");
-	}
-
-	Asignatura asignatura = PlanEstudio.getInstancia().buscarAsignatura(asignaturaS);
-	Profesor profesor = Filial.getInstancia().buscarProfesor(profesorS);
+		
 	Grupo grupo = buscarGrupo(grupoS);
-
 
 
 	if (planificacionModificar == null || profesor == null || asignatura == null || grupo == null) {

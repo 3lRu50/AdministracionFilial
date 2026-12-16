@@ -49,6 +49,9 @@ public class CrearPlanificacionDocente extends JDialog {
 
 
 
+	/**
+	 * @wbp.parser.constructor
+	 */
 	public CrearPlanificacionDocente(Principal principal,
 			final CargarTabla panel, int a) {
 
@@ -137,7 +140,7 @@ public class CrearPlanificacionDocente extends JDialog {
 
 
 		comboAsignatura = new JComboBox<>();
-		comboAsignatura.setBounds(30, 183, 218, 20);
+		comboAsignatura.setBounds(20, 180, 218, 20);
 		llenarComboAsignatura();
 		comboAsignatura.setSelectedIndex(-1);
 		panelDatos.add(comboAsignatura);
@@ -214,12 +217,12 @@ public class CrearPlanificacionDocente extends JDialog {
 		if(!datoIncorrecto){
 			try {
 				if (planificacionModificar == null) {
-					anio.crearPlanificacion(profesor, asignatura, grupo);
+					filial.crearPlanificacionDocente(anioI,profesor, asignatura, grupo);
 					JOptionPane.showMessageDialog(this, "Planificacion Docente agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
 					limpiarCampos();
 				} else {
 
-					anio.modificarPlanificacion(planificacionModificar, profesor, asignatura,grupo);
+					filial.modificarPlanificacionDocente(anioI,planificacionModificar, profesor, asignatura,grupo);
 					JOptionPane.showMessageDialog(this, "Planificación Docente modificada exitosamente", "Éxito",JOptionPane.INFORMATION_MESSAGE);
 					dispose();
 				}

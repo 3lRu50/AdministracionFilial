@@ -8,6 +8,10 @@ import java.util.ArrayList;
 
 
 
+
+
+
+
 import enums.AreaLaboral;
 import enums.CargoConsejoDirectivo;
 import enums.CategoriaCientifica;
@@ -56,6 +60,28 @@ public final class Filial {
 		validacionCarnetYaRegistrado(carnetId);
 
 		colectivoTrabajadores.addNoDocente(carnetId, nombre, direccion, salarioBase, areaLaboral);
+	}
+	
+	public void crearPlanificacionDocente(int anio, String asignaturaS, String profesorS, String grupoS){
+		validacionAnioEnRango(anio);
+		if(asignaturaS == null || asignaturaS.trim().isEmpty()){
+			throw new IllegalArgumentException("Error. Debe ingresar una signatura");
+		}
+		if(profesorS == null || profesorS.trim().isEmpty()){
+			throw new IllegalArgumentException("Error. Debe ingresar un profesor");
+		}
+		if(grupoS == null || grupoS.trim().isEmpty()){
+			throw new IllegalArgumentException("Error. Debe ingresar un grupo");
+		}
+		
+
+		Asignatura asignatura = planEstudio.buscarAsignatura(asignaturaS);
+		Profesor profesor = buscarProfesor(profesorS);
+		if ( profesor == null || asignatura == null) {
+			throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
+		}
+		anios.get(anio-1).crearPlanificacion(profesor, asignatura, grupoS);
+		
 	}
 	
 
@@ -291,7 +317,27 @@ public final class Filial {
 				anios.get(anioV).eliminarAsignaturaArrastre(nombreV, semestreV);
 		}
 	}
+	public void modificarPlanificacionDocente(int anio,PlanificacionDocente planificacionModificar, String profesorS,String asignaturaS, String grupoS){
+		validacionAnioEnRango(anio);
+		
+		if(asignaturaS == null || asignaturaS.trim().isEmpty()){
+			throw new IllegalArgumentException("Error. Debe ingresar una signatura");
+		}
+	if(profesorS == null || profesorS.trim().isEmpty()){
+		throw new IllegalArgumentException("Error. Debe ingresar un profesor");
+	}
+	if(grupoS == null || grupoS.trim().isEmpty()){
+		throw new IllegalArgumentException("Error. Debe ingresar un grupo");
+	}
 
+	Asignatura asignatura = planEstudio.buscarAsignatura(asignaturaS);
+	Profesor profesor = buscarProfesor(profesorS);
+	if (planificacionModificar == null || profesor == null || asignatura == null) {
+		throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
+	}
+	
+	
+	}
 
 
 

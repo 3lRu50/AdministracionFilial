@@ -57,6 +57,9 @@ public class AgregarAsignatura extends JDialog {
 
 
 
+	/**
+	 * @wbp.parser.constructor
+	 */
 	public AgregarAsignatura(Principal principal, final CargarTabla panel) {
 		this(principal, panel, null);
 	}
