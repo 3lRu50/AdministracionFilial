@@ -1,5 +1,7 @@
 package interfaz;
 
+import static javax.swing.JOptionPane.*;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
@@ -19,6 +21,7 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
 import javax.swing.border.EmptyBorder;
+
 import logica.Filial;
 
 public class VerEstudiantes extends JPanel implements CargarTabla{
@@ -94,9 +97,19 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				int estudiante = table.getSelectedRow();
 
+				String mensaje =    "Si un estudiante es eliminado, también lo serán " +
+									"las evaluaciones relacionadas." +
+									"\n¿Desea eliminar el estudiante?";
+				int respuesta = NO_OPTION;
+
 				if(estudiante != -1){
-					modelo.deleteEstudiante(estudiante);
-					filial.eliminarEstudiante(anio, grupo, estudiante);
+					respuesta = showConfirmDialog(padre, mensaje, "Advertencia",YES_NO_OPTION, WARNING_MESSAGE);
+
+
+					if(YES_OPTION == respuesta){
+						modelo.deleteEstudiante(estudiante);
+						filial.eliminarEstudiante(anio, grupo, estudiante);
+					}
 				}
 			}
 		});

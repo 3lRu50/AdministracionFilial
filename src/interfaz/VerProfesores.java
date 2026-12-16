@@ -1,5 +1,10 @@
 package interfaz;
 
+import static javax.swing.JOptionPane.NO_OPTION;
+import static javax.swing.JOptionPane.WARNING_MESSAGE;
+import static javax.swing.JOptionPane.YES_NO_OPTION;
+import static javax.swing.JOptionPane.showConfirmDialog;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -32,7 +37,7 @@ public class VerProfesores extends JPanel implements CargarTabla{
 	private static final long serialVersionUID = 1L;
 	private JTable table;
 	private ProfesorTableModel modelo;
-	
+
 
 	/**
 	 * Create the panel.
@@ -40,7 +45,7 @@ public class VerProfesores extends JPanel implements CargarTabla{
 	public VerProfesores(final Principal padre) {
 		setBounds(100,100, 700, 500);
 		setLayout(new BorderLayout(0, 0));
-		
+
 		JLabel lblVerAsignaturas = new JLabel("Ver profesores");
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 65));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
@@ -48,22 +53,22 @@ public class VerProfesores extends JPanel implements CargarTabla{
 		lblVerAsignaturas.setOpaque(true);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
 		add(lblVerAsignaturas, BorderLayout.NORTH);
-		
+
 		JPanel panel = new JPanel();
 		add(panel, BorderLayout.CENTER);
 		panel.setLayout(new BorderLayout(0, 0));
-		
+
 		JPanel panel_1 = new JPanel();
 		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
 		panel.add(panel_1, BorderLayout.NORTH);
 		panel_1.setLayout(new GridLayout(0, 3, 150, 0));
-		
+
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.setPreferredSize(new Dimension(90, 40));
 		btnAgregar.setMinimumSize(new Dimension(90, 40));
 		btnAgregar.setMaximumSize(new Dimension(90, 40));
 		panel_1.add(btnAgregar);
-		
+
 		JButton btnModificar = new JButton("Modificar");
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -80,7 +85,7 @@ public class VerProfesores extends JPanel implements CargarTabla{
 		btnModificar.setMinimumSize(new Dimension(90, 40));
 		btnModificar.setMaximumSize(new Dimension(90, 40));
 		panel_1.add(btnModificar);
-		
+
 		JButton btnEliminar = new JButton("Eliminar");
 		btnEliminar.setPreferredSize(new Dimension(90, 40));
 		btnEliminar.setMinimumSize(new Dimension(90, 40));
@@ -91,9 +96,19 @@ public class VerProfesores extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				int profe = table.getSelectedRow();
 
+				String mensaje =    "Si un profesor es eliminado, también serán las " +
+						"planificaciones docentes relacionadas." +
+						"\n¿Desea eliminar el profesor?";
+				int respuesta = NO_OPTION;
+
 				if(profe != -1){
-					modelo.deleteProfesor(profe);
-					filial.eliminarProfesor(profe);
+					respuesta = showConfirmDialog(padre, mensaje, "Advertencia",YES_NO_OPTION, WARNING_MESSAGE);
+
+
+					if(YES_NO_OPTION == respuesta){
+						modelo.deleteProfesor(profe);
+						filial.eliminarProfesor(profe);
+					}
 				}
 			}
 		});
@@ -103,24 +118,24 @@ public class VerProfesores extends JPanel implements CargarTabla{
 				dialogo.setVisible(true);
 			}
 		});
-		
+
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
 		panel.add(scrollPane);
-		
+
 		table = new JTable();
 		modelo = new ProfesorTableModel();
 		table.setModel(modelo);
 		scrollPane.setViewportView(table);
-		
+
 		cargarTabla();
 	}
-	
-	
+
+
 	@Override
 	public void cargarTabla(){
 		modelo.setRowCount(0);
-		
+
 		for(Profesor profe : filial.getProfesores())
 			modelo.addProfesor(profe.getCarnetId(), profe.getNombre(), profe.getDireccion(), profe.calcularSalario() +"", profe.getCatCientifica().name(), profe.getCatDocente().name(), profe.getCentroLaboral(), profe.getOrganismo());
 	}

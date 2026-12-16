@@ -26,6 +26,7 @@ import logica.Evaluacion;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.GridLayout;
+import static javax.swing.JOptionPane.*;
 
 public class VerNotas extends JDialog implements CargarTabla{
 
@@ -44,6 +45,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 	 */
 	public VerNotas(final Principal padre, final int anio, final int grupo, final int estudiante) {
 		super(padre, true);
+		setAlwaysOnTop(true);
 		if(anio > 6 || anio < 1)
 			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
 		if(grupo > 4 || grupo < 1)
@@ -99,10 +101,17 @@ public class VerNotas extends JDialog implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				int evaluacion = table.getSelectedRow();
 
-				if(evaluacion != -1){
-					modelo.deleteEvaluacion(evaluacion);
+				String mensaje =    "\n¿Está seguro de eliminar la nota?";
+				int respuesta = NO_OPTION;
 
-					filial.eliminarEvaluacion(anio, grupo, estudiante, evaluacion);
+				if(evaluacion != -1){
+					respuesta = showConfirmDialog(VerNotas.this, mensaje, "Advertencia",YES_NO_OPTION, WARNING_MESSAGE);
+
+
+					if(YES_OPTION == respuesta){
+						modelo.deleteEvaluacion(evaluacion);
+						filial.eliminarEvaluacion(anio, grupo, estudiante, evaluacion);
+					}
 				}
 			}
 		});
@@ -113,7 +122,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 				dialogo.setVisible(true);
 			}
 		});
-		
+
 		{
 			JPanel buttonPane = new JPanel();
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));

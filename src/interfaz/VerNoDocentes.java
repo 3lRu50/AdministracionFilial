@@ -1,5 +1,7 @@
 package interfaz;
 
+import static javax.swing.JOptionPane.*;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -39,7 +41,7 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 	public VerNoDocentes(final Principal padre){
 		setBounds(100,100, 700, 500);
 		setLayout(new BorderLayout(0, 0));
-		
+
 		JLabel lblVerAsignaturas = new JLabel("Ver no docentes");
 		lblVerAsignaturas.setBorder(new EmptyBorder(1, 1, 1, 1));
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 65));
@@ -48,19 +50,19 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 		lblVerAsignaturas.setOpaque(true);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
 		add(lblVerAsignaturas, BorderLayout.NORTH);
-		
+
 		JPanel panel = new JPanel();
 		add(panel, BorderLayout.CENTER);
 		panel.setLayout(new BorderLayout(0, 0));
-		
+
 		JPanel panel_1 = new JPanel();
 		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
 		panel.add(panel_1, BorderLayout.NORTH);
 		panel_1.setLayout(new GridLayout(0, 3, 150, 0));
-		
+
 		JButton btnAgregar = new JButton("Agregar");
 		panel_1.add(btnAgregar);
-		
+
 		JButton btnModificar = new JButton("Modificar");
 		btnModificar.setPreferredSize(new Dimension(90, 40));
 		btnModificar.setMinimumSize(new Dimension(90, 40));
@@ -77,18 +79,18 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 			}
 		});
 		panel_1.add(btnModificar);
-		
+
 		JButton btnEliminar = new JButton("Eliminar");
 
 		btnEliminar.setPreferredSize(new Dimension(90, 40));
 		btnEliminar.setMinimumSize(new Dimension(90, 40));
 		btnEliminar.setMaximumSize(new Dimension(90, 40));
 		panel_1.add(btnEliminar);
-		
+
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
 		panel.add(scrollPane, BorderLayout.CENTER);
-		
+
 		table = new JTable();
 		modelo = new NoDocenteTableModel();
 		table.setModel(modelo);
@@ -98,9 +100,17 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				int noDocente = table.getSelectedRow();
 
+				String mensaje =  "\n¿Desea eliminar el trabajador no docente?";
+				int respuesta = NO_OPTION;
+
 				if(noDocente != -1){
-					modelo.deleteNoDocente(noDocente);
-					filial.eliminarNoDocente(noDocente);
+					respuesta = showConfirmDialog(padre, mensaje, "Advertencia",YES_NO_OPTION, WARNING_MESSAGE);
+
+
+					if(YES_OPTION == respuesta){
+						modelo.deleteNoDocente(noDocente);
+						filial.eliminarNoDocente(noDocente);
+					}
 				}
 			}
 		});
@@ -114,14 +124,14 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 				dialogo.setVisible(true);
 			}
 		});
-		
+
 		cargarTabla();
 	}
-	
+
 	@Override
 	public void cargarTabla(){
 		modelo.setRowCount(0);
-		
+
 		for(NoDocente n : filial.getNoDocentes())
 			modelo.addNoDocente(n.getCarnetId(), n.getNombre(), n.getDireccion(), n.calcularSalario() +"", n.getAreaLaboral().name());
 	}

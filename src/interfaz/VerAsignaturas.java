@@ -1,7 +1,7 @@
 package interfaz;
 
+import static javax.swing.JOptionPane.*;
 import javax.swing.JPanel;
-
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.JScrollPane;
@@ -93,11 +93,19 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				int asignatura = table.getSelectedRow();
 
+				String mensaje =    "Si una asignatura es eliminada, también lo serán las evaluaciones " +
+						"y planificaciones docentes relacionadas." +
+						"\n¿Desea eliminar la asignatura?";
+				int respuesta = NO_OPTION;
+
 				if(asignatura != -1){
+					respuesta = showConfirmDialog(padre, mensaje, "Advertencia",YES_NO_OPTION, WARNING_MESSAGE);
 
-					filial.eliminarAsignatura(asignatura);
-					modelo.deleteAsignatura(asignatura);
 
+					if(YES_OPTION == respuesta){
+						filial.eliminarAsignatura(asignatura);
+						modelo.deleteAsignatura(asignatura);
+					}
 				}
 			}
 		});
