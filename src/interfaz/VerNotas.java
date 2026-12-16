@@ -44,8 +44,9 @@ public class VerNotas extends JDialog implements CargarTabla{
 	 * Create the dialog.
 	 */
 	public VerNotas(final Principal padre, final int anio, final int grupo, final int estudiante) {
-		super(padre, true);
+		super(padre, "Notas", true);
 		setAlwaysOnTop(true);
+		
 		if(anio > 6 || anio < 1)
 			throw new IllegalArgumentException("ERROR: el a\u00F1o debe estar entre 1 y 6");
 		if(grupo > 4 || grupo < 1)
@@ -58,7 +59,8 @@ public class VerNotas extends JDialog implements CargarTabla{
 		this.estudiante = estudiante;
 
 
-		setBounds(100, 100, 715, 500);
+		setSize(715, 500);
+		setLocationRelativeTo(padre);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(0, 0, 0, 0));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
