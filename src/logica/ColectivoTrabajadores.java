@@ -460,6 +460,16 @@ public class ColectivoTrabajadores {
 		return mejorPagados;
 	}
 
+		public boolean hayProfesores() {
+			boolean noHay = true;
+			
+			for(int i = 0; i < trabajadores.size() && noHay; i++)
+				if(trabajadores.get(i) instanceof Profesor)
+					noHay = false;
+			
+			return !noHay;
+	}
+
 
 
 

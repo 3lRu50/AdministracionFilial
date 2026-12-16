@@ -72,7 +72,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 		lblNotas.setBackground(SystemColor.textHighlight);
 		lblNotas.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNotas.setForeground(Color.BLACK);
-		lblNotas.setFont(new Font("Arial", Font.BOLD, 50));
+		lblNotas.setFont(new Font("Arial", Font.BOLD, 42));
 		contentPanel.add(lblNotas, BorderLayout.NORTH);
 
 		JPanel panel = new JPanel();

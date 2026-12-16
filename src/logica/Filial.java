@@ -434,6 +434,10 @@ public final class Filial {
 		anios.get(anio - 1).modificarEvaluacion( grupo, estudiante, asignatura,asig, notaF, notaR, abon);
 	}
 
+	public boolean hayProfesores() {
+		return colectivoTrabajadores.hayProfesores();
+	}
+
 
 
 }
