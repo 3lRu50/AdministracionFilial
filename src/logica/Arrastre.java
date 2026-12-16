@@ -8,6 +8,8 @@ public class Arrastre extends Grupo {
 
 		super(anio);
 		setAsignatura(arrastre);
+		setId(String.format("Grupo arrastre de %s", arrastre));
+		
 
 	}
 
