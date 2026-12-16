@@ -217,7 +217,7 @@ public class CrearPlanificacionDocente extends JDialog {
 		if(!datoIncorrecto){
 			try {
 				if (planificacionModificar == null) {
-					filial.crearPlanificacionDocente(anioI,profesor, asignatura, grupo);
+					filial.crearPlanificacionDocente(anioI,asignatura, profesor, grupo);
 					JOptionPane.showMessageDialog(this, "Planificacion Docente agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
 					limpiarCampos();
 				} else {

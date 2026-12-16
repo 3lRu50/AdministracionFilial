@@ -23,6 +23,14 @@ public class Grupo {
 	public String getId(){
 		return id;
 	}
+	protected void setId(String id){
+		if(id == null || id.trim().isEmpty())
+			throw new IllegalArgumentException("ERROR: ingrese un id correcto");
+		if(!id.matches("[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ ]+"))
+			throw new IllegalArgumentException("ERROR: el nombre debe tener solo letras o números");
+		
+		this.id = id;
+	}
 
 
 	public void agregarEstudiante(Estudiante e){

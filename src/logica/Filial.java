@@ -78,7 +78,7 @@ public final class Filial {
 		Asignatura asignatura = planEstudio.buscarAsignatura(asignaturaS);
 		Profesor profesor = buscarProfesor(profesorS);
 		if ( profesor == null || asignatura == null) {
-			throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
+			throw new IllegalArgumentException( "Error. .");
 		}
 		anios.get(anio-1).crearPlanificacion(profesor, asignatura, grupoS);
 		
@@ -336,7 +336,7 @@ public final class Filial {
 		throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
 	}
 	
-	
+	anios.get(anio -1).modificarPlanificacion(planificacionModificar, profesor, asignatura, grupoS);
 	}
 
 
