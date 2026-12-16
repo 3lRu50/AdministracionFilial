@@ -45,4 +45,8 @@ public class PlanificacionDocente {
 		asignatura.setNombre(nombre);
 	}
 	
+	public PlanificacionDocente clone(){
+		return new PlanificacionDocente(profesor, asignatura, grupo);
+	}
+	
 }

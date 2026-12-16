@@ -38,7 +38,7 @@ public class Principal extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(Principal.class.getResource("/imagenes/icon1.png")));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setMinimumSize(new Dimension(1280, 720));
-		setTitle("Filia Ciencias T\u00E9cnicas");
+		setTitle("Filial Ciencias T\u00E9cnicas");
 		getContentPane().setLayout(new BorderLayout());
 		setLocationRelativeTo(null);
 

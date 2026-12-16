@@ -245,8 +245,14 @@ public class Anio {
 	}
 
 	public ArrayList<PlanificacionDocente> getPlanificaciones(){
+		ArrayList<PlanificacionDocente> planificaciones = new ArrayList<>();
+		
+		for(PlanificacionDocente p : this.planificaciones)
+			planificaciones.add( p.clone() );
+		
 		return planificaciones;
 	}
+	
 	public PlanificacionDocente getPlanificacion(int posicion) {
 
 		if (posicion < 0 || posicion >= planificaciones.size())
