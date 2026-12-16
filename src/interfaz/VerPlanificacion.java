@@ -1,12 +1,13 @@
 package interfaz;
 
-import static javax.swing.JOptionPane.*;
+
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import static javax.swing.JOptionPane.*;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -123,9 +124,23 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 		});
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				CrearPlanificacionDocente dialogo = new CrearPlanificacionDocente(padre, VerPlanificacion.this, anio);
-
-				dialogo.setVisible(true);
+				boolean noHayAsignaturas = !filial.hayAsignaturas(),
+						noHayProfesores = !filial.hayProfesores();
+				String mensaje = ""; 
+				
+				if(noHayAsignaturas && noHayProfesores)
+					mensaje = "No se han registrado asignaturas ni profesores.";
+				else if(noHayAsignaturas)
+					mensaje = "No se han registrado asignaturas.";
+				else if(noHayProfesores)
+					mensaje = "No se han registrado profesores.";
+				else{
+					CrearPlanificacionDocente dialogo = new CrearPlanificacionDocente(padre, VerPlanificacion.this, anio);
+					dialogo.setVisible(true);
+				}
+				
+				if(!mensaje.equals(""))
+					showMessageDialog(padre, mensaje, "ERROR", ERROR_MESSAGE);
 			}
 		});
 
