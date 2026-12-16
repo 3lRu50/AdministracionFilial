@@ -119,9 +119,12 @@ public class VerNotas extends JDialog implements CargarTabla{
 		});
 		btnAgregarNota.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				AgregarNota dialogo = new AgregarNota(VerNotas.this, anio, grupo, estudiante);
-
-				dialogo.setVisible(true);
+				if(filial.getAsignaturasAEvaluar(anio, grupo, estudiante).size() > 0){
+					AgregarNota dialogo = new AgregarNota(VerNotas.this, anio, grupo, estudiante);
+					dialogo.setVisible(true);
+				}
+				else
+					showMessageDialog(VerNotas.this, "Todas las asignaturas han sido evaluadas.");
 			}
 		});
 
