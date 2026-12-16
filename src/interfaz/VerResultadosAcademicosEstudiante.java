@@ -69,13 +69,14 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 		
 		JPanel panel_1 = new JPanel();
 		panel.add(panel_1, BorderLayout.CENTER);
-		panel_1.setLayout(new GridLayout(0, 5, 0, 0));
+		panel_1.setLayout(new GridLayout(0, 5, 5, 0));
 		
 		JPanel panel_2 = new JPanel();
 		panel_1.add(panel_2);
 		panel_2.setLayout(new BorderLayout(0, 0));
 		
 		JLabel lblAprobadosPruebasFinales = new JLabel("Aprobadas pruebas finales");
+		lblAprobadosPruebasFinales.setFont(new Font("Tahoma", Font.BOLD, 13));
 		lblAprobadosPruebasFinales.setHorizontalAlignment(SwingConstants.CENTER);
 		panel_2.add(lblAprobadosPruebasFinales, BorderLayout.NORTH);
 		
@@ -91,6 +92,7 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 		panel_3.setLayout(new BorderLayout(0, 0));
 		
 		JLabel lblAprobadasRevalorizacin = new JLabel("Aprobadas revalorizaci\u00F3n");
+		lblAprobadasRevalorizacin.setFont(new Font("Tahoma", Font.BOLD, 13));
 		lblAprobadasRevalorizacin.setHorizontalAlignment(SwingConstants.CENTER);
 		panel_3.add(lblAprobadasRevalorizacin, BorderLayout.NORTH);
 		
@@ -106,6 +108,7 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 		panel_4.setLayout(new BorderLayout(0, 0));
 		
 		JLabel lblAbonadas = new JLabel("Abonadas");
+		lblAbonadas.setFont(new Font("Tahoma", Font.BOLD, 13));
 		lblAbonadas.setHorizontalAlignment(SwingConstants.CENTER);
 		panel_4.add(lblAbonadas, BorderLayout.NORTH);
 		
@@ -121,6 +124,7 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 		panel_5.setLayout(new BorderLayout(0, 0));
 		
 		JLabel lblPendientesDeEvaluacin = new JLabel("Debe presentarse a mundial");
+		lblPendientesDeEvaluacin.setFont(new Font("Tahoma", Font.BOLD, 13));
 		lblPendientesDeEvaluacin.setHorizontalAlignment(SwingConstants.CENTER);
 		panel_5.add(lblPendientesDeEvaluacin, BorderLayout.NORTH);
 		
@@ -136,6 +140,7 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 		panel_6.setLayout(new BorderLayout(0, 0));
 		
 		JLabel lblPendientesDeEvaluacin_1 = new JLabel("Pendientes de evaluaci\u00F3n");
+		lblPendientesDeEvaluacin_1.setFont(new Font("Tahoma", Font.BOLD, 13));
 		lblPendientesDeEvaluacin_1.setHorizontalAlignment(SwingConstants.CENTER);
 		panel_6.add(lblPendientesDeEvaluacin_1, BorderLayout.NORTH);
 		
@@ -170,6 +175,7 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 		panel_10.add(panel_11);
 		
 		JLabel lblAo = new JLabel("A\u00F1o");
+		lblAo.setFont(new Font("Tahoma", Font.BOLD, 13));
 		panel_11.add(lblAo);
 		lblAo.setHorizontalAlignment(SwingConstants.CENTER);
 		
@@ -198,6 +204,7 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 		panel_10.add(panel_12);
 		
 		JLabel lblGrupo = new JLabel("Grupo");
+		lblGrupo.setFont(new Font("Tahoma", Font.BOLD, 13));
 		panel_12.add(lblGrupo);
 		
 		comboBox_2.addItemListener(new ItemListener() {
@@ -217,6 +224,7 @@ public class VerResultadosAcademicosEstudiante extends JPanel implements CargarT
 		panel_10.add(panel_13);
 		
 		JLabel lblEstudiante = new JLabel("Estudiante");
+		lblEstudiante.setFont(new Font("Tahoma", Font.BOLD, 13));
 		panel_13.add(lblEstudiante);
 		lblEstudiante.setHorizontalAlignment(SwingConstants.TRAILING);
 		
