@@ -302,10 +302,9 @@ public class AgregarNota extends JDialog {
 
 		ArrayList<String> delAnio = plan.getAsignaturasAnio(anio,1);
 		delAnio.addAll(plan.getAsignaturasAnio(anio,2));
-		ArrayList<String> deArrastre = e.getArrastres();
-
+		
 		asignaturas.addAll(delAnio);
-		asignaturas.addAll(deArrastre);
+		e.getAsignaturasAEvaluar(asignaturas);
 
 		DefaultComboBoxModel<String> modelo = new DefaultComboBoxModel<String>();
 

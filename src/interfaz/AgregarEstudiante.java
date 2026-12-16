@@ -236,11 +236,11 @@ public class AgregarEstudiante extends JDialog {
 		String organismo = textOrganismo.getText().trim();
 		String arrastre1 =(String) comboArrastre1.getSelectedItem();
 		String arrastre2 = (String) comboArrastre2.getSelectedItem();
-		if(arrastre1 == null)
+		if(arrastre1 == null || arrastre1.equals("Ninguna"))
 			arrastre1 = "";
-		if(arrastre2 == null)
+		if(arrastre2 == null  || arrastre2.equals("Ninguna"))
 			arrastre2 = "";
-		
+
 		if (idTexto == null || idTexto.isEmpty()){
 			lblNumeroDeCi.setForeground(Color.RED);
 			datoIncorrecto = true;
@@ -324,8 +324,9 @@ public class AgregarEstudiante extends JDialog {
 
 			int anioAnterior = anio - 1;
 			ArrayList<String> arr1s = plan.getAsignaturasAnio(anioAnterior, 1);
+			arr1s.add("Ninguna");
 			ArrayList<String> arr2s = plan.getAsignaturasAnio(anioAnterior, 2);
-
+			arr2s.add("Ninguna");
 			if(arr1s != null){
 				for (String a : arr1s) {
 					comboArrastre1.addItem(a);
