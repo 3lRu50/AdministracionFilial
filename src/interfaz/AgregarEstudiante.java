@@ -72,7 +72,7 @@ public class AgregarEstudiante extends JDialog {
 		estudianteModificar = estudiante;
 		setTitle(estudianteModificar == null ? "Agregar Estudiante" : "Modificar Estudiante");
 		setBounds(100, 100, 500, 500);
-		setLocationRelativeTo(null);
+		setLocationRelativeTo(principal);
 		setResizable(false);
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
 
@@ -184,8 +184,8 @@ public class AgregarEstudiante extends JDialog {
 
 
 		llenarComboArrastre();
-		comboArrastre1.setSelectedIndex(-1);
-		comboArrastre2.setSelectedIndex(-1);
+		comboArrastre1.setSelectedIndex(0);
+		comboArrastre2.setSelectedIndex(0);
 		//cancelar
 		JButton btnCancelar = new JButton("Cancelar");
 		btnCancelar.addActionListener(new ActionListener() {
@@ -224,12 +224,20 @@ public class AgregarEstudiante extends JDialog {
 			textCentro.setText(estudianteModificar.getCentroLaboral());
 			textOrganismo.setText(estudianteModificar.getOrganismo());
 
-			if(estudianteModificar.getArrastre1() != null && !estudianteModificar.getArrastre1().trim().isEmpty()){
-				comboArrastre1.setSelectedItem(estudianteModificar.getArrastre1());
-
+			String arrastre1 = estudianteModificar.getArrastre1();
+			if(arrastre1 != null){
+				if(arrastre1.trim().isEmpty())
+					arrastre1 = "Ninguno";
+				
+				comboArrastre1.setSelectedItem(arrastre1);
 			}
-			if(estudianteModificar.getArrastre2() != null && !estudianteModificar.getArrastre2().trim().isEmpty()){
-				comboArrastre2.setSelectedItem(estudianteModificar.getArrastre2());
+			
+			String arrastre2 = estudianteModificar.getArrastre2();
+			if(arrastre2 != null){
+				if(arrastre2.trim().isEmpty())
+					arrastre2 = "Ninguno";
+				
+				comboArrastre2.setSelectedItem(arrastre2);
 			}
 		}
 
@@ -246,9 +254,9 @@ public class AgregarEstudiante extends JDialog {
 		String organismo = textOrganismo.getText().trim();
 		String arrastre1 =(String) comboArrastre1.getSelectedItem();
 		String arrastre2 = (String) comboArrastre2.getSelectedItem();
-		if(arrastre1 == null || arrastre1.equals("Ninguna"))
+		if(arrastre1 == null || arrastre1.equals("Ninguno"))
 			arrastre1 = "";
-		if(arrastre2 == null  || arrastre2.equals("Ninguna"))
+		if(arrastre2 == null  || arrastre2.equals("Ninguno"))
 			arrastre2 = "";
 
 		if (idTexto == null || idTexto.isEmpty()){
@@ -326,8 +334,8 @@ public class AgregarEstudiante extends JDialog {
 		textDireccion.setText("");
 		textCentro.setText("");
 		textOrganismo.setText("");
-		comboArrastre1.setSelectedIndex(-1);
-		comboArrastre2.setSelectedIndex(-1);
+		comboArrastre1.setSelectedIndex(0);
+		comboArrastre2.setSelectedIndex(0);
 
 	}
 
@@ -337,10 +345,14 @@ public class AgregarEstudiante extends JDialog {
 			PlanEstudio plan = PlanEstudio.getInstancia();
 
 			int anioAnterior = anio - 1;
-			ArrayList<String> arr1s = plan.getAsignaturasAnio(anioAnterior, 1);
-			arr1s.add("Ninguna");
-			ArrayList<String> arr2s = plan.getAsignaturasAnio(anioAnterior, 2);
-			arr2s.add("Ninguna");
+			ArrayList<String> arr1s = new ArrayList<>();
+			arr1s.add("Ninguno");
+			arr1s.addAll(plan.getAsignaturasAnio(anioAnterior, 1));
+			
+			ArrayList<String> arr2s = new ArrayList<>();
+			arr2s.add("Ninguno");
+			arr2s.addAll(plan.getAsignaturasAnio(anioAnterior, 2));
+			
 			if(arr1s != null){
 				for (String a : arr1s) {
 					comboArrastre1.addItem(a);
@@ -351,7 +363,11 @@ public class AgregarEstudiante extends JDialog {
 					comboArrastre2.addItem(a);
 				}
 			}
+			
+			comboArrastre1.setSelectedIndex(0);
+			comboArrastre2.setSelectedIndex(0);
 		}
 	}
 }
+
 
