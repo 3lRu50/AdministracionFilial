@@ -317,7 +317,7 @@ public class AgregarEstudiante extends JDialog {
 					JOptionPane.showMessageDialog(this, "Estudiante agregado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
 					limpiarCampos();
 				}else{
-					if(estudianteModificar.getArrastre1() != arrastre1 || estudianteModificar.getArrastre2() != arrastre2){
+					if( (estudianteModificar.getArrastre1() != "" && estudianteModificar.getArrastre1() != arrastre1) || (estudianteModificar.getArrastre2() != "" && estudianteModificar.getArrastre2() != arrastre2)){
 						String mensaje =    "Si un arrastre es modificado, se eliminarán sus evaluaciones " +"\n¿Desea modificar la asignatura?";
 						int respuesta = NO_OPTION;
 
