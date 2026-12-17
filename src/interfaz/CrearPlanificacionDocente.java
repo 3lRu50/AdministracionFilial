@@ -258,10 +258,7 @@ public class CrearPlanificacionDocente extends JDialog {
 
 			}
 		} else {
-			JOptionPane.showMessageDialog(this,
-					"No hay profesores.",
-					"Advertencia",
-					JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(this,"No hay profesores.","Advertencia",JOptionPane.WARNING_MESSAGE);
 		}
 	}	
 
@@ -274,10 +271,7 @@ public class CrearPlanificacionDocente extends JDialog {
 
 			}
 		} else {
-			JOptionPane.showMessageDialog(this,
-					"No hay grupos.",
-					"Advertencia",
-					JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(this,"No hay grupos.","Advertencia",JOptionPane.WARNING_MESSAGE);
 		}
 	}
 
@@ -299,17 +293,11 @@ public class CrearPlanificacionDocente extends JDialog {
 
 			}
 		} else {
-			JOptionPane.showMessageDialog(this,
-					"No hay asignaturas.",
-					"Advertencia",
-					JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(this,"No hay asignaturas.","Advertencia",JOptionPane.WARNING_MESSAGE);
 			hayAsig = false;
 		} 
 		if (comboAsignatura.getItemCount() == 0 && hayAsig) {
-			JOptionPane.showMessageDialog(this,
-					"No hay asignaturas para este año.",
-					"Advertencia",
-					JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(this,"No hay asignaturas para este año.","Advertencia",JOptionPane.WARNING_MESSAGE);
 		}
 
 	}

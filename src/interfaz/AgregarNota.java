@@ -57,7 +57,7 @@ public class AgregarNota extends JDialog {
 	private Font fuente;
 
 
-	
+
 	public AgregarNota(VerNotas verNotas, int anio, int grupo, int estudiante) {
 		super(verNotas,true);
 		padre = verNotas;
@@ -70,7 +70,7 @@ public class AgregarNota extends JDialog {
 		setLocationRelativeTo(padre);
 		setResizable(false);
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
- 
+
 		fuente = new Font("Arial", Font.BOLD, 15);
 
 		// Configuración del panel principal
@@ -221,7 +221,7 @@ public class AgregarNota extends JDialog {
 		panelDatos.add(btnAgregar);
 		getRootPane().setDefaultButton(btnAgregar);
 
-		
+
 	}
 
 
@@ -253,17 +253,17 @@ public class AgregarNota extends JDialog {
 
 			try {
 
-					if(notaR != -1 && notaF != -1){
-						filial.agregarEvaluacion2daConvo(anio, grupo, estudiante, notaF, notaR, asig);
-					}else if(abon){
-						filial.agregarEvaluacionAbonada(anio, grupo, estudiante, asig);
-					}else
-						filial.agregarEvaluacion1raConvo(anio, grupo, estudiante, notaF, asig);
+				if(notaR != -1 && notaF != -1){
+					filial.agregarEvaluacion2daConvo(anio, grupo, estudiante, notaF, notaR, asig);
+				}else if(abon){
+					filial.agregarEvaluacionAbonada(anio, grupo, estudiante, asig);
+				}else
+					filial.agregarEvaluacion1raConvo(anio, grupo, estudiante, notaF, asig);
 
-					JOptionPane.showMessageDialog(this, "Evaluación agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-					cargarAsignaturas();
-					limpiarCampos();	
-				
+				JOptionPane.showMessageDialog(this, "Evaluación agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+				cargarAsignaturas();
+				limpiarCampos();	
+
 			} catch (IllegalArgumentException ex) {
 				JOptionPane.showMessageDialog(this, "Error al crear la evaluación: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 			}
@@ -300,12 +300,15 @@ public class AgregarNota extends JDialog {
 		e.getAsignaturasAEvaluar(asignaturas);
 
 
+		if(asignaturas.size()> 0){
+			for (String a : asignaturas) {
+				comboAsignatura.addItem(a);
+			}
+		}else{
+				JOptionPane.showMessageDialog(this,"No hay asignaturas a evaluar.","Advertencia",JOptionPane.WARNING_MESSAGE);
+				dispose();
+			} 
 
-		for (String a : asignaturas) {
-			comboAsignatura.addItem(a);
 		}
 
-
 	}
-
-}
