@@ -184,7 +184,7 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 		
 		cantEvaluados.setText(String.valueOf(evaluados));
 		cantDesaprobados.setText(String.valueOf(desaprobados));
-		cantporciento.setText( String.format("Porciento de desaprobados: %.2f%%",porciento));
+		cantporciento.setText( String.format("Desaprobados: %.2f%%",porciento));
 		
 		if(evaluados == 0){
 		    labelAlerta.setVisible(false);

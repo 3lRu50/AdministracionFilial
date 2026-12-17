@@ -28,11 +28,6 @@ import logica.Filial;
 import logica.Estudiante;
 import logica.PlanEstudio;
 import static interfaz.Principal.*;
-import static javax.swing.JOptionPane.NO_OPTION;
-import static javax.swing.JOptionPane.WARNING_MESSAGE;
-import static javax.swing.JOptionPane.YES_NO_OPTION;
-import static javax.swing.JOptionPane.YES_OPTION;
-import static javax.swing.JOptionPane.showConfirmDialog;
 
 public class AgregarEstudiante extends JDialog {
 
