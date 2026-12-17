@@ -180,5 +180,55 @@ public final class Inicializadora {
         filial.agregarEvaluacion1raConvo(6, 1, 0, 4, "Investigacion Operativa");
         filial.agregarEvaluacion1raConvo(6, 2, 0, 5, "Big Data");
         filial.agregarEvaluacion1raConvo(6, 2, 0, 4, "Machine Learning");
+        
+        
+        
+        
+        // ==================== PLANIFICACIONES DOCENTES ====================
+        // ---- 1er Año ----
+        filial.crearPlanificacionDocente(1, "Matematica Basica", "Juan Perez", "IF-1");
+        filial.crearPlanificacionDocente(1, "Matematica Basica", "Maria Lopez", "IF-2");
+        filial.crearPlanificacionDocente(1, "Programacion I", "Carlos Ruiz", "IF-1");
+        filial.crearPlanificacionDocente(1, "Programacion I", "Ana Torres", "IF-3");
+        filial.crearPlanificacionDocente(1, "Fisica General", "Pedro Gomez", "IF-1");
+        filial.crearPlanificacionDocente(1, "Programacion II", "Luisa Fernandez", "IF-2");
+
+        // ---- 2do Año ----
+        filial.crearPlanificacionDocente(2, "Estructura de Datos", "Roberto Diaz", "IF-5");
+        filial.crearPlanificacionDocente(2, "Base de Datos", "Juan Perez", "IF-6");
+        filial.crearPlanificacionDocente(2, "Algoritmos", "Maria Lopez", "IF-5");
+        filial.crearPlanificacionDocente(2, "Redes", "Carlos Ruiz", "IF-7");
+        // Arrastres de 1er año en 2do año
+        //filial.crearPlanificacionDocente(2, "Matematica Basica", "Ana Torres", "Grupo arrastre de Matematica Basica");
+        filial.crearPlanificacionDocente(2, "Programacion I", "Pedro Gomez", "Grupo arrastre de Programacion I");
+        filial.crearPlanificacionDocente(2, "Fisica General", "Luisa Fernandez", "Grupo arrastre de Fisica General");
+
+        // ---- 3er Año ----
+        filial.crearPlanificacionDocente(3, "Ingenieria de Software", "Roberto Diaz", "IF-9");
+        filial.crearPlanificacionDocente(3, "Sistemas Operativos", "Juan Perez", "IF-10");
+        filial.crearPlanificacionDocente(3, "Compiladores", "Maria Lopez", "IF-9");
+        filial.crearPlanificacionDocente(3, "Inteligencia Artificial", "Carlos Ruiz", "IF-11");
+        // Arrastres de 2do año en 3er año
+        filial.crearPlanificacionDocente(3, "Estructura de Datos", "Ana Torres", "Grupo arrastre de Estructura de Datos");
+        filial.crearPlanificacionDocente(3, "Base de Datos", "Pedro Gomez", "Grupo arrastre de Base de Datos");
+
+        // ---- 4to Año ----
+        filial.crearPlanificacionDocente(4, "Arquitectura de Computadoras", "Luisa Fernandez", "IF-13");
+        filial.crearPlanificacionDocente(4, "Gestion de Proyectos", "Roberto Diaz", "IF-14");
+        filial.crearPlanificacionDocente(4, "Seguridad Informatica", "Juan Perez", "IF-13");
+        filial.crearPlanificacionDocente(4, "Computacion Grafica", "Maria Lopez", "IF-15");
+
+        // ---- 5to Año ----
+        filial.crearPlanificacionDocente(5, "Investigacion Operativa", "Carlos Ruiz", "IF-17");
+        filial.crearPlanificacionDocente(5, "Big Data", "Ana Torres", "IF-18");
+        filial.crearPlanificacionDocente(5, "Machine Learning", "Pedro Gomez", "IF-17");
+        filial.crearPlanificacionDocente(5, "Auditoria Informatica", "Luisa Fernandez", "IF-19");
+
+        // ---- 6to Año ----
+        filial.crearPlanificacionDocente(6, "Tesis I", "Roberto Diaz", "IF-21");
+        filial.crearPlanificacionDocente(6, "Tesis II", "Juan Perez", "IF-22");
+        // Arrastres de 5to año en 6to año
+        filial.crearPlanificacionDocente(6, "Investigacion Operativa", "Maria Lopez", "Grupo arrastre de Investigacion Operativa");
+        filial.crearPlanificacionDocente(6, "Big Data", "Carlos Ruiz", "Grupo arrastre de Big Data");
     }
 }

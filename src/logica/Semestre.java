@@ -182,7 +182,7 @@ public class Semestre {
 		int i;
 		Grupo g = null;
 		for(i=0; i < gruposArrastre.size() && g == null;i++){
-			if(gruposArrastre.get(i).getId() == nombre)
+			if(gruposArrastre.get(i).getId().equals(nombre))
 				g = gruposArrastre.get(i);
 		}
 		return g;
