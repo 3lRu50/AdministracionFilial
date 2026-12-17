@@ -1,5 +1,6 @@
 package interfaz;
 
+import static interfaz.Principal.*;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 
@@ -12,8 +13,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JLabel;
 
 import java.awt.Font;
-import java.awt.SystemColor;
-
 import javax.swing.SwingConstants;
 
 import util.ManejadorColorSobreComponente;
@@ -38,6 +37,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 	private JTable table;
 	private int anio, grupo, estudiante;
 	private VerNotasTableModel modelo;
+	private Font fuente;
 
 
 	/**
@@ -58,7 +58,8 @@ public class VerNotas extends JDialog implements CargarTabla{
 		this.grupo = grupo;
 		this.estudiante = estudiante;
 
-
+		fuente = new Font("Tahoma", Font.BOLD, 15);
+		setBackground(fondo);
 		setSize(715, 500);
 		setLocationRelativeTo(padre);
 		getContentPane().setLayout(new BorderLayout());
@@ -69,35 +70,47 @@ public class VerNotas extends JDialog implements CargarTabla{
 
 		JLabel lblNotas = new JLabel("Notas | " + filial.getEstudiante(anio, grupo, estudiante).getNombre());
 		lblNotas.setOpaque(true);
-		lblNotas.setBackground(SystemColor.textHighlight);
+		lblNotas.setBackground(etiquetas);
 		lblNotas.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNotas.setForeground(Color.BLACK);
-		lblNotas.setFont(new Font("Arial", Font.BOLD, 42));
+		lblNotas.setForeground(letra);
+		lblNotas.setFont(new Font("Tahoma", Font.BOLD, 42));
 		contentPanel.add(lblNotas, BorderLayout.NORTH);
 
 		JPanel panel = new JPanel();
+		panel.setBackground(fondo);
 		contentPanel.add(panel, BorderLayout.CENTER);
 		panel.setLayout(new BorderLayout(0, 0));
 
 		JPanel panel_1 = new JPanel();
+		panel_1.setBackground(fondo);
 		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
 		panel.add(panel_1, BorderLayout.NORTH);
 		panel_1.setLayout(new GridLayout(0, 2, 150, 0));
 
 		JButton btnAgregarNota = new JButton("Agregar nota");
+		btnAgregarNota.setFont(fuente);
+		btnAgregarNota.setBackground(etiquetas);
+		btnAgregarNota.setForeground(letra);
 		panel_1.add(btnAgregarNota);
 
 		JButton btnEliminarNota = new JButton("Eliminar nota");
 		panel_1.add(btnEliminarNota);
 
 		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBackground(fondo);
 		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
 		panel.add(scrollPane);
 
 		table = new JTable();
+		table.setFont(fuente);
+		table.setForeground(letra);
+		table.setBackground(colorTabla);
 		modelo = new VerNotasTableModel();
 		table.setModel(modelo);
 		scrollPane.setViewportView(table);
+		btnEliminarNota.setBackground(etiquetas);
+		btnEliminarNota.setForeground(letra);
+		btnEliminarNota.setFont(fuente);
 		btnEliminarNota.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
 		btnEliminarNota.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -130,10 +143,14 @@ public class VerNotas extends JDialog implements CargarTabla{
 
 		{
 			JPanel buttonPane = new JPanel();
+			buttonPane.setBackground(fondo);
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
 				JButton cancelButton = new JButton("Cerrar");
+				cancelButton.setBackground(etiquetas);
+				cancelButton.setForeground(letra);
+				cancelButton.setFont(fuente);
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();

@@ -1,8 +1,8 @@
 package interfaz;
 
+import static interfaz.Principal.*;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.SystemColor;
 import java.util.ArrayList;
 
 import javax.swing.JLabel;
@@ -20,6 +20,7 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
 import javax.swing.border.EmptyBorder;
+import java.awt.Color;
 
 public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 	/**
@@ -34,6 +35,7 @@ public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 	private JLabel lblPagoTotalColectivo;
 	private JPanel panel;
 	private JPanel panel_1;
+	private Font fuente;
 
 	/**
 	 * Create the panel.
@@ -41,26 +43,32 @@ public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 	public VerTrabajadoresMejorPagados() {
 		setBounds(100,100, 700, 500);
 		setLayout(new BorderLayout(0, 0));
+		fuente = new Font("Tahoma", Font.BOLD, 15);
 		
 		JLabel lblVerAsignaturas = new JLabel("Ver trabajadores mejor pagados\n");
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 65));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
-		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
+		lblVerAsignaturas.setBackground(etiquetas);
+		lblVerAsignaturas.setForeground(letra);
 		lblVerAsignaturas.setOpaque(true);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
 		add(lblVerAsignaturas, BorderLayout.NORTH);
 		modelo = new TrabajadoresMejorPagadosTableModel();
 		
 		panel = new JPanel();
+		panel.setBackground(fondo);
 		add(panel, BorderLayout.CENTER);
 		panel.setLayout(new BorderLayout(0, 0));
 		
 		panel_1 = new JPanel();
+		panel_1.setBackground(fondo);
 		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
 		panel.add(panel_1, BorderLayout.NORTH);
 		panel_1.setLayout(new GridLayout(0, 2, 200, 0));
 		
 		lblSalario = new JLabel();
+		lblSalario.setBackground(fondo);
+		lblSalario.setForeground(Color.BLACK);
 
 		lblSalario.setPreferredSize(new Dimension(90, 40));
 		lblSalario.setMinimumSize(new Dimension(90, 40));
@@ -71,6 +79,8 @@ public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 		lblSalario.setFont(new Font("Arial", Font.BOLD, 15));
 		
 		lblPagoTotalColectivo = new JLabel();
+		lblPagoTotalColectivo.setForeground(Color.BLACK);
+		lblPagoTotalColectivo.setBackground(fondo);
 
 		lblPagoTotalColectivo.setPreferredSize(new Dimension(90, 40));
 		lblPagoTotalColectivo.setMinimumSize(new Dimension(90, 40));
@@ -81,10 +91,14 @@ public class VerTrabajadoresMejorPagados extends JPanel implements CargarTabla{
 		lblPagoTotalColectivo.setFont(new Font("Arial", Font.BOLD, 15));
 		
 		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBackground(fondo);
 		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
 		panel.add(scrollPane);
 		
 				table = new JTable();
+				table.setFont(fuente);
+				table.setBackground(colorTabla);
+				table.setForeground(letra);
 				table.setModel(modelo);
 				scrollPane.setViewportView(table);
 		

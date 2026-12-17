@@ -1,9 +1,8 @@
 package interfaz;
 
+import static interfaz.Principal.*;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
-
-import java.awt.SystemColor;
 
 import javax.swing.SwingConstants;
 
@@ -15,7 +14,6 @@ import java.awt.GridLayout;
 import javax.swing.border.TitledBorder;
 import javax.swing.border.EmptyBorder;
 import java.awt.Color;
-import javax.swing.UIManager;
 
 public class ConsejoDireccion extends JPanel {
 
@@ -24,6 +22,7 @@ public class ConsejoDireccion extends JPanel {
 	 */
 	private static final long serialVersionUID = 1L;
 
+	private Font fuente = new Font("Tahoma", Font.BOLD, 15);
 	/**
 	 * Create the panel.
 	 */
@@ -35,11 +34,12 @@ public class ConsejoDireccion extends JPanel {
 		lblNewLabel.setOpaque(true);
 		lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel.setHorizontalTextPosition(SwingConstants.CENTER);
-		lblNewLabel.setBackground(SystemColor.textHighlight);
+		lblNewLabel.setBackground(etiquetas);
+		lblNewLabel.setForeground(letra);
 		add(lblNewLabel, BorderLayout.NORTH);
 		
 		JPanel panel_1 = new JPanel();
-		panel_1.setBackground(UIManager.getColor("Panel.background"));
+		panel_1.setBackground(fondo);
 		panel_1.setBorder(new EmptyBorder(40, 40, 40, 40));
 		add(panel_1, BorderLayout.CENTER);
 		panel_1.setLayout(new BorderLayout(0, 0));
@@ -53,27 +53,27 @@ public class ConsejoDireccion extends JPanel {
 		JLabel lblDirector = new JLabel("Director: " + Filial.getInstancia().getDirector());
 		panel.add(lblDirector);
 		lblDirector.setHorizontalAlignment(SwingConstants.CENTER);
-		lblDirector.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblDirector.setFont(fuente);
 		
 		JLabel lblSubirector = new JLabel("SubDi. Docente\r\n: " + Filial.getInstancia().getSubdirectorDocente());
 		panel.add(lblSubirector);
 		lblSubirector.setHorizontalAlignment(SwingConstants.CENTER);
-		lblSubirector.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblSubirector.setFont(fuente);
 		
 		JLabel lblSubirectorDeInvestigaciones = new JLabel("SubDi. de Investigaciones y Posgrados: " + Filial.getInstancia().getSubdirInvestigacionPosgrado());
 		panel.add(lblSubirectorDeInvestigaciones);
 		lblSubirectorDeInvestigaciones.setHorizontalAlignment(SwingConstants.CENTER);
-		lblSubirectorDeInvestigaciones.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblSubirectorDeInvestigaciones.setFont(fuente);
 		
 		JLabel lblSubdiExtensinUniversitaria = new JLabel("SubDi. Extensi\u00F3n Universitaria: " + Filial.getInstancia().getSubdirExtensionUniv());
 		panel.add(lblSubdiExtensinUniversitaria);
 		lblSubdiExtensinUniversitaria.setHorizontalAlignment(SwingConstants.CENTER);
-		lblSubdiExtensinUniversitaria.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblSubdiExtensinUniversitaria.setFont(fuente);
 		
 		JLabel lblJefeDeLaboratorio = new JLabel("Jefe de Laboratorio: " + Filial.getInstancia().getJefeLaboratorios());
 		panel.add(lblJefeDeLaboratorio);
 		lblJefeDeLaboratorio.setHorizontalAlignment(SwingConstants.CENTER);
-		lblJefeDeLaboratorio.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblJefeDeLaboratorio.setFont(fuente);
 
 	}
 	

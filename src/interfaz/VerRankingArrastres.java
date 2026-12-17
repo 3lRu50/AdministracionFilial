@@ -1,8 +1,8 @@
 package interfaz;
 
+import static interfaz.Principal.*;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.SystemColor;
 import java.util.ArrayList;
 
 import javax.swing.JComboBox;
@@ -21,6 +21,7 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
 import javax.swing.border.EmptyBorder;
+import java.awt.Color;
 public class VerRankingArrastres extends JPanel implements CargarTabla{
 
 	/**
@@ -33,6 +34,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 	private int semestre = 1;
 	private JComboBox<Integer> comboAnio;
 	private JComboBox<Integer> comboSemestre;
+	private Font fuente;
 
 	/**
 	 * Create the panel.
@@ -41,10 +43,13 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		setBounds(100,100, 700, 500);
 		setLayout(new BorderLayout(0, 0));
 
+		fuente = new Font("Tahoma", Font.BOLD, 15);
+		setBackground(fondo);
 		JLabel lblVerAsignaturas = new JLabel("Ver ranking de arrastres");
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 65));
+		lblVerAsignaturas.setBackground(etiquetas);
+		lblVerAsignaturas.setForeground(letra);
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
-		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
 		lblVerAsignaturas.setOpaque(true);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
 		add(lblVerAsignaturas, BorderLayout.NORTH);
@@ -53,31 +58,43 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 
 
 		JPanel panel = new JPanel();
+		panel.setBackground(fondo);
 		add(panel, BorderLayout.CENTER);
 		panel.setLayout(new BorderLayout(0, 0));
 
 
 		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBackground(fondo);
 		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
 		panel.add(scrollPane, BorderLayout.CENTER);
 
 
 		table = new JTable();
+		table.setBackground(colorTabla);
+		table.setForeground(letra);
+		table.setFont(fuente);
 		modelo = new RankingArrastreTableModel();
 		table.setModel(modelo);
 		scrollPane.setViewportView(table);
 
 
 		JPanel panel_1 = new JPanel();
+		panel_1.setBackground(fondo);
 		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
 		panel.add(panel_1, BorderLayout.NORTH);
 		panel_1.setLayout(new GridLayout(1, 0, 100, 0));
 
 		JPanel panel_2 = new JPanel();
+		panel_2.setFont(fuente);
+		panel_2.setBackground(fondo);
+		panel_2.setForeground(letra);
 		panel_1.add(panel_2);
 
 		// ComboBox de año
 		JLabel lblAnio = new JLabel("A\u00F1o:");
+		lblAnio.setHorizontalAlignment(SwingConstants.TRAILING);
+		lblAnio.setForeground(Color.BLACK);
+		lblAnio.setFont(fuente);
 		lblAnio.setPreferredSize(new Dimension(90, 40));
 		lblAnio.setMinimumSize(new Dimension(90, 40));
 		lblAnio.setMaximumSize(new Dimension(90, 40));
@@ -85,13 +102,18 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		lblAnio.setFont(new Font("Arial", Font.PLAIN, 18));
 
 		comboAnio = new JComboBox<Integer>();
-
+		comboAnio.setFont(fuente);
+		comboAnio.setBackground(Color.WHITE);
+		comboAnio.setForeground(Color.WHITE);
 		comboAnio.setPreferredSize(new Dimension(90, 40));
 		comboAnio.setMinimumSize(new Dimension(90, 40));
 		comboAnio.setMaximumSize(new Dimension(90, 40));
 		
 		
 		comboSemestre = new JComboBox<Integer>();
+		comboSemestre.setFont(fuente);
+		comboSemestre.setBackground(Color.WHITE);
+		comboSemestre.setForeground(Color.WHITE);
 		comboSemestre.setPreferredSize(new Dimension(90, 40));
 		comboSemestre.setMinimumSize(new Dimension(90, 40));
 		comboSemestre.setMaximumSize(new Dimension(90, 40));
@@ -113,12 +135,17 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		});
 
 		JPanel panel_3 = new JPanel();
+		panel_3.setFont(fuente);
+		panel_3.setBackground(fondo);
+		panel_3.setForeground(letra);
 		panel_1.add(panel_3);
 
 
 		// ComboBox de semestre
 		JLabel lblSemestre = new JLabel("Semestre:");
-
+		lblSemestre.setHorizontalAlignment(SwingConstants.TRAILING);
+		lblSemestre.setForeground(Color.BLACK);
+		lblSemestre.setFont(fuente);
 		lblSemestre.setPreferredSize(new Dimension(90, 40));
 		lblSemestre.setMinimumSize(new Dimension(90, 40));
 		lblSemestre.setMaximumSize(new Dimension(90, 40));
