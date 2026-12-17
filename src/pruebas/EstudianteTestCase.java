@@ -132,16 +132,7 @@ public class EstudianteTestCase {
 
     // ---------- reportes de aprobadas ----------
 
-    @Test
-    public void getAprobadasIncluyeSoloAprobadas() {
-        Estudiante e = crear();
-        e.agregarEvaluacion1raConvo("Aprobada", 4);
-        e.agregarEvaluacion2daConvo("Mundialista", 2, 2);
 
-        ArrayList<String> aprobadas = e.getAprobadas();
-        assertEquals(1, aprobadas.size());
-        assertTrue(aprobadas.contains("Aprobada"));
-    }
 
     @Test
     public void getAprobadas1raY2daConvoSeparanCorrectamente() {

@@ -81,17 +81,6 @@ public class Estudiante extends Persona {
 
 
 	//reportes
-	public final ArrayList<String> getAprobadas(){
-		ArrayList<String> aprobadas = new ArrayList<>();
-
-		for(Evaluacion nota : notas)
-			if(nota.isAprobado())
-				aprobadas.add(nota.getAsignatura());
-
-		return aprobadas;
-	}
-
-
 	public final ArrayList<String> getAprobadasPruebaF(){
 		ArrayList<String> aprobadas = new ArrayList<>();
 

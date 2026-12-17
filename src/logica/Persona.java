@@ -25,6 +25,7 @@ public abstract class Persona {
 	public final void setNombre(String nombre) {
 		stringValido("nombre", nombre);
 		nombre = nombre.trim();
+		
 		if(!nombre.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ' ]+"))
 			throw new IllegalArgumentException("ERROR: el nombre debe tener solo letras ("+ nombre + ")");
 		
@@ -44,6 +45,7 @@ public abstract class Persona {
 	
 	public final void setDireccion(String direccion) {
 		stringValido("dirección", direccion);
+		direccion = direccion.trim();
 		
 		this.direccion = direccion;
 	}
