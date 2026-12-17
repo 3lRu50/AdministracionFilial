@@ -1,8 +1,8 @@
 package interfaz;
 
+import static interfaz.Principal.*;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
-import java.awt.SystemColor;
 import javax.swing.border.EmptyBorder;
 import java.awt.Font;
 import javax.swing.SwingConstants;
@@ -20,6 +20,7 @@ public class VerGrupos extends JPanel implements CargarTabla{
 	private JTabbedPane tabbedPane;
 	private int grupo;
 	private JLabel label;
+	private Font fuente;
 
 	/**
 	 * Create the panel.
@@ -27,17 +28,24 @@ public class VerGrupos extends JPanel implements CargarTabla{
 	public VerGrupos(Principal padre, final int anio) {
 		setLayout(new BorderLayout(0, 0));
 		grupo = 1;
-
+		
+		fuente = new Font("Arial", Font.BOLD, padre.getHeight() / 50);
+		setBackground(fondo);
+		
 		label = new JLabel("Ver estudiantes | a\u00F1o "+ anio +", grupo IF-"+ ((anio-1)*4 + grupo));
 		label.setOpaque(true);
+		label.setBackground(etiquetas);
+		label.setForeground(letra);
 		label.setHorizontalTextPosition(SwingConstants.CENTER);
 		label.setHorizontalAlignment(SwingConstants.CENTER);
 		label.setFont(new Font("Arial", Font.BOLD, 65));
 		label.setBorder(new EmptyBorder(1, 1, 1, 1));
-		label.setBackground(SystemColor.textHighlight);
 		add(label, BorderLayout.NORTH);
 
 		tabbedPane = new JTabbedPane(JTabbedPane.TOP);
+		tabbedPane.setBackground(fondo);
+		tabbedPane.setForeground(letra);
+		tabbedPane.setFont(fuente);
 		tabbedPane.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				int grupoNuevo = tabbedPane.getSelectedIndex() + 1;
