@@ -230,6 +230,19 @@ public class Estudiante extends Persona {
 		}
 
 	}
+	public void eliminarEvaluacion(String nombre){
+		boolean noBorrada = true;
+
+		for(int nota = 0; nota < notas.size() && noBorrada; nota++){
+			String asignaturaNota = notas.get(nota).getAsignatura();
+
+			if(asignaturaNota.equalsIgnoreCase(nombre)){
+				notas.remove(nota);
+				noBorrada = false;
+			}
+		}
+		
+	}
 
 	public ArrayList<String> getAsignaturasAprobadas1raConvo() {
 		ArrayList<String> aprobadas = new ArrayList<>();
