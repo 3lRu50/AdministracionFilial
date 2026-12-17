@@ -1,5 +1,6 @@
 package logica;
 
+import static logica.Persona.stringValido;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 
@@ -7,9 +8,8 @@ public final class CarnetIdentidad {
 	private String numero;
 	
 	public CarnetIdentidad(String numero){
-		if(numero == null || numero.trim().isEmpty())
-			throw new IllegalArgumentException("ERROR: ingrese una cadena de caracteres que no vacía para carnet de identidad" + "("+ numero +")");
-		
+		stringValido("carnet de identidad", numero);
+
 		if(numero.length() != 11)
 			throw new IllegalArgumentException("ERROR: el carnet de identidad debe tener 11 dígitos (tamaño actual: "+ numero.length() +")");
 		

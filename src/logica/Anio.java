@@ -8,7 +8,7 @@ import logica.EstadisticasAsignatura;
 public class Anio {
 
 	private int anioAcademico;
-	private  ArrayList<Grupo> grupos;
+	private ArrayList<Grupo> grupos;
 	private ArrayList<Semestre> semestres;
 	private ArrayList<PlanificacionDocente> planificaciones;
 

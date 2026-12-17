@@ -61,7 +61,9 @@ public abstract class Persona {
 	///utiles
 	protected static void stringValido(String tipo, String entrada){
 		if(entrada == null || entrada.trim().isEmpty())
-				throw new IllegalArgumentException("ERROR: ingrese una cadena de caracteres que no vacía para "+ tipo + " ("+ entrada +")");
+			throw new IllegalArgumentException("ERROR: ingrese una cadena de caracteres no vacía para "+ tipo + " ("+ entrada +")");
+		if(entrada.length() > 20)
+			throw new IllegalArgumentException("ERROR: se deben ingresar menos de 20 caracteres para "+ tipo +" (ingresó "+ entrada.length() +")");
 	}
 	
 }
