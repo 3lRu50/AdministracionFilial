@@ -132,6 +132,25 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 				graficoPastel = new GraficoPastel("Porciento de desaprobados");
 				panel_5.add(graficoPastel);
 				
+				panel_6 = new JPanel();
+				panel_5.add(panel_6, BorderLayout.SOUTH);
+				panel_6.setBackground(fondo);
+				panel_6.setBorder(new EmptyBorder(0, 40, 60, 40));
+				panel_6.setLayout(new GridLayout(2, 1, 0, 0));
+				
+				cantporciento = new JLabel("");
+				cantporciento.setHorizontalAlignment(SwingConstants.CENTER);
+				panel_6.add(cantporciento);
+				cantporciento.setFont(new Font("Arial", Font.BOLD, 24));
+				
+				labelAlerta = new JLabel("");
+				labelAlerta.setBorder(null);
+				labelAlerta.setOpaque(true);
+				panel_6.add(labelAlerta);
+				labelAlerta.setHorizontalAlignment(SwingConstants.CENTER);
+				labelAlerta.setFont(new Font("Arial", Font.BOLD, 20));
+				labelAlerta.setVisible(false);
+				
 				panel_3 = new JPanel();
 				panel_3.setBackground(fondo);
 				panel_4.add(panel_3);
@@ -146,23 +165,6 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 				cantDesaprobados.setHorizontalAlignment(SwingConstants.CENTER);
 				panel_3.add(cantDesaprobados);
 				cantDesaprobados.setFont(new Font("Arial", Font.BOLD, 24));
-				
-				panel_6 = new JPanel();
-				panel_6.setBackground(fondo);
-				panel_6.setBorder(new EmptyBorder(0, 40, 60, 40));
-				panelDatos.add(panel_6, BorderLayout.SOUTH);
-				panel_6.setLayout(new GridLayout(2, 1, 0, 0));
-				
-				cantporciento = new JLabel("");
-				cantporciento.setHorizontalAlignment(SwingConstants.CENTER);
-				panel_6.add(cantporciento);
-				cantporciento.setFont(new Font("Arial", Font.BOLD, 24));
-				
-				labelAlerta = new JLabel("");
-				panel_6.add(labelAlerta);
-				labelAlerta.setHorizontalAlignment(SwingConstants.CENTER);
-				labelAlerta.setFont(new Font("Arial", Font.BOLD, 20));
-				labelAlerta.setVisible(false);
 
 		cargarTabla();
 		
@@ -187,16 +189,19 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 		if(evaluados == 0){
 		    labelAlerta.setVisible(false);
 		}else if(porciento >= 40){
-			labelAlerta.setText("Alerta. Alto índice de desaprobados.");
+			labelAlerta.setText("Alto índice de desaprobados.");
 			labelAlerta.setForeground(Color.RED);
+			labelAlerta.setBackground(letra);
 			labelAlerta.setVisible(true);
 		}else if(porciento >= 20 && porciento < 40){
-			labelAlerta.setText("Regular.Índice de desaprobados moderado.");
+			labelAlerta.setText("Índice de desaprobados moderado.");
 			labelAlerta.setForeground(Color.YELLOW);
+			labelAlerta.setBackground(letra);
 			labelAlerta.setVisible(true);
 		}else{
-			labelAlerta.setText("Bien.Índice de desaprobados bajo.");
+			labelAlerta.setText("Índice de desaprobados bajo.");
 			labelAlerta.setForeground(Color.GREEN);
+			labelAlerta.setBackground(letra);
 			labelAlerta.setVisible(true);
 		}
 		
