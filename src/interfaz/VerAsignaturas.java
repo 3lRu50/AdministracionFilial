@@ -20,10 +20,10 @@ import java.awt.Font;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.Color;
-import java.awt.SystemColor;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.Dimension;
+import static interfaz.Principal.*;
 
 public class VerAsignaturas extends JPanel implements CargarTabla{
 	/**
@@ -39,7 +39,7 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 	 * Create the panel.
 	 */
 	public VerAsignaturas(final Principal padre) {
-		fuente = new Font("Arial", Font.PLAIN, padre.getHeight() / 50);
+		fuente = new Font("Arial", Font.BOLD, padre.getHeight() / 50);
 		setLayout(new BorderLayout(0, 0));
 
 		JLabel lblVerAsignaturas = new JLabel("Ver asignaturas");
@@ -48,16 +48,19 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 		lblVerAsignaturas.setOpaque(true);
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 65));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
-		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
+		lblVerAsignaturas.setBackground(etiquetas);
+		lblVerAsignaturas.setForeground(letra);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
 		modelo = new AsignaturaTableModel();
 
 		JPanel panel = new JPanel();
+		panel.setBackground(fondo);
 		add(panel, BorderLayout.CENTER);
 		panel.setLayout(new BorderLayout(0, 0));
 
 		JPanel panel_1 = new JPanel();
 		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
+		panel_1.setBackground(fondo);
 		panel.add(panel_1, BorderLayout.NORTH);
 		panel_1.setLayout(new GridLayout(0, 3, 150, 0));
 
@@ -67,8 +70,12 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 		btnAgregar.setMinimumSize(new Dimension(90, 40));
 		btnAgregar.setMaximumSize(new Dimension(90, 40));
 		btnAgregar.setFont(fuente);
+		btnAgregar.setBackground(etiquetas);
+		btnAgregar.setForeground(letra);
 
 		JButton btnModificar = new JButton("Modificar");
+		btnModificar.setBackground(etiquetas);
+		btnModificar.setForeground(letra);
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				int index = table.getSelectedRow();
@@ -87,6 +94,8 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 
 		JButton btnEliminar = new JButton("Eliminar");
 		panel_1.add(btnEliminar);
+		btnEliminar.setBackground(etiquetas);
+		btnEliminar.setForeground(letra);
 		btnEliminar.setFont(fuente);
 		btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
 		btnEliminar.addActionListener(new ActionListener() {
@@ -110,7 +119,6 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 			}
 		});
 
-		//btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
 
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -120,10 +128,15 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 		});
 
 		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setForeground(letra);
+		scrollPane.setBackground(fondo);
 		panel.add(scrollPane);
 		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
 
 		table = new JTable();
+		table.setFont(new Font("Tahoma", Font.BOLD, 15));
+		table.setBackground(colorTabla);
+		table.setForeground(letra);
 		table.setModel(modelo);
 		table.setBorder(new EmptyBorder(30, 30, 30, 30));
 		scrollPane.setViewportView(table);
