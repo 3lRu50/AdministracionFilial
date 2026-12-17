@@ -10,12 +10,15 @@ import javax.swing.JMenuItem;
 
 
 
+
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 
 import logica.Inicializadora;
+
 import java.awt.Toolkit;
 
 
@@ -24,7 +27,14 @@ public class Principal extends JFrame {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-
+	
+	public static final Color   fondo = new Color(171,210,250),
+								letra = new Color(240,240,240),
+								etiquetas = new Color(27,44,193),
+								colorTabla = new Color(118,146,255),
+								tabla = new Color(61,81,140);
+								
+	
 	private JPanel contentPane;
 
 	public static void main(String[] args){
@@ -128,7 +138,7 @@ public class Principal extends JFrame {
 		mnSegundoAo.add(mntmArrastre);
 		mntmArrastre.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerArrastres pantalla = new VerArrastres(2);
+				VerArrastres pantalla = new VerArrastres(Principal.this, 2);
 
 				cambiarPantalla(pantalla);
 			}
@@ -161,7 +171,7 @@ public class Principal extends JFrame {
 		mnTercerAo.add(mntmArrastres);
 		mntmArrastres.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerArrastres pantalla = new VerArrastres(3);
+				VerArrastres pantalla = new VerArrastres(Principal.this, 3);
 
 				cambiarPantalla(pantalla);
 			}
@@ -185,7 +195,7 @@ public class Principal extends JFrame {
 		mnCuartoAo.add(mntmArrastres_1);
 		mntmArrastres_1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerArrastres pantalla = new VerArrastres(4);
+				VerArrastres pantalla = new VerArrastres(Principal.this, 4);
 
 				cambiarPantalla(pantalla);
 			}
@@ -218,7 +228,7 @@ public class Principal extends JFrame {
 		mnQuintoAo.add(mntmArrastres_2);
 		mntmArrastres_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerArrastres pantalla = new VerArrastres(5);
+				VerArrastres pantalla = new VerArrastres(Principal.this, 5);
 
 				cambiarPantalla(pantalla);
 			}
@@ -251,7 +261,7 @@ public class Principal extends JFrame {
 		mnSextoAo.add(mntmArrastres_3);
 		mntmArrastres_3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				VerArrastres pantalla = new VerArrastres(6);
+				VerArrastres pantalla = new VerArrastres(Principal.this, 6);
 
 				cambiarPantalla(pantalla);
 			}

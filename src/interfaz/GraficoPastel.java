@@ -1,15 +1,18 @@
 package interfaz;
 
+import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.SystemColor;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import java.awt.BorderLayout;
+
 import javax.swing.SwingConstants;
 
 import java.awt.Font;
+
+import static interfaz.Principal.*;
 
 public class GraficoPastel extends JPanel {
 	private static final long serialVersionUID = 1L;
@@ -38,11 +41,14 @@ public class GraficoPastel extends JPanel {
 	@Override
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
-		
-			
-		g.setColor(SystemColor.textHighlight);
+
+		setBackground(fondo);
+		g.setColor(etiquetas);
+		g.fillOval(0, 0, getWidth(), getHeight());
+		g.setColor(letra);
 		g.fillArc(0, 0, getWidth(), getHeight(), 0, (int) (porciento * 3.6));
 
+		g.setColor(Color.BLACK);
 		g.drawOval(0, 0, getWidth(), getHeight());
 	}
 
