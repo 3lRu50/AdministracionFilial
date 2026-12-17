@@ -189,8 +189,6 @@ public class AgregarEstudiante extends JDialog {
 
 
 		llenarComboArrastre();
-		comboArrastre1.setSelectedIndex(0);
-		comboArrastre2.setSelectedIndex(0);
 		//cancelar
 		JButton btnCancelar = new JButton("Cancelar");
 		btnCancelar.addActionListener(new ActionListener() {
