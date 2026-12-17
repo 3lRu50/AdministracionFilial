@@ -50,8 +50,6 @@ public class Anio {
 
 
 
-
-
 	private void crearSemestres(){
 
 		int i = 0;
@@ -63,7 +61,6 @@ public class Anio {
 
 	public Estudiante getEstudiante(int grupo, int pEstudiante){
 		validacionGrupoEnRango(grupo);
-
 
 		return grupos.get(grupo-1).getEstudiante(pEstudiante);	
 	}
@@ -103,6 +100,15 @@ public class Anio {
 			if(!plan.existeAsignatura(arr2)){
 				throw new IllegalArgumentException("Error.La asignatura debe existir en el plan de estudio");
 			}
+		}
+		if(!arr1.trim().isEmpty()){
+			if(plan.buscarAsignatura(arr1).getAnio() != anioAcademico - 1)
+				throw new IllegalArgumentException("La asignatura de arrastre debe pertenecer al año anterior");
+		}
+
+		if(!arr2.trim().isEmpty()){
+			if(plan.buscarAsignatura(arr2).getAnio() != anioAcademico - 1)
+				throw new IllegalArgumentException("La asignatura de arrastre debe pertenecer al año anterior");
 		}
 	}
 
@@ -189,6 +195,32 @@ public class Anio {
 
 	}
 
+	private void existePlanificacion(PlanificacionDocente p){
+
+		for(PlanificacionDocente plan : planificaciones){
+			if(p.getAsignatura() == plan.getAsignatura() && p.getGrupo() == plan.getGrupo() && p.getProfesor() == plan.getProfesor())
+				throw new IllegalArgumentException("Error. Esta planificación ya existe"); 
+		}
+	}
+
+	public ArrayList<PlanificacionDocente> getPlanificaciones(){
+		ArrayList<PlanificacionDocente> planificaciones = new ArrayList<>();
+
+		for(PlanificacionDocente p : this.planificaciones)
+			planificaciones.add( p.clone() );
+
+		return planificaciones;
+	}
+
+	public PlanificacionDocente getPlanificacion(int posicion) {
+
+		if (posicion < 0 || posicion >= planificaciones.size())
+			throw new IllegalArgumentException(
+					"ERROR: la planificación no existe.");
+
+		return planificaciones.get(posicion);
+	}
+
 	public Grupo buscarGrupo(String nombre){
 		Grupo g = null;
 		int i;
@@ -213,13 +245,6 @@ public class Anio {
 		return semestres.get(semestre-1).getRankingArrastres();
 	}
 
-	private void existePlanificacion(PlanificacionDocente p){
-
-		for(PlanificacionDocente plan : planificaciones){
-			if(p.getAsignatura() == plan.getAsignatura() && p.getGrupo() == plan.getGrupo() && p.getProfesor() == plan.getProfesor())
-				throw new IllegalArgumentException("Error. Esta planificación ya existe"); 
-		}
-	}
 
 	public void estadisicasAsignatura(EstadisticasAsignatura e, String asignatura){
 
@@ -232,23 +257,6 @@ public class Anio {
 		semestres.get(semestre-1).estadisticasAsignaturaArrastre(e, asignatura);
 	}
 
-	public ArrayList<PlanificacionDocente> getPlanificaciones(){
-		ArrayList<PlanificacionDocente> planificaciones = new ArrayList<>();
-		
-		for(PlanificacionDocente p : this.planificaciones)
-			planificaciones.add( p.clone() );
-		
-		return planificaciones;
-	}
-	
-	public PlanificacionDocente getPlanificacion(int posicion) {
-
-		if (posicion < 0 || posicion >= planificaciones.size())
-			throw new IllegalArgumentException(
-					"ERROR: la planificación no existe.");
-
-		return planificaciones.get(posicion);
-	}
 
 	public ArrayList<String> getGrupos(){
 
@@ -463,46 +471,46 @@ public class Anio {
 
 	public void modificarPlanificacion(PlanificacionDocente planificacionModificar,Profesor profesor,Asignatura asignatura, String grupoS) {
 
-		
-	Grupo grupo = buscarGrupo(grupoS);
+
+		Grupo grupo = buscarGrupo(grupoS);
 
 
-	if (planificacionModificar == null || profesor == null || asignatura == null || grupo == null) {
-		throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
-	}
-
-	if (asignatura.getAnio() != anioAcademico &&  asignatura.getAnio() != anioAcademico - 1) {
-		throw new IllegalArgumentException( "Error. La asignatura no corresponde a este año.");
-	}
-
-	if (grupo.getAnio() != anioAcademico && grupo.getAnio() != anioAcademico - 1) {
-		throw new IllegalArgumentException("Error. El grupo no corresponde a este año.");
-	}
-	if (!planificaciones.contains(planificacionModificar)) {
-		throw new IllegalArgumentException( "Error. La planificación no existe en este año.");
-	}
-
-	if(grupo instanceof Arrastre){
-		if(!asignatura.getNombre().equals(((Arrastre)grupo).getAsignatura()))
-			throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
-	}
-	if(asignatura.getAnio() == anioAcademico - 1){
-		if(!(grupo instanceof Arrastre)){
-			throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
+		if (planificacionModificar == null || profesor == null || asignatura == null || grupo == null) {
+			throw new IllegalArgumentException( "Error. Debe seleccionar todos los datos.");
 		}
-	}
 
-	for (PlanificacionDocente p : planificaciones) {
-		if (p != planificacionModificar && p.getAsignatura() == asignatura && p.getGrupo() == grupo && p.getProfesor() == profesor) {
-			throw new IllegalArgumentException("Error. Esta planificación ya existe.");
+		if (asignatura.getAnio() != anioAcademico &&  asignatura.getAnio() != anioAcademico - 1) {
+			throw new IllegalArgumentException( "Error. La asignatura no corresponde a este año.");
 		}
+
+		if (grupo.getAnio() != anioAcademico && grupo.getAnio() != anioAcademico - 1) {
+			throw new IllegalArgumentException("Error. El grupo no corresponde a este año.");
+		}
+		if (!planificaciones.contains(planificacionModificar)) {
+			throw new IllegalArgumentException( "Error. La planificación no existe en este año.");
+		}
+
+		if(grupo instanceof Arrastre){
+			if(!asignatura.getNombre().equals(((Arrastre)grupo).getAsignatura()))
+				throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
+		}
+		if(asignatura.getAnio() == anioAcademico - 1){
+			if(!(grupo instanceof Arrastre)){
+				throw new IllegalArgumentException("Error. La asignatura no corresponde a ese grupo");
+			}
+		}
+
+		for (PlanificacionDocente p : planificaciones) {
+			if (p != planificacionModificar && p.getAsignatura() == asignatura && p.getGrupo() == grupo && p.getProfesor() == profesor) {
+				throw new IllegalArgumentException("Error. Esta planificación ya existe.");
+			}
+		}
+
+		planificacionModificar.setProfesor(profesor);
+		planificacionModificar.setAsignatura(asignatura);
+		planificacionModificar.setGrupo(grupo);
+
 	}
-
-	planificacionModificar.setProfesor(profesor);
-	planificacionModificar.setAsignatura(asignatura);
-	planificacionModificar.setGrupo(grupo);
-
-}
 
 
 }

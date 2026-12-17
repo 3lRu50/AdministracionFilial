@@ -90,11 +90,9 @@ public class Semestre {
 
 		ArrayList<Arrastre> ranking = new ArrayList<>();
 
-
 		for (Arrastre arr : gruposArrastre) {
 			ranking.add(arr);
 		}
-
 
 		ordenarArrastres(ranking);
 
