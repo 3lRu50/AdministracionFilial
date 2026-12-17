@@ -28,6 +28,11 @@ import logica.Filial;
 import logica.Estudiante;
 import logica.PlanEstudio;
 import static interfaz.Principal.*;
+import static javax.swing.JOptionPane.NO_OPTION;
+import static javax.swing.JOptionPane.WARNING_MESSAGE;
+import static javax.swing.JOptionPane.YES_NO_OPTION;
+import static javax.swing.JOptionPane.YES_OPTION;
+import static javax.swing.JOptionPane.showConfirmDialog;
 
 public class AgregarEstudiante extends JDialog {
 
@@ -305,11 +310,21 @@ public class AgregarEstudiante extends JDialog {
 					limpiarCampos();
 				}else{
 					if(estudianteModificar.getArrastre1() != arrastre1 || estudianteModificar.getArrastre2() != arrastre2){
-						
+						String mensaje =    "Si un arrastre es modificado, se eliminarán sus evaluaciones " +"\n¿Desea modificar la asignatura?";
+						int respuesta = NO_OPTION;
+
+						respuesta = showConfirmDialog(AgregarEstudiante.this, mensaje, "Advertencia",YES_NO_OPTION, WARNING_MESSAGE);
+
+
+						if(YES_OPTION == respuesta){
+							filial.modificarEstudiante(estudianteModificar,anio ,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
+							JOptionPane.showMessageDialog(this,"Estudiante modificado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+							dispose();
+						}
 					}else{
-					filial.modificarEstudiante(estudianteModificar,anio ,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
-					JOptionPane.showMessageDialog(this,"Estudiante modificado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-					dispose();
+						filial.modificarEstudiante(estudianteModificar,anio ,grupo, idTexto, nombreTexto, direccion, centro, organismo, arrastre1, arrastre2);
+						JOptionPane.showMessageDialog(this,"Estudiante modificado exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+						dispose();
 					}
 				}
 
