@@ -208,6 +208,12 @@ public class Grupo {
 
 	    Estudiante e = estudiantes.get(posicion);
 
+	    if(e.getArrastre1() != arrastre1)
+	    	e.eliminarEvaluacion(e.getArrastre1());
+	    
+	    if(e.getArrastre2() != arrastre2)
+	    	e.eliminarEvaluacion(e.getArrastre2());
+	    
 	    e.setNombre(nombreTexto);
 	    e.setCarnetId(idTexto);
 	    e.setDireccion(direccion);
