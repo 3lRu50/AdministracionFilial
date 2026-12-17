@@ -474,11 +474,7 @@ public final class Filial {
 		return anios.get(anio-1).getAsignaturasAMundial(grupo, estudiante);
 	}
 
-	public void modificarEvaluacion(int anio, int grupo, int estudiante,String asignatura, String asig, int notaF, int notaR, boolean abon) {
-		validacionAnioEnRango(anio);
-
-		anios.get(anio - 1).modificarEvaluacion( grupo, estudiante, asignatura,asig, notaF, notaR, abon);
-	}
+	
 
 	public boolean hayProfesores() {
 		return colectivoTrabajadores.hayProfesores();

@@ -217,10 +217,7 @@ public class Grupo {
 	    e.setArrastre2(arrastre2);
 	}
 
-	public void modificarEvaluacion(int estudiante, String asignatura,String asig, int notaF, int notaR, boolean abon) {
-		
-		estudiantes.get(estudiante).modificarEvaluacion(asignatura, asig,notaF, notaR, abon);
-	}
+	
 		
 	@Override
 	public String toString(){

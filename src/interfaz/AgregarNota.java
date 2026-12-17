@@ -37,7 +37,6 @@ public class AgregarNota extends JDialog {
 	private int anio;
 	private int grupo;
 	private int estudiante;
-	private Evaluacion evaluacionModificar;
 	private VerNotas padre;
 	private Estudiante e;
 	private Filial filial = Filial.getInstancia();
@@ -53,19 +52,15 @@ public class AgregarNota extends JDialog {
 	private JLabel nRe;
 
 
-	public AgregarNota(VerNotas verNotas,int anio, int grupo, int estudiante) {
-
-		this(verNotas, anio, grupo, estudiante, null);
-	}
-	public AgregarNota(VerNotas verNotas, int anio, int grupo, int estudiante,Evaluacion evaluacion) {
+	
+	public AgregarNota(VerNotas verNotas, int anio, int grupo, int estudiante) {
 		super(verNotas,true);
 		padre = verNotas;
 		this.anio = anio;
 		this.grupo = grupo;
-		this.evaluacionModificar = evaluacion;
 		this.estudiante = estudiante;
 		e = filial.getEstudiante(anio, grupo, estudiante);
-		setTitle(evaluacionModificar == null ? "Agregar Nota" : "Modificar Nota");
+		setTitle("Agregar Nota");
 		setBounds(100, 100, 500, 338);
 		setLocationRelativeTo(padre);
 		setResizable(false);
@@ -86,7 +81,7 @@ public class AgregarNota extends JDialog {
 		panelTitulo.setLayout(new BorderLayout());
 
 
-		JLabel lblTitulo = new JLabel(  evaluacionModificar == null ? "AGREGAR NOTA": "MODIFICAR NOTA", SwingConstants.CENTER);
+		JLabel lblTitulo = new JLabel( "AGREGAR NOTA", SwingConstants.CENTER);
 		lblTitulo.setBackground(SystemColor.text);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
@@ -201,12 +196,13 @@ public class AgregarNota extends JDialog {
 		panelDatos.add(btnCancelar);
 
 		//agregar
-		JButton btnAgregar =new JButton( evaluacionModificar == null ? "Agregar" : "Modificar");
+		JButton btnAgregar =new JButton( "Agregar");
 		btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarNota();
 				padre.cargarTabla();
+
 			}
 		});
 		btnAgregar.setToolTipText("agregar");
@@ -214,21 +210,7 @@ public class AgregarNota extends JDialog {
 		panelDatos.add(btnAgregar);
 		getRootPane().setDefaultButton(btnAgregar);
 
-		if (evaluacionModificar != null) {
-			comboAsignatura.setSelectedItem( evaluacionModificar.getAsignatura());
-
-			if (evaluacionModificar.isAbonado()) {
-				Abonado.setSelected(true);
-			} else {	 
-				notaFinal.setSelectedItem(String.valueOf(evaluacionModificar.getNota1()));
-
-				if (evaluacionModificar.getNota2() != 0) {
-					revalorizacion.setSelectedItem(String.valueOf(evaluacionModificar.getNota2()));
-				} else {
-					revalorizacion.setSelectedIndex(-1);
-				}
-			}
-		}
+		
 	}
 
 
@@ -260,7 +242,6 @@ public class AgregarNota extends JDialog {
 
 			try {
 
-				if (evaluacionModificar == null) {
 					if(notaR != -1 && notaF != -1){
 						filial.agregarEvaluacion2daConvo(anio, grupo, estudiante, notaF, notaR, asig);
 					}else if(abon){
@@ -269,12 +250,9 @@ public class AgregarNota extends JDialog {
 						filial.agregarEvaluacion1raConvo(anio, grupo, estudiante, notaF, asig);
 
 					JOptionPane.showMessageDialog(this, "Evaluación agregada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-					limpiarCampos();
-				} else {
-					filial.modificarEvaluacion(anio, grupo, estudiante, evaluacionModificar.getAsignatura(),asig, notaF,  notaR,  abon);
-					JOptionPane.showMessageDialog(this, "Evaluación modificada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-					dispose();
-				}
+					cargarAsignaturas();
+					limpiarCampos();	
+				
 			} catch (IllegalArgumentException ex) {
 				JOptionPane.showMessageDialog(this, "Error al crear la evaluación: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 			}
@@ -298,21 +276,25 @@ public class AgregarNota extends JDialog {
 
 	private void cargarAsignaturas(){
 
+		comboAsignatura.removeAllItems();
 		ArrayList<String> asignaturas = new ArrayList<String>();
 
 		ArrayList<String> delAnio = plan.getAsignaturasAnio(anio,1);
 		delAnio.addAll(plan.getAsignaturasAnio(anio,2));
-		
+
 		asignaturas.addAll(delAnio);
+
+		e = filial.getEstudiante(anio, grupo, estudiante);
+
 		e.getAsignaturasAEvaluar(asignaturas);
 
-		DefaultComboBoxModel<String> modelo = new DefaultComboBoxModel<String>();
+
 
 		for (String a : asignaturas) {
-			modelo.addElement(a);
+			comboAsignatura.addItem(a);
 		}
 
-		comboAsignatura.setModel(modelo);
+
 	}
 
 }
