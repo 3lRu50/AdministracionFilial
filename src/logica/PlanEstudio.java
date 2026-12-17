@@ -1,6 +1,7 @@
 package logica;
 
 import static logica.Anio.validacionSemestreEnRango;
+
 import java.util.ArrayList;
 
 public class PlanEstudio {
@@ -71,6 +72,9 @@ public class PlanEstudio {
 	}
 	
 	public Asignatura obtenerAsignatura(int asignatura) {
+		if(asignatura < 0 || asignatura >= asignaturas.size())
+			throw new IllegalArgumentException("ERROR: el índice de la asignatura debe estar entre 0 y "+ (asignaturas.size()-1));
+		
 		return asignaturas.get(asignatura);
 	}
 	
@@ -87,7 +91,7 @@ public class PlanEstudio {
 	}
 
 	public Asignatura eliminarAsignatura(int asignatura) {
-		if(asignatura > asignaturas.size() || asignatura < 0)
+		if(asignatura >= asignaturas.size() || asignatura < 0)
 			throw new IllegalArgumentException("ERROR: las asignaturas deben estar entre 0 y "+ (asignaturas.size()-1));
 
 		return asignaturas.remove(asignatura);
@@ -121,4 +125,6 @@ public class PlanEstudio {
 	public Asignatura obtenerAsignaturaIndex(int asignatura) {
 		return asignaturas.get(asignatura);
 	}
+
+	
 }

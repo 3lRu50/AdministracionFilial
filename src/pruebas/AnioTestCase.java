@@ -2,8 +2,10 @@ package pruebas;
 
 import static org.junit.Assert.*;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -33,8 +35,11 @@ public class AnioTestCase {
     private static final String C4 = "83040400004";
 
     @Before
-    public void setUp() {
+    public void setUp() throws Exception {
         plan = PlanEstudio.getInstancia();
+        limpiarPlan();
+        resetearFilial();
+
         filial = Filial.getInstancia();
 
         // Asignaturas de año 1 y 2 para probar arrastres y planificaciones
@@ -54,7 +59,22 @@ public class AnioTestCase {
         anio2 = new Anio(2);
     }
 
+    @After
+    public void tearDown() throws Exception {
+        limpiarPlan();
+        resetearFilial();
+    }
 
+    private void limpiarPlan() {
+        while (plan.hayAsignaturas())
+            plan.eliminarAsignatura(0);
+    }
+
+    private void resetearFilial() throws Exception {
+        Field f = Filial.class.getDeclaredField("filial");
+        f.setAccessible(true);
+        f.set(null, null);
+    }
 
 
     private Profesor obtenerProfesor(String nombre) {
@@ -237,7 +257,7 @@ public class AnioTestCase {
     @Test
     public void crearPlanificacionValida() {
         Grupo g1 = anio2.getGrupo(1);
-        anio2.crearPlanificacion("Roberto", "Matematicas II", g1.getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas II"), g1.getId());
 
         assertEquals(1, anio2.getPlanificaciones().size());
         PlanificacionDocente planDoc = anio2.getPlanificacion(0);
@@ -248,26 +268,26 @@ public class AnioTestCase {
 
     @Test(expected = IllegalArgumentException.class)
     public void crearPlanificacionConDatosNullLanzaExcepcion() {
-        anio2.crearPlanificacion(null, "Matematicas II", anio2.getGrupo(1).getId());
+        anio2.crearPlanificacion(null, obtenerAsignatura("Matematicas II"), anio2.getGrupo(1).getId());
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void crearPlanificacionConAsignaturaDeOtroAnioEnGrupoNormalLanzaExcepcion() {
         // Matematicas I es de año 1; en año 2 solo se permite si el grupo es Arrastre
-        anio2.crearPlanificacion("Roberto", "Matematicas I", anio2.getGrupo(1).getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas I"), anio2.getGrupo(1).getId());
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void crearPlanificacionDuplicadaLanzaExcepcion() {
         String idGrupo = anio2.getGrupo(1).getId();
 
-        anio2.crearPlanificacion("Roberto", "Matematicas II", idGrupo);
-        anio2.crearPlanificacion("Roberto", "Matematicas II", idGrupo);
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas II"), idGrupo);
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas II"), idGrupo);
     }
 
     @Test
     public void eliminarPlanificacionPorIndice() {
-        anio2.crearPlanificacion("Roberto", "Matematicas II", anio2.getGrupo(1).getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas II"), anio2.getGrupo(1).getId());
         anio2.eliminarPlanificacion(0);
         assertTrue(anio2.getPlanificaciones().isEmpty());
     }
@@ -282,10 +302,10 @@ public class AnioTestCase {
         Grupo g1 = anio2.getGrupo(1);
         Grupo g2 = anio2.getGrupo(2);
 
-        anio2.crearPlanificacion("Roberto", "Matematicas II", g1.getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas II"), g1.getId());
         PlanificacionDocente planDoc = anio2.getPlanificacion(0);
 
-        anio2.modificarPlanificacion(planDoc, "Marta", "Programacion II", g2.getId());
+        anio2.modificarPlanificacion(planDoc, obtenerProfesor("Marta"), obtenerAsignatura("Programacion II"), g2.getId());
 
         assertSame(obtenerProfesor("Marta"), planDoc.getProfesor());
         assertSame(obtenerAsignatura("Programacion II"), planDoc.getAsignatura());
@@ -298,16 +318,18 @@ public class AnioTestCase {
         anio2.agregarEstudiante(1, C3, "Carlos", "Calle 3", "U", "MES", "Matematicas I", "");
         Arrastre arrastre = anio2.getArrastres().get(0);
 
-        anio2.crearPlanificacion("Roberto", "Matematicas I", arrastre.getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas I"), arrastre.getId());
 
         assertEquals(1, anio2.getPlanificaciones().size());
-        assertSame(arrastre, anio2.getPlanificacion(0).getGrupo());
+        PlanificacionDocente planDoc = anio2.getPlanificacion(0);
+        assertEquals(arrastre.getId(), planDoc.getGrupo().getId());
+        assertEquals("Matematicas I", ((Arrastre) planDoc.getGrupo()).getAsignatura());
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void crearPlanificacionConGrupoInexistenteEnAnioLanzaExcepcion() {
         Grupo otroAnio = new Grupo(5);
-        anio2.crearPlanificacion("Roberto", "Matematicas II", otroAnio.getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas II"), otroAnio.getId());
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -315,7 +337,7 @@ public class AnioTestCase {
         anio2.agregarEstudiante(1, C3, "Carlos", "Calle 3", "U", "MES", "Programacion I", "");
         Arrastre arrastre = anio2.getArrastres().get(0);
 
-        anio2.crearPlanificacion("Roberto", "Matematicas I", arrastre.getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas I"), arrastre.getId());
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -325,7 +347,7 @@ public class AnioTestCase {
                 obtenerAsignatura("Matematicas II"),
                 anio2.getGrupo(1));
 
-        anio2.modificarPlanificacion(externa, "Roberto", "Matematicas II", anio2.getGrupo(1).getId());
+        anio2.modificarPlanificacion(externa, obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas II"), anio2.getGrupo(1).getId());
     }
 
     // ---------- evaluaciones ----------
@@ -375,8 +397,8 @@ public class AnioTestCase {
 
     @Test
     public void eliminarPlanificacionesAsignaturaLimpiaCoincidencias() {
-        anio2.crearPlanificacion("Roberto", "Matematicas II", anio2.getGrupo(1).getId());
-        anio2.crearPlanificacion("Roberto", "Programacion II", anio2.getGrupo(2).getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas II"), anio2.getGrupo(1).getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Programacion II"), anio2.getGrupo(2).getId());
 
         anio2.eliminarPlanificacionesAsignatura("Matematicas II");
 
@@ -387,8 +409,8 @@ public class AnioTestCase {
 
     @Test
     public void eliminarPlanificacionProfesorLimpiaCoincidencias() {
-        anio2.crearPlanificacion("Roberto", "Matematicas II", anio2.getGrupo(1).getId());
-        anio2.crearPlanificacion("Marta", "Programacion II", anio2.getGrupo(2).getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas II"), anio2.getGrupo(1).getId());
+        anio2.crearPlanificacion(obtenerProfesor("Marta"), obtenerAsignatura("Programacion II"), anio2.getGrupo(2).getId());
 
         anio2.eliminarPlanificacionProfesor("Roberto");
 
@@ -408,7 +430,7 @@ public class AnioTestCase {
 
     @Test
     public void cambiarPlanificacionesAsignaturaRenombra() {
-        anio2.crearPlanificacion("Roberto", "Matematicas II", anio2.getGrupo(1).getId());
+        anio2.crearPlanificacion(obtenerProfesor("Roberto"), obtenerAsignatura("Matematicas II"), anio2.getGrupo(1).getId());
         plan.agregarAsignatura("Nueva Asignatura", 2, 1, 64);
 
         anio2.cambiarPlanificacionesAsignatura("Matematicas II", "Nueva Asignatura");

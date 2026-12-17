@@ -193,7 +193,7 @@ public class FilialTestCase {
         Asignatura a = plan.getAsignaturas().get(0);
         String idGrupo = filial.getAnio(1).getGrupo(1).getId();
 
-        filial.getAnio(1).crearPlanificacion(p.getNombre(), a.getNombre(), idGrupo);
+        filial.crearPlanificacionDocente(1, a.getNombre(), p.getNombre(), idGrupo);
 
         filial.eliminarProfesor(0);
 
@@ -234,7 +234,7 @@ public class FilialTestCase {
         String nomProfe = filial.getProfesor(0).getNombre();
         String nomAsig = plan.getAsignaturas().get(0).getNombre();
         String idGrupo = filial.getAnio(1).getGrupo(1).getId();
-        filial.getAnio(1).crearPlanificacion(nomProfe, nomAsig, idGrupo);
+        filial.crearPlanificacionDocente(1, nomAsig, nomProfe, idGrupo);
 
         filial.eliminarAsignatura(0);
 
