@@ -126,9 +126,7 @@ public class PlanEstudio {
 		asignaturaModificar.setHorasLect(horas);
 
 	}
-	public Asignatura obtenerAsignaturaIndex(int asignatura) {
-		return asignaturas.get(asignatura);
-	}
+
 
 	public void ordenarAsignaturas(){
 		Collections.sort(asignaturas);

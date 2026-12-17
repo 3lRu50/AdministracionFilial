@@ -81,7 +81,7 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent arg0) {
 				int index = table.getSelectedRow();
 				if(index != -1){
-					Asignatura a = PlanEstudio.getInstancia().obtenerAsignaturaIndex(index);
+					Asignatura a = PlanEstudio.getInstancia().obtenerAsignatura(index);
 					AgregarAsignatura dialog = new AgregarAsignatura(padre, VerAsignaturas.this, a);
 					dialog.setVisible(true);
 
