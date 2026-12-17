@@ -1,9 +1,11 @@
 package interfaz;
 
+import static interfaz.Principal.*;
 import static javax.swing.JOptionPane.*;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -34,6 +36,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 	private JTable table;
 	private EstudianteTableModel modelo;
 	private int grupo, anio;
+	private Font fuente;
 
 	/**
 	 * Create the panel.
@@ -48,32 +51,44 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 		this.grupo = grupo;
 		this.anio = anio;
 
+		fuente = new Font("Arial", Font.BOLD, 15);
 		setBounds(100,100, 700, 500);
 		setLayout(new BorderLayout(0, 0));
 		modelo = new EstudianteTableModel();
 
 		JPanel panel = new JPanel();
+		panel.setBackground(fondo);
 		add(panel, BorderLayout.CENTER);
 		panel.setLayout(new BorderLayout(0, 0));
 
 		JPanel panel_1 = new JPanel();
+		panel_1.setBackground(fondo);
 		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
 		panel.add(panel_1, BorderLayout.NORTH);
 		panel_1.setLayout(new GridLayout(0, 4, 100, 0));
 
 		JButton btnAgregar = new JButton("Agregar");
+		btnAgregar.setFont(fuente);
+		btnAgregar.setBackground(etiquetas);
+		btnAgregar.setForeground(letra);
 		panel_1.add(btnAgregar);
 		btnAgregar.setPreferredSize(new Dimension(90, 40));
 		btnAgregar.setMinimumSize(new Dimension(90, 40));
 		btnAgregar.setMaximumSize(new Dimension(90, 40));
 
 		JButton btnModificar = new JButton("Modificar");
+		btnModificar.setFont(fuente);
 		panel_1.add(btnModificar);
+		btnModificar.setBackground(etiquetas);
+		btnModificar.setForeground(letra);
 		btnModificar.setPreferredSize(new Dimension(90, 40));
 		btnModificar.setMinimumSize(new Dimension(90, 40));
 		btnModificar.setMaximumSize(new Dimension(90, 40));
 
 		JButton btnNotas = new JButton("Notas");
+		btnNotas.setFont(fuente);
+		btnNotas.setBackground(etiquetas);
+		btnNotas.setForeground(letra);
 		btnNotas.setPreferredSize(new Dimension(90, 40));
 		btnNotas.setMinimumSize(new Dimension(90, 40));
 		btnNotas.setMaximumSize(new Dimension(90, 40));
@@ -81,15 +96,22 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 
 		JButton btnEliminar = new JButton("Eliminar");
 		panel_1.add(btnEliminar);
+		btnEliminar.setFont(fuente);
+		btnEliminar.setBackground(etiquetas);
+		btnEliminar.setForeground(letra);
 		btnEliminar.setPreferredSize(new Dimension(90, 40));
 		btnEliminar.setMinimumSize(new Dimension(90, 40));
 		btnEliminar.setMaximumSize(new Dimension(90, 40));
 
 		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBackground(fondo);
 		panel.add(scrollPane, BorderLayout.CENTER);
 		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
 
 		table = new JTable();
+		table.setFont(new Font("Tahoma", Font.BOLD, 15));
+		table.setForeground(letra);
+		table.setBackground(colorTabla);
 		table.setModel(modelo);
 		scrollPane.setViewportView(table);
 		btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));

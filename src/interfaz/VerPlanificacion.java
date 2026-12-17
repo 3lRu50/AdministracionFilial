@@ -1,6 +1,6 @@
 package interfaz;
 
-
+import static interfaz.Principal.*;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -19,7 +19,6 @@ import util.PlanificacionTableModel;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.SystemColor;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
@@ -35,6 +34,7 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 	private JTable table;
 	private PlanificacionTableModel modelo;
 	private int anio;
+	private Font fuente;
 
 	/**
 	 * Create the panel.
@@ -46,26 +46,34 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 
 		setBounds(100,100, 700, 500);
 		setLayout(new BorderLayout(0, 0));
-
+		setBackground(fondo);
+		fuente = new Font("Tahoma", Font.BOLD, 15);
+		
 		JLabel lblVerAsignaturas = new JLabel("Ver planificaci\u00F3n docente | a\u00F1o " + anio);
+		lblVerAsignaturas.setBackground(etiquetas);
+		lblVerAsignaturas.setForeground(letra);
 		lblVerAsignaturas.setBorder(new EmptyBorder(1, 1, 1, 1));
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 65));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
-		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
 		lblVerAsignaturas.setOpaque(true);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
 		add(lblVerAsignaturas, BorderLayout.NORTH);
 
 		JPanel panel = new JPanel();
+		panel.setBackground(fondo);
 		add(panel, BorderLayout.CENTER);
 		panel.setLayout(new BorderLayout(0, 0));
 
 		JPanel panel_1 = new JPanel();
+		panel_1.setBackground(fondo);
 		panel_1.setBorder(new EmptyBorder(20, 40, 20, 40));
 		panel.add(panel_1, BorderLayout.NORTH);
 		panel_1.setLayout(new GridLayout(0, 3, 150, 0));
 
 		JButton btnAgregar = new JButton("Agregar");
+		btnAgregar.setFont(fuente);
+		btnAgregar.setBackground(etiquetas);
+		btnAgregar.setForeground(letra);
 		btnAgregar.setPreferredSize(new Dimension(90, 40));
 		btnAgregar.setMinimumSize(new Dimension(90, 40));
 		btnAgregar.setMaximumSize(new Dimension(90, 40));
@@ -84,12 +92,18 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 				}
 			}
 		});
+		btnModificar.setFont(fuente);
+		btnModificar.setBackground(etiquetas);
+		btnModificar.setForeground(letra);
 		btnModificar.setPreferredSize(new Dimension(90, 40));
 		btnModificar.setMinimumSize(new Dimension(90, 40));
 		btnModificar.setMaximumSize(new Dimension(90, 40));
 		panel_1.add(btnModificar);
 
 		JButton btnEliminar = new JButton("Eliminar");
+		btnEliminar.setFont(fuente);
+		btnEliminar.setBackground(etiquetas);
+		btnEliminar.setForeground(letra);
 		btnEliminar.addMouseListener(new ManejadorColorSobreComponente(Color.RED, Color.WHITE));
 		btnEliminar.setPreferredSize(new Dimension(90, 40));
 		btnEliminar.setMinimumSize(new Dimension(90, 40));
@@ -97,10 +111,14 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 		panel_1.add(btnEliminar);
 
 		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBackground(fondo);
 		scrollPane.setBorder(new EmptyBorder(0, 20, 20, 20));
 		panel.add(scrollPane);
 
 		table = new JTable();
+		table.setBackground(colorTabla);
+		table.setFont(fuente);
+		table.setForeground(letra);
 		modelo = new PlanificacionTableModel(anio);
 		table.setModel(modelo);
 		scrollPane.setViewportView(table);

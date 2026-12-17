@@ -1,5 +1,6 @@
 package interfaz;
 
+import static interfaz.Principal.*;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
@@ -63,7 +64,8 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 		JLabel lblVerAsignaturas = new JLabel("Ver estad\u00EDsticas asignaturas");
 		lblVerAsignaturas.setFont(new Font("Arial", Font.BOLD, 65));
 		lblVerAsignaturas.setHorizontalAlignment(SwingConstants.CENTER);
-		lblVerAsignaturas.setBackground(SystemColor.textHighlight);
+		lblVerAsignaturas.setBackground(etiquetas);
+		lblVerAsignaturas.setForeground(letra);
 		lblVerAsignaturas.setOpaque(true);
 		lblVerAsignaturas.setBounds(0, 0, 700, 47);
 		lblVerAsignaturas.setHorizontalTextPosition(SwingConstants.CENTER);
@@ -78,6 +80,7 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 		panelDatos.setLayout(new BorderLayout(0, 0));
 		
 		panel_1 = new JPanel();
+		panel_1.setBackground(fondo);
 		panel_1.setBorder(new EmptyBorder(50, 40, 0, 40));
 		panelDatos.add(panel_1, BorderLayout.NORTH);
 		
@@ -101,11 +104,13 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 				comboAsignatura.setFont(new Font("Tahoma", Font.PLAIN, 20));
 				
 				panel_4 = new JPanel();
+				panel_4.setBackground(fondo);
 				panelDatos.add(panel_4, BorderLayout.CENTER);
 				panel_4.setLayout(new GridLayout(0, 3, 0, 0));
 				
 				
 				panel_2 = new JPanel();
+				panel_2.setBackground(fondo);
 				panel_4.add(panel_2);
 				panel_2.setLayout(new BorderLayout(0, 0));
 				
@@ -120,6 +125,7 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 				cantEvaluados.setFont(new Font("Arial", Font.BOLD, 24));
 				
 				panel_5 = new JPanel();
+				panel_5.setBackground(fondo);
 				panel_4.add(panel_5);
 				panel_5.setLayout(new BorderLayout(0, 0));
 				
@@ -127,6 +133,7 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 				panel_5.add(graficoPastel);
 				
 				panel_3 = new JPanel();
+				panel_3.setBackground(fondo);
 				panel_4.add(panel_3);
 				panel_3.setLayout(new BorderLayout(0, 0));
 				
@@ -141,6 +148,7 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 				cantDesaprobados.setFont(new Font("Arial", Font.BOLD, 24));
 				
 				panel_6 = new JPanel();
+				panel_6.setBackground(fondo);
 				panel_6.setBorder(new EmptyBorder(0, 40, 60, 40));
 				panelDatos.add(panel_6, BorderLayout.SOUTH);
 				panel_6.setLayout(new GridLayout(2, 1, 0, 0));

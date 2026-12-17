@@ -39,7 +39,8 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 	 * Create the panel.
 	 */
 	public VerAsignaturas(final Principal padre) {
-		fuente = new Font("Arial", Font.BOLD, padre.getHeight() / 50);
+
+		fuente = new Font("Arial", Font.BOLD, 15);
 		setLayout(new BorderLayout(0, 0));
 
 		JLabel lblVerAsignaturas = new JLabel("Ver asignaturas");
