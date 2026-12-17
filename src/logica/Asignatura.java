@@ -1,7 +1,7 @@
 package logica;
 
 
-public class Asignatura {
+public class Asignatura implements Comparable<Asignatura>{
 
 	private String nombre;
 	private int anio;
@@ -97,9 +97,33 @@ public class Asignatura {
 		return iguales;
 	}
 
+	
 	@Override
 	public Asignatura clone(){
 		return new Asignatura(nombre, anio, semestre, horasLectivas);
+	}
+
+	
+	
+
+	@Override
+	public int compareTo(Asignatura asignatura) {
+		int valor = Integer.compare(anio, asignatura.getAnio()); //compara anios
+		
+	
+		if(valor == 0){
+			valor = Integer.compare(semestre, asignatura.getSemestre()); //compara semestres
+			
+			if(valor == 0){
+				valor = Integer.compare(horasLectivas, asignatura.getHorasLect()); //compara horas lectivas
+			
+				if(valor == 0)
+					valor = nombre.compareTo(asignatura.getNombre()); //compara nombres
+			}
+		}
+			
+
+		return valor;
 	}
 
 }

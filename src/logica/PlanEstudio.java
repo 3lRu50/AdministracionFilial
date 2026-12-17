@@ -3,6 +3,7 @@ package logica;
 import static logica.Anio.validacionSemestreEnRango;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class PlanEstudio {
 
@@ -27,7 +28,9 @@ public class PlanEstudio {
 			throw new IllegalArgumentException("Error. La asignatura ya existe en el plan: " + nombre);
 		asignaturas.add(nueva);
 	}
+	
 	public ArrayList<Asignatura> getAsignaturas(){
+		ordenarAsignaturas();
 		ArrayList<Asignatura> asignaturas = new ArrayList<>();
 
 		for(Asignatura a : this.asignaturas)
@@ -70,17 +73,18 @@ public class PlanEstudio {
 		}
 		return a;
 	}
-	
+
 	public Asignatura obtenerAsignatura(int asignatura) {
 		if(asignatura < 0 || asignatura >= asignaturas.size())
 			throw new IllegalArgumentException("ERROR: el índice de la asignatura debe estar entre 0 y "+ (asignaturas.size()-1));
-		
+
 		return asignaturas.get(asignatura);
 	}
-	
+
 	public ArrayList<String> getAsignaturasAnio(int anio, int semestre){
 		validacionSemestreEnRango(semestre);
-		
+		ordenarAsignaturas();
+
 		ArrayList<String> nombres = new  ArrayList<String>();
 
 		for(Asignatura a : asignaturas)
@@ -96,7 +100,7 @@ public class PlanEstudio {
 
 		return asignaturas.remove(asignatura);
 	}
-	
+
 
 	public boolean hayAsignaturas() {
 		return asignaturas.size() > 0;
@@ -126,5 +130,7 @@ public class PlanEstudio {
 		return asignaturas.get(asignatura);
 	}
 
-	
+	public void ordenarAsignaturas(){
+		Collections.sort(asignaturas);
+	}
 }
