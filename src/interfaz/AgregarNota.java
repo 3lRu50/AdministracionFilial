@@ -1,5 +1,8 @@
 package interfaz;
 
+import static interfaz.Principal.etiquetas;
+import static interfaz.Principal.letra;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
@@ -26,6 +29,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemListener;
 import java.awt.event.ItemEvent;
+import static interfaz.Principal.*;
 
 public class AgregarNota extends JDialog {
 
@@ -50,6 +54,7 @@ public class AgregarNota extends JDialog {
 	private JLabel asignatura;
 	private JLabel nFinal;
 	private JLabel nRe;
+	private Font fuente;
 
 
 	
@@ -65,24 +70,26 @@ public class AgregarNota extends JDialog {
 		setLocationRelativeTo(padre);
 		setResizable(false);
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
-
+ 
+		fuente = new Font("Arial", Font.BOLD, 15);
 
 		// Configuración del panel principal
 		contentPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
-		contentPanel.setBackground(SystemColor.menu);
+		contentPanel.setBackground(fondo);
 		contentPanel.setLayout(null);
 
 
 		// Panel de título
 		JPanel panelTitulo = new JPanel();
 		panelTitulo.setBounds(0, 0, 500, 50);
-		panelTitulo.setBackground(SystemColor.textHighlight);
+		panelTitulo.setBackground(etiquetas);
 		panelTitulo.setLayout(new BorderLayout());
 
 
 		JLabel lblTitulo = new JLabel( "AGREGAR NOTA", SwingConstants.CENTER);
-		lblTitulo.setBackground(SystemColor.text);
+		lblTitulo.setBackground(etiquetas);
+		lblTitulo.setForeground(letra);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
 		contentPanel.add(panelTitulo);
@@ -185,7 +192,9 @@ public class AgregarNota extends JDialog {
 
 		//cancelar
 		JButton btnCancelar = new JButton("Cancelar");
-		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.setFont(fuente);
+		btnCancelar.setBackground(etiquetas);
+		btnCancelar.setForeground(letra);
 		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				dispose();
@@ -197,7 +206,9 @@ public class AgregarNota extends JDialog {
 
 		//agregar
 		JButton btnAgregar =new JButton( "Agregar");
-		btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnAgregar.setFont(fuente);
+		btnAgregar.setBackground(etiquetas);
+		btnAgregar.setForeground(letra);
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarNota();

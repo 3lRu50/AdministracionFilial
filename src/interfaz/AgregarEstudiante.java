@@ -1,5 +1,8 @@
 package interfaz;
 
+import static interfaz.Principal.etiquetas;
+import static interfaz.Principal.letra;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
@@ -24,7 +27,7 @@ import javax.swing.border.TitledBorder;
 import logica.Filial;
 import logica.Estudiante;
 import logica.PlanEstudio;
-
+import static interfaz.Principal.*;
 
 public class AgregarEstudiante extends JDialog {
 
@@ -50,6 +53,7 @@ public class AgregarEstudiante extends JDialog {
 	private JLabel eCentro;
 	private JLabel eOrganismo;
 	private JLabel eArrastres;
+	private Font fuente;
 
 
 	/**
@@ -72,23 +76,25 @@ public class AgregarEstudiante extends JDialog {
 		setResizable(false);
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
 
+		fuente = new Font("Arial", Font.BOLD, 15);
 
 		// Configuración del panel principal
 		contentPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
-		contentPanel.setBackground(SystemColor.menu);
+		contentPanel.setBackground(fondo);
 		contentPanel.setLayout(null);
 
 
 		// Panel de título
 		JPanel panelTitulo = new JPanel();
 		panelTitulo.setBounds(0, 0, 500, 50);
-		panelTitulo.setBackground(SystemColor.textHighlight);
+		panelTitulo.setBackground(etiquetas);
 		panelTitulo.setLayout(new BorderLayout());
 
 
 		JLabel lblTitulo = new JLabel( estudianteModificar == null ? "AGREGAR ESTUDIANTE" : "MODIFICAR ESTUDIANTE", SwingConstants.CENTER);
-		lblTitulo.setBackground(SystemColor.text);
+		lblTitulo.setBackground(etiquetas);
+		lblTitulo.setForeground(letra);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
 		contentPanel.add(panelTitulo);
@@ -182,7 +188,6 @@ public class AgregarEstudiante extends JDialog {
 		comboArrastre2.setSelectedIndex(-1);
 		//cancelar
 		JButton btnCancelar = new JButton("Cancelar");
-		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				dispose();
@@ -190,11 +195,13 @@ public class AgregarEstudiante extends JDialog {
 		});
 		btnCancelar.setToolTipText("cancelar");
 		btnCancelar.setBounds(72, 315, 115, 37);
+		btnCancelar.setFont(fuente);
+		btnCancelar.setBackground(etiquetas);
+		btnCancelar.setForeground(letra);
 		panelDatos.add(btnCancelar);
 
 		//agregar
 		JButton btnAgregar = new JButton(  estudianteModificar == null ? "Agregar" : "Modificar");
-		btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarEstudiante();
@@ -203,6 +210,9 @@ public class AgregarEstudiante extends JDialog {
 		});
 		btnAgregar.setToolTipText("agregar");
 		btnAgregar.setBounds(213, 315, 115, 37);
+		btnAgregar.setFont(fuente);
+		btnAgregar.setBackground(etiquetas);
+		btnAgregar.setForeground(letra);
 		panelDatos.add(btnAgregar);
 		getRootPane().setDefaultButton(btnAgregar);
 

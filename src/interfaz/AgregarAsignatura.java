@@ -28,10 +28,16 @@ import logica.Asignatura;
 
 
 
+
+
+
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemListener;
 import java.awt.event.ItemEvent;
+
+import static interfaz.Principal.*;
 
 public class AgregarAsignatura extends JDialog {
 
@@ -54,6 +60,7 @@ public class AgregarAsignatura extends JDialog {
 	private JLabel lblAnio;
 	private JLabel lblSemestre;
 	private JLabel lblHoras;
+	private Font fuente;
 
 
 
@@ -73,23 +80,25 @@ public class AgregarAsignatura extends JDialog {
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
 		setLocationRelativeTo(null);
 
+		fuente = new Font("Arial", Font.BOLD, 15);
 
 		// Configuración del panel principal
 		contentPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
-		contentPanel.setBackground(SystemColor.menu);
+		contentPanel.setBackground(fondo);
 		contentPanel.setLayout(null);
 
 
 		// Panel de título
 		JPanel panelTitulo = new JPanel();
 		panelTitulo.setBounds(0, 0, 500, 50);
-		panelTitulo.setBackground(SystemColor.textHighlight);
+		panelTitulo.setBackground(etiquetas);
 		panelTitulo.setLayout(new BorderLayout());
 
 
 		JLabel lblTitulo = new JLabel(asignaturaModificar == null ? "AGREGAR ASIGNATURA" : "MODIFICAR ASIGNATURA", SwingConstants.CENTER);
-		lblTitulo.setBackground(SystemColor.text);
+		lblTitulo.setBackground(etiquetas);
+		lblTitulo.setForeground(letra);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
 		contentPanel.add(panelTitulo);
@@ -185,6 +194,9 @@ public class AgregarAsignatura extends JDialog {
 		});
 		btnCancelar.setToolTipText("cancelar");
 		btnCancelar.setBounds(69, 213, 115, 37);
+		btnCancelar.setFont(fuente);
+		btnCancelar.setBackground(etiquetas);
+		btnCancelar.setForeground(letra);
 		panelDatos.add(btnCancelar);
 
 		//agregar
@@ -198,6 +210,9 @@ public class AgregarAsignatura extends JDialog {
 		btnAgregar.setToolTipText("agregar");
 		btnAgregar.setBounds(216, 213, 115, 37);
 		panelDatos.add(btnAgregar);
+		btnAgregar.setFont(fuente);
+		btnAgregar.setBackground(etiquetas);
+		btnAgregar.setForeground(letra);
 		getRootPane().setDefaultButton(btnAgregar);
 
 		if (asignaturaModificar != null) {

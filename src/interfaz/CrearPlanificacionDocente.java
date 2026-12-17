@@ -24,6 +24,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+import static interfaz.Principal.*;
+
 public class CrearPlanificacionDocente extends JDialog {
 
 	/**
@@ -45,7 +47,7 @@ public class CrearPlanificacionDocente extends JDialog {
 	private String profesor = null;
 	private String grupo = null;
 	private String asignatura = null;
-
+	private Font fuente;
 
 
 
@@ -63,6 +65,7 @@ public class CrearPlanificacionDocente extends JDialog {
 		planificacionModificar = p;
 		anio = filial.getAnio(a);
 		anioI = a;
+		fuente = new Font("Arial", Font.BOLD, 15);
 
 		setTitle(planificacionModificar == null? "Crear Planificación Docente" : "Modificar Planificación Docente");
 		setBounds(100, 100, 500, 500);
@@ -74,19 +77,20 @@ public class CrearPlanificacionDocente extends JDialog {
 		// Configuración del panel principal
 		contentPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
-		contentPanel.setBackground(SystemColor.menu);
+		contentPanel.setBackground(fondo);
 		contentPanel.setLayout(null);
 
 
 		// Panel de título
 		JPanel panelTitulo = new JPanel();
 		panelTitulo.setBounds(0, 0, 500, 50);
-		panelTitulo.setBackground(SystemColor.textHighlight);
+		panelTitulo.setBackground(etiquetas);
 		panelTitulo.setLayout(new BorderLayout());
 
 
 		JLabel lblTitulo = new JLabel("CREAR PLANIFICACI\u00D3N", SwingConstants.CENTER);
-		lblTitulo.setBackground(SystemColor.text);
+		lblTitulo.setBackground(etiquetas);
+		lblTitulo.setForeground(letra);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
 		contentPanel.add(panelTitulo);
@@ -149,17 +153,23 @@ public class CrearPlanificacionDocente extends JDialog {
 
 		//cancelar
 		JButton btnCancelar = new JButton("Cancelar");
+		btnCancelar.setFont(fuente);
+		btnCancelar.setBackground(etiquetas);
+		btnCancelar.setForeground(letra);
 		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				dispose();
 			}
 		});
 		btnCancelar.setToolTipText("cancelar");
-		btnCancelar.setBounds(70, 244, 115, 37);
+		btnCancelar.setBounds(70, 230, 115, 37);
 		panelDatos.add(btnCancelar);
 
 		//agregar
 		JButton btnAgregar = new JButton(planificacionModificar == null ? "Agregar" : "Modificar");
+		btnAgregar.setFont(fuente);
+		btnAgregar.setBackground(etiquetas);
+		btnAgregar.setForeground(letra);
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarPlanificacion();
@@ -167,7 +177,7 @@ public class CrearPlanificacionDocente extends JDialog {
 			}
 		});
 		btnAgregar.setToolTipText("agregar");
-		btnAgregar.setBounds(222, 244, 115, 37);
+		btnAgregar.setBounds(223, 230, 115, 37);
 		panelDatos.add(btnAgregar);
 		getRootPane().setDefaultButton(btnAgregar);
 

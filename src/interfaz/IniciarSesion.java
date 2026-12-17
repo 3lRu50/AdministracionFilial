@@ -19,6 +19,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.border.MatteBorder;
 
+import static interfaz.Principal.*;
 import interfaz.Principal;
 
 public class IniciarSesion extends JFrame {
@@ -58,7 +59,7 @@ public class IniciarSesion extends JFrame {
 		JPanel panel = new JPanel();
 		panel.setForeground(new Color(0, 0, 0));
 		panel.setName("");
-		panel.setBackground(UIManager.getColor("textHighlight"));
+		panel.setBackground(fondo);
 		panel.setBorder(null);
 		panel.setBounds(0, 0, 594, 580);
 		contentPane.add(panel);
@@ -127,7 +128,9 @@ public class IniciarSesion extends JFrame {
 		loginPanel.add(jpassClave);
 
 		JButton botonIngresar = new JButton();
-		botonIngresar.setFont(new Font("Arial", Font.PLAIN, 18));
+		botonIngresar.setFont(new Font("Arial", Font.BOLD, 15));
+		botonIngresar.setBackground(etiquetas);
+		botonIngresar.setForeground(letra);
 		botonIngresar.setText("Continuar");
 		botonIngresar.setToolTipText("continuar");
 		botonIngresar.addActionListener(new ActionListener() {

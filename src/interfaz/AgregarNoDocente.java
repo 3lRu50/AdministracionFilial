@@ -24,7 +24,7 @@ import javax.swing.JComboBox;
 import enums.AreaLaboral;
 import logica.Filial;
 import logica.NoDocente;
-
+import static interfaz.Principal.*;
 public class AgregarNoDocente extends JDialog {
 
 	/**
@@ -44,6 +44,7 @@ public class AgregarNoDocente extends JDialog {
 	private JLabel eDireccion;
 	private JLabel eSalario;
 	private JLabel eAreaLaboral;
+	private Font fuente;
 
 	/**
 	 * @wbp.parser.constructor
@@ -61,23 +62,25 @@ public class AgregarNoDocente extends JDialog {
 		setResizable(false);
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
 
+		fuente = new Font("Arial", Font.BOLD, 15);
 
 		// Configuración del panel principal
 		contentPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
-		contentPanel.setBackground(SystemColor.menu);
+		contentPanel.setBackground(fondo);
 		contentPanel.setLayout(null);
 
 
 		// Panel de título
 		JPanel panelTitulo = new JPanel();
 		panelTitulo.setBounds(0, 0, 500, 50);
-		panelTitulo.setBackground(SystemColor.textHighlight);
+		panelTitulo.setBackground(etiquetas);
 		panelTitulo.setLayout(new BorderLayout());
 
 
 		JLabel lblTitulo = new JLabel( noDocenteModificar == null ? "AGREGAR NO DOCENTE" : "MODIFICAR NO DOCENTE", SwingConstants.CENTER);
-		lblTitulo.setBackground(SystemColor.text);
+		lblTitulo.setBackground(etiquetas);
+		lblTitulo.setForeground(letra);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
 		contentPanel.add(panelTitulo);
@@ -153,7 +156,9 @@ public class AgregarNoDocente extends JDialog {
 
 		//cancelar
 		JButton btnCancelar = new JButton("Cancelar");
-		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.setFont(fuente);
+		btnCancelar.setBackground(etiquetas);
+		btnCancelar.setForeground(letra);
 		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				dispose();
@@ -165,7 +170,9 @@ public class AgregarNoDocente extends JDialog {
 
 		//agregar
 		JButton btnAgregar =new JButton(noDocenteModificar == null ? "Agregar" : "Modificar");
-		btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnAgregar.setFont(fuente);
+		btnAgregar.setBackground(etiquetas);
+		btnAgregar.setForeground(letra);
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				agregarNoDocente();
