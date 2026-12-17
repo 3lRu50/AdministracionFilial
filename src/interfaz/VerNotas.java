@@ -58,7 +58,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 		this.grupo = grupo;
 		this.estudiante = estudiante;
 
-		fuente = new Font("Tahoma", Font.BOLD, 15);
+		fuente = new Font("Tahoma", Font.BOLD, 13);
 		setBackground(fondo);
 		setSize(715, 500);
 		setLocationRelativeTo(padre);
