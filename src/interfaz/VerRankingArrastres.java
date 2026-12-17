@@ -94,7 +94,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		JLabel lblAnio = new JLabel("A\u00F1o:");
 		lblAnio.setHorizontalAlignment(SwingConstants.TRAILING);
 		lblAnio.setForeground(Color.BLACK);
-		lblAnio.setFont(fuente);
+		lblAnio.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblAnio.setPreferredSize(new Dimension(90, 40));
 		lblAnio.setMinimumSize(new Dimension(90, 40));
 		lblAnio.setMaximumSize(new Dimension(90, 40));
@@ -104,7 +104,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		comboAnio = new JComboBox<Integer>();
 		comboAnio.setFont(fuente);
 		comboAnio.setBackground(Color.WHITE);
-		comboAnio.setForeground(Color.WHITE);
+		comboAnio.setForeground(Color.BLACK);
 		comboAnio.setPreferredSize(new Dimension(90, 40));
 		comboAnio.setMinimumSize(new Dimension(90, 40));
 		comboAnio.setMaximumSize(new Dimension(90, 40));
@@ -113,7 +113,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		comboSemestre = new JComboBox<Integer>();
 		comboSemestre.setFont(fuente);
 		comboSemestre.setBackground(Color.WHITE);
-		comboSemestre.setForeground(Color.WHITE);
+		comboSemestre.setForeground(Color.BLACK);
 		comboSemestre.setPreferredSize(new Dimension(90, 40));
 		comboSemestre.setMinimumSize(new Dimension(90, 40));
 		comboSemestre.setMaximumSize(new Dimension(90, 40));
@@ -145,7 +145,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		JLabel lblSemestre = new JLabel("Semestre:");
 		lblSemestre.setHorizontalAlignment(SwingConstants.TRAILING);
 		lblSemestre.setForeground(Color.BLACK);
-		lblSemestre.setFont(fuente);
+		lblSemestre.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblSemestre.setPreferredSize(new Dimension(90, 40));
 		lblSemestre.setMinimumSize(new Dimension(90, 40));
 		lblSemestre.setMaximumSize(new Dimension(90, 40));
