@@ -1,5 +1,6 @@
 package logica;
 
+import static logica.Persona.stringValido;
 
 public class Asignatura implements Comparable<Asignatura>{
 
@@ -69,10 +70,7 @@ public class Asignatura implements Comparable<Asignatura>{
 	private static boolean validarRango(int numero, int inicio, int fin){
 		return numero >= inicio && numero <= fin;
 	}
-	private static void stringValido(String tipo, String entrada){
-		if(entrada == null || entrada.trim().isEmpty())
-			throw new IllegalArgumentException("ERROR: ingrese un parametro " + tipo + " valido " + "("+ entrada +")");
-	}
+	
 
 	//comprobar que no se repita
 	@Override
