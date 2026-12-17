@@ -102,6 +102,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 		lblAnio.setFont(new Font("Arial", Font.PLAIN, 18));
 
 		comboAnio = new JComboBox<Integer>();
+		lblAnio.setLabelFor(comboAnio);
 		comboAnio.setFont(fuente);
 		comboAnio.setBackground(Color.WHITE);
 		comboAnio.setForeground(Color.BLACK);
@@ -143,6 +144,7 @@ public class VerRankingArrastres extends JPanel implements CargarTabla{
 
 		// ComboBox de semestre
 		JLabel lblSemestre = new JLabel("Semestre:");
+		lblSemestre.setLabelFor(comboSemestre);
 		lblSemestre.setHorizontalAlignment(SwingConstants.TRAILING);
 		lblSemestre.setForeground(Color.BLACK);
 		lblSemestre.setFont(new Font("Tahoma", Font.BOLD, 15));

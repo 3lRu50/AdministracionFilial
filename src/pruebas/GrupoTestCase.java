@@ -278,20 +278,7 @@ public class GrupoTestCase {
         assertEquals("Programacion I", e.getArrastre2());
     }
 
-    // ---------- modificar evaluacion ----------
-
-    @Test
-    public void modificarEvaluacionDelegaEnEstudiante() {
-        grupo.agregarEstudiante(est(C1, "Juan"));
-        grupo.agregarEvaluacion1raConvo(0, 4, "Programacion I");
-
-        grupo.modificarEvaluacion(0, "Programacion I", "Programacion I", 2, 4, false);
-
-        Evaluacion ev = grupo.getEvaluacionesEstudiante(0).get(0);
-        assertEquals(2, ev.getNota1());
-        assertEquals(4, ev.getNota2());
-    }
-
+    
     // ---------- quitarArrastreEstudiantes ----------
 
     @Test

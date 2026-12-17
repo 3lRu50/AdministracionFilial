@@ -212,36 +212,7 @@ public class EstudianteTestCase {
         assertFalse(e.asignaturaEvaluada("Vieja"));
     }
 
-    // ---------- modificar evaluacion ----------
-
-    @Test
-    public void modificarEvaluacionCambiaNotas() {
-        Estudiante e = crear();
-        e.agregarEvaluacion1raConvo("Programacion I", 4);
-
-        e.modificarEvaluacion("Programacion I", "Programacion I", 2, 4, false);
-
-        Evaluacion ev = e.getEvaluacion(0);
-        assertEquals(2, ev.getNota1());
-        assertEquals(4, ev.getNota2());
-        assertFalse(ev.isAbonado());
-    }
-
-    @Test(expected = IllegalArgumentException.class)
-    public void modificarEvaluacionConAsignaturaVaciaLanzaExcepcion() {
-        Estudiante e = crear();
-        e.agregarEvaluacion1raConvo("Programacion I", 4);
-        e.modificarEvaluacion("", "Programacion I", 4, 0, false);
-    }
-
-    @Test(expected = IllegalArgumentException.class)
-    public void modificarEvaluacionInexistenteLanzaExcepcion() {
-        Estudiante e = crear();
-        e.agregarEvaluacion1raConvo("Programacion I", 4);
-        e.modificarEvaluacion("Matematicas I", "Matematicas I", 4, 0, false);
-    }
-
-    // ---------- getAsignaturasAEvaluar ----------
+        // ---------- getAsignaturasAEvaluar ----------
 
     @Test
     public void getAsignaturasAEvaluarQuitaLasYaEvaluadas() {

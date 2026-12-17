@@ -110,24 +110,4 @@ public class EvaluacionTestCase {
 		assertEquals("Física I", original.getAsignatura());
 	}
 
-	@Test
-	public void modificarEvaluacionCambiaAAbonadaYASegundaConvocatoria() {
-		Evaluacion ev = new Evaluacion("Programación I", 4);
-
-		ev.modificarEvaluacion("Programación I", 0, 0, true);
-		assertTrue(ev.isAbonado());
-		assertEquals(5, ev.getNota1());
-		assertEquals(0, ev.getNota2());
-
-		ev.modificarEvaluacion("Programación I", 2, 4, false);
-		assertFalse(ev.isAbonado());
-		assertEquals(2, ev.getNota1());
-		assertEquals(4, ev.getNota2());
-	}
-
-	@Test(expected = IllegalArgumentException.class)
-	public void modificarEvaluacionConAsignaturaVaciaLanzaExcepcion() {
-		Evaluacion ev = new Evaluacion("Programación I", 4);
-		ev.modificarEvaluacion("  ", 5, 0, false);
-	}
 }

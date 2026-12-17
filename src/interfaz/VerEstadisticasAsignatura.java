@@ -156,12 +156,12 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 				cantporciento = new JLabel("");
 				cantporciento.setHorizontalAlignment(SwingConstants.CENTER);
 				panel_6.add(cantporciento);
-				cantporciento.setFont(new Font("Arial", Font.PLAIN, 24));
+				cantporciento.setFont(new Font("Arial", Font.BOLD, 24));
 				
 				labelAlerta = new JLabel("");
 				panel_6.add(labelAlerta);
 				labelAlerta.setHorizontalAlignment(SwingConstants.CENTER);
-				labelAlerta.setFont(new Font("Arial", Font.PLAIN, 20));
+				labelAlerta.setFont(new Font("Arial", Font.BOLD, 20));
 				labelAlerta.setVisible(false);
 
 		cargarTabla();
