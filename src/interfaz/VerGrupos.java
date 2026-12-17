@@ -29,7 +29,7 @@ public class VerGrupos extends JPanel implements CargarTabla{
 		setLayout(new BorderLayout(0, 0));
 		grupo = 1;
 		
-		fuente = new Font("Arial", Font.BOLD, padre.getHeight() / 50);
+		fuente = new Font("Arial", Font.BOLD, 15);
 		setBackground(fondo);
 		
 		label = new JLabel("Ver estudiantes | a\u00F1o "+ anio +", grupo IF-"+ ((anio-1)*4 + grupo));

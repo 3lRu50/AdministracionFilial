@@ -33,7 +33,7 @@ public class VerArrastres extends JPanel implements CargarTabla {
 		
 		
 
-		fuente = new Font("Arial", Font.BOLD, 15);
+		fuente = new Font("Tahoma", Font.BOLD, 15);
 		setBounds(100,100, 700, 500);
 		setLayout(new BorderLayout(0, 0));
 		setBackground(fondo);
