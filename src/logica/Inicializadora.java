@@ -48,15 +48,15 @@ public final class Inicializadora {
 
         // ==================== PROFESORES ====================
         filial.addProfesor("85010112345", "Juan Perez", "Calle 1 #123", 1500.0,
-                CategoriaCientifica.DOCTOR, CategoriaDocente.PROFESOR_TITULAR, "FCT", "MES", CargoConsejoDirectivo.DIRECTOR);
+                CategoriaCientifica.DOCTOR, CategoriaDocente.PROFESOR_TITULAR, "FCT", "MES", CargoConsejoDirectivo.NINGUNO);
         filial.addProfesor("85020223456", "Maria Lopez", "Calle 2 #456", 1400.0,
-                CategoriaCientifica.MASTER, CategoriaDocente.PROFESOR_AUXILIAR, "FCT", "MES", CargoConsejoDirectivo.SUBDIRECTOR_DOCENTE);
+                CategoriaCientifica.MASTER, CategoriaDocente.PROFESOR_AUXILIAR, "FCT", "MES", CargoConsejoDirectivo.NINGUNO);
         filial.addProfesor("85030334567", "Carlos Ruiz", "Calle 3 #789", 1300.0,
-                CategoriaCientifica.MASTER, CategoriaDocente.ASISTENTE, "FCT", "MES", CargoConsejoDirectivo.SUBDIRECTOR_INVESTIGACION_POSGRADO);
+                CategoriaCientifica.MASTER, CategoriaDocente.ASISTENTE, "FCT", "MES", CargoConsejoDirectivo.NINGUNO);
         filial.addProfesor("85040445678", "Ana Torres", "Calle 4 #012", 1200.0,
-                CategoriaCientifica.NINGUNA, CategoriaDocente.INSTRUCTOR, "FCT", "MES", CargoConsejoDirectivo.SUBDIRECTOR_EXTENSION_UNIVERSITARIA);
+                CategoriaCientifica.NINGUNA, CategoriaDocente.INSTRUCTOR, "FCT", "MES", CargoConsejoDirectivo.NINGUNO);
         filial.addProfesor("85050556789", "Pedro Gomez", "Calle 5 #345", 1100.0,
-                CategoriaCientifica.NINGUNA, CategoriaDocente.PROFESOR_AUXILIAR, "FCT", "MES", CargoConsejoDirectivo.JEFE_LABORATORIO);
+                CategoriaCientifica.NINGUNA, CategoriaDocente.PROFESOR_AUXILIAR, "FCT", "MES", CargoConsejoDirectivo.NINGUNO);
         filial.addProfesor("85060657890", "Luisa Fernandez", "Calle 6 #678", 1000.0,
                 CategoriaCientifica.MASTER, CategoriaDocente.ASISTENTE, "FCT", "MES", CargoConsejoDirectivo.NINGUNO);
         filial.addProfesor("85070758901", "Roberto Diaz", "Calle 7 #901", 900.0,
