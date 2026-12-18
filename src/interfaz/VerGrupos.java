@@ -1,12 +1,18 @@
 package interfaz;
 
 import static interfaz.Principal.*;
+
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.border.EmptyBorder;
+
+import java.awt.Color;
 import java.awt.Font;
+
 import javax.swing.SwingConstants;
+
 import java.awt.BorderLayout;
+
 import javax.swing.JTabbedPane;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ChangeEvent;
@@ -30,7 +36,6 @@ public class VerGrupos extends JPanel implements CargarTabla{
 		grupo = 1;
 		
 		fuente = new Font("Arial", Font.BOLD, 15);
-		setBackground(fondo);
 		
 		label = new JLabel("Ver estudiantes | a\u00F1o "+ anio +", grupo IF-"+ ((anio-1)*4 + grupo));
 		label.setOpaque(true);
@@ -43,8 +48,7 @@ public class VerGrupos extends JPanel implements CargarTabla{
 		add(label, BorderLayout.NORTH);
 
 		tabbedPane = new JTabbedPane(JTabbedPane.TOP);
-		tabbedPane.setBackground(fondo);
-		tabbedPane.setForeground(letra);
+		tabbedPane.setForeground(Color.BLACK);
 		tabbedPane.setFont(fuente);
 		tabbedPane.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
