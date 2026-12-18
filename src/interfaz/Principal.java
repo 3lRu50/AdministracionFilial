@@ -1,5 +1,6 @@
 package interfaz;
 
+import static javax.swing.JOptionPane.*;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -27,6 +28,7 @@ public class Principal extends JFrame {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
+	public boolean puedeInicializar = true;
 	
 	public static final Color   fondo = new Color(171,210,250),
 								letra = new Color(240,240,240),
@@ -79,8 +81,11 @@ public class Principal extends JFrame {
 		JMenuItem mntmInicializar = new JMenuItem("Inicializar");
 		mntmInicializar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				Inicializadora.inicializar();
-				actualizar();
+				if(puedeInicializar){
+					Inicializadora.inicializar();
+					actualizar();
+				}
+				else showMessageDialog(Principal.this, "ERROR: solo se puede usar la inicialización cuando no se ha ingresado a ningún formulario de crear", "ERROR", ERROR_MESSAGE);
 			}
 		});
 		mnSistema.add(mntmInicializar);

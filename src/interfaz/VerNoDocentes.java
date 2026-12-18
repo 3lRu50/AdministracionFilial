@@ -143,6 +143,7 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				AgregarNoDocente dialogo = new AgregarNoDocente(padre, VerNoDocentes.this);
 				dialogo.setVisible(true);
+				padre.puedeInicializar = false;
 			}
 		});
 

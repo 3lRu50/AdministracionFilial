@@ -168,8 +168,8 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				AgregarEstudiante dialogo = new AgregarEstudiante(padre, VerEstudiantes.this, anio, grupo);
-
 				dialogo.setVisible(true);
+				padre.puedeInicializar = false;
 			}
 		});
 

@@ -130,6 +130,7 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				AgregarAsignatura dialogo = new AgregarAsignatura(padre, VerAsignaturas.this);
 				dialogo.setVisible(true);
+				padre.puedeInicializar = false;
 			}
 		});
 

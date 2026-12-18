@@ -133,6 +133,7 @@ public class VerProfesores extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				AgregarProfesor dialogo = new AgregarProfesor(padre, VerProfesores.this);
 				dialogo.setVisible(true);
+				padre.puedeInicializar = false;
 			}
 		});
 
