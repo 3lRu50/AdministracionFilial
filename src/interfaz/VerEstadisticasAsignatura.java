@@ -189,19 +189,19 @@ public class VerEstadisticasAsignatura extends JPanel implements CargarTabla{
 		if(evaluados == 0){
 		    labelAlerta.setVisible(false);
 		}else if(porciento >= 40){
-			labelAlerta.setText("Alto índice de desaprobados.");
+			labelAlerta.setText("Índice de desaprobados alto.");
 			labelAlerta.setForeground(Color.RED);
-			labelAlerta.setBackground(letra);
+			labelAlerta.setBackground(Color.DARK_GRAY);
 			labelAlerta.setVisible(true);
 		}else if(porciento >= 20 && porciento < 40){
-			labelAlerta.setText("Índice de desaprobados moderado.");
+			labelAlerta.setText("Índice de desaprobados medio.");
 			labelAlerta.setForeground(Color.YELLOW);
-			labelAlerta.setBackground(letra);
+			labelAlerta.setBackground(Color.DARK_GRAY);
 			labelAlerta.setVisible(true);
 		}else{
 			labelAlerta.setText("Índice de desaprobados bajo.");
 			labelAlerta.setForeground(Color.GREEN);
-			labelAlerta.setBackground(letra);
+			labelAlerta.setBackground(Color.DARK_GRAY);
 			labelAlerta.setVisible(true);
 		}
 		
