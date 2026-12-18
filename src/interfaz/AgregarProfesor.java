@@ -1,5 +1,6 @@
 package interfaz;
 
+import static interfaz.Principal.*;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
@@ -56,6 +57,9 @@ public class AgregarProfesor extends JDialog {
 	private JLabel eConsejo;
 
 
+	/**
+	 * @wbp.parser.constructor
+	 */
 	public AgregarProfesor(Principal principal, final CargarTabla panel) {
 		this(principal, panel, null);
 	}
@@ -67,24 +71,24 @@ public class AgregarProfesor extends JDialog {
 		setLocationRelativeTo(null);
 		setResizable(false);
 		getContentPane().setBackground(UIManager.getColor("textHighlightText"));
-
-
+		
 		// Configuración del panel principal
 		contentPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
-		contentPanel.setBackground(SystemColor.menu);
+		contentPanel.setBackground(fondo);
 		contentPanel.setLayout(null);
 
 
 		// Panel de título
 		JPanel panelTitulo = new JPanel();
 		panelTitulo.setBounds(0, 0, 500, 50);
-		panelTitulo.setBackground(SystemColor.textHighlight);
+		panelTitulo.setBackground(etiquetas);
 		panelTitulo.setLayout(new BorderLayout());
 
 
 		JLabel lblTitulo = new JLabel(profesorModificar == null ? "AGREGAR PROFESOR" : "MODIFICAR PROFESOR", SwingConstants.CENTER);
-		lblTitulo.setBackground(SystemColor.text);
+		lblTitulo.setBackground(etiquetas);
+		lblTitulo.setForeground(letra);
 		lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
 		panelTitulo.add(lblTitulo, BorderLayout.CENTER);
 		contentPanel.add(panelTitulo);
@@ -214,6 +218,8 @@ public class AgregarProfesor extends JDialog {
 		//cancelar
 		JButton btnCancelar = new JButton("Cancelar");
 		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.setBackground(etiquetas);
+		btnCancelar.setForeground(letra);
 		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				dispose();
@@ -225,6 +231,8 @@ public class AgregarProfesor extends JDialog {
 
 		//agregar
 		JButton btnAgregar = new JButton(profesorModificar == null ? "Agregar" : "Modificar");
+		btnAgregar.setBackground(etiquetas);
+		btnAgregar.setForeground(letra);
 		btnAgregar.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
