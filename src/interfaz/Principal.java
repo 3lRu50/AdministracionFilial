@@ -82,6 +82,7 @@ public class Principal extends JFrame {
 		mntmInicializar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				if(puedeInicializar){
+					puedeInicializar = false;
 					Inicializadora.inicializar();
 					actualizar();
 				}

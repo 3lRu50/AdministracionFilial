@@ -347,8 +347,14 @@ public class AgregarEstudiante extends JDialog {
 		textDireccion.setText("");
 		textCentro.setText("");
 		textOrganismo.setText("");
-		comboArrastre1.setSelectedIndex(0);
-		comboArrastre2.setSelectedIndex(0);
+		
+		int indice = 0;
+		
+		if(anio == 1)
+			indice = -1;
+		
+		comboArrastre1.setSelectedIndex(indice);
+		comboArrastre2.setSelectedIndex(indice);
 
 	}
 
