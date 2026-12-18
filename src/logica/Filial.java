@@ -350,10 +350,12 @@ public final class Filial {
 
 		anios.get(anio-1).eliminarEvaluacionesAsignatura(nombre);
 		anios.get(anio-1).eliminarPlanificacionesAsignatura(nombre);
-
-
-		if(anio < 6)
+		
+		if(anio < 6){
+			anios.get(anio).eliminarEvaluacionesAsignatura(nombre);
+			anios.get(anio).eliminarPlanificacionesAsignatura(nombre);
 			anios.get(anio).eliminarAsignaturaArrastre(nombre, semestre);
+		}
 	}
 
 
