@@ -160,7 +160,7 @@ public class AgregarProfesor extends JDialog {
 				new DefaultComboBoxModel<CategoriaCientifica>(CategoriaCientifica.values())
 				);
 
-		comboCientifica.setSelectedIndex(-1);
+		comboCientifica.setSelectedIndex(2);
 		panelDatos.add(comboCientifica);
 
 		//categ docente
