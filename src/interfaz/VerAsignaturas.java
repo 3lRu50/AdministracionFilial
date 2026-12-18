@@ -87,6 +87,7 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 
 
 				}
+				else showMessageDialog(VerAsignaturas.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
 
 			}
 		});
@@ -103,12 +104,13 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				int asignatura = table.getSelectedRow();
 
-				String mensaje =    "Si una asignatura es eliminada, también lo serán las evaluaciones " +
-						"y planificaciones docentes relacionadas." +
-						"\n¿Desea eliminar la asignatura?";
-				int respuesta = NO_OPTION;
-
 				if(asignatura != -1){
+					String mensaje =    "Si una asignatura es eliminada, también lo serán las evaluaciones " +
+							"y planificaciones docentes relacionadas." +
+							"\n¿Desea eliminar la asignatura?";
+					int respuesta = NO_OPTION;
+
+					
 					respuesta = showConfirmDialog(padre, mensaje, "Advertencia",YES_NO_OPTION, WARNING_MESSAGE);
 
 
@@ -117,6 +119,9 @@ public class VerAsignaturas extends JPanel implements CargarTabla{
 						modelo.deleteAsignatura(asignatura);
 					}
 				}
+				else showMessageDialog(VerAsignaturas.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
+
+				
 			}
 		});
 

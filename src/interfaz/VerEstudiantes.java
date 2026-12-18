@@ -119,12 +119,13 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 			public void actionPerformed(ActionEvent e) {
 				int estudiante = table.getSelectedRow();
 
-				String mensaje =    "Si un estudiante es eliminado, también lo serán " +
-									"las evaluaciones relacionadas." +
-									"\n¿Desea eliminar el estudiante?";
 				int respuesta = NO_OPTION;
 
 				if(estudiante != -1){
+					String mensaje =    "Si un estudiante es eliminado, también lo serán " +
+							"las evaluaciones relacionadas." +
+							"\n¿Desea eliminar el estudiante?";
+		
 					respuesta = showConfirmDialog(padre, mensaje, "Advertencia",YES_NO_OPTION, WARNING_MESSAGE);
 
 
@@ -133,6 +134,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 						filial.eliminarEstudiante(anio, grupo, estudiante);
 					}
 				}
+				else showMessageDialog(VerEstudiantes.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
 			}
 		});
 		btnNotas.addActionListener(new ActionListener() {
@@ -147,7 +149,8 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 
 						dialogo.setVisible(true);
 					}
-					else JOptionPane.showMessageDialog(padre, "ERROR: no hay asignaturas registradas", "ERROR", JOptionPane.ERROR_MESSAGE);
+					else JOptionPane.showMessageDialog(padre, "ERROR: no hay asignaturas registradas", "ERROR", ERROR_MESSAGE);
+				else showMessageDialog(VerEstudiantes.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
 			}
 		});
 		btnModificar.addActionListener(new ActionListener() {
@@ -158,6 +161,7 @@ public class VerEstudiantes extends JPanel implements CargarTabla{
 					AgregarEstudiante dialog = new AgregarEstudiante(padre, VerEstudiantes.this, anio, grupo,est);
 					dialog.setVisible(true);
 				}
+				else showMessageDialog(VerEstudiantes.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
 
 			}
 		});

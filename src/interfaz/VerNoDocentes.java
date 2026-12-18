@@ -87,6 +87,8 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 					AgregarNoDocente dialog = new AgregarNoDocente(padre, VerNoDocentes.this, n);
 					dialog.setVisible(true);
 				}
+				else showMessageDialog(VerNoDocentes.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
+
 			}
 		});
 		panel_1.add(btnModificar);
@@ -129,6 +131,8 @@ public class VerNoDocentes extends JPanel implements CargarTabla{
 						filial.eliminarNoDocente(noDocente);
 					}
 				}
+				else showMessageDialog(VerNoDocentes.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
+
 			}
 		});
 

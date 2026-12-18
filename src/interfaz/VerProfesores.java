@@ -1,11 +1,10 @@
 package interfaz;
 
+import static javax.swing.JOptionPane.*;
 import static interfaz.Principal.*;
 import static javax.swing.JOptionPane.NO_OPTION;
 import static javax.swing.JOptionPane.WARNING_MESSAGE;
 import static javax.swing.JOptionPane.YES_NO_OPTION;
-import static javax.swing.JOptionPane.showConfirmDialog;
-
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -91,6 +90,7 @@ public class VerProfesores extends JPanel implements CargarTabla{
 					AgregarProfesor dialog = new AgregarProfesor(padre, VerProfesores.this, p);
 					dialog.setVisible(true);
 				}
+				else showMessageDialog(VerProfesores.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
 			}
 		});
 		btnModificar.setPreferredSize(new Dimension(90, 40));
@@ -125,6 +125,8 @@ public class VerProfesores extends JPanel implements CargarTabla{
 						filial.eliminarProfesor(profe);
 					}
 				}
+				else showMessageDialog(VerProfesores.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
+
 			}
 		});
 		btnAgregar.addActionListener(new ActionListener() {

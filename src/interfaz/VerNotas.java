@@ -128,6 +128,7 @@ public class VerNotas extends JDialog implements CargarTabla{
 						filial.eliminarEvaluacion(anio, grupo, estudiante, evaluacion);
 					}
 				}
+				else showMessageDialog(VerNotas.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
 			}
 		});
 		btnAgregarNota.addActionListener(new ActionListener() {

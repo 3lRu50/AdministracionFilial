@@ -90,6 +90,8 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 					dialogo.setVisible(true);
 
 				}
+				else showMessageDialog(VerPlanificacion.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
+
 			}
 		});
 		btnModificar.setFont(fuente);
@@ -138,6 +140,8 @@ public class VerPlanificacion extends JPanel implements CargarTabla{
 						filial.eliminarPlanificacion(anio, planificacion);
 					}
 				}
+				else showMessageDialog(VerPlanificacion.this, "ERROR: debe clickear en una fila de la tabla.", "ERROR", ERROR_MESSAGE);
+
 			}
 		});
 		btnAgregar.addActionListener(new ActionListener() {
